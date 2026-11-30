@@ -129,7 +129,7 @@ const ContactSection = ({ index }) => {
               title="WhatsApp / Phone"
               note="Available for quick chats"
               value={phone}
-              href={`tel:${phone}`}
+              href={`tel:+${whatsappNumber}`}
               onCopy={() => copy('phone', phone)}
               copied={copied === 'phone'}
               action={

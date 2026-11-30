@@ -77,7 +77,7 @@ const ContactSection = () => (
           <h3 className="text-white text-lg font-bold mb-2">Address</h3>
           <p className="text-gray-300 mb-4">Banasree, Rampura<br />Dhaka</p>
           <h3 className="text-violet-500 text-lg font-bold mb-2">Contact</h3>
-          <p className="text-gray-300 mb-1">Phone : 01822690061</p>
+          <p className="text-gray-300 mb-1">Phone : +880 1822-690061</p>
           <p className="text-gray-300 mb-4">Email : saifurrahman24to7@gmail.com</p>
           <h3 className="text-white text-lg font-bold mb-2">Time</h3>
           <p className="text-gray-300 mb-1">Monday - Friday : 10:00 - 20:00</p>
