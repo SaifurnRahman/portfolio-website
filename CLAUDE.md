@@ -9,8 +9,9 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
 
 ## Current work
-- A work-first redesign for fashion & lifestyle brands is planned in `docs/REDESIGN.md`. Follow it phase by phase.
-- The new logo kit is already in `public/brand/`, and the favicons have been regenerated. The navbar and footer still use the old logo (Phase 1).
+- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor`) → Process (+ agency comparison) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
+- Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
+- New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
 
 ## Stack
@@ -45,7 +46,9 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 - Testimonials must be **real Fiverr reviews**, quoted word for word with the original grammar, credited by Fiverr handle and country. The old fake reviews ("Alex Morgan", "Sarah Jenkins"…) were removed on purpose. Never add invented ones.
 - Sell the outcome (a launched brand), never "AI" or the tools.
 - Voice: confident, short, specific, founder-to-founder. No buzzwords ("synergy", "elevate", "cutting-edge").
-- Contact (unresolved): `portfolio.json` has `saifurrahman24to7@gmail.com` (letter "o"), while the brand file says `saifurrahman24t07@gmail.com` (zero). Ask Saif which is correct before changing it.
+- Email is `saifurrahman24to7@gmail.com` (letter "o", confirmed by Saif).
+- Prices: no fixed prices anywhere on the site. Every project gets a custom quote.
+- Stats (confirmed by Saif): 1,500+ projects delivered and 1,100+ client reviews on Fiverr, designing since 2021.
 
 ## Brand
 - Colors: accent orange `#F97316`, background near-black `#130F0B` (depth `#1B120A`), headings cream `#F0EAE4`, body warm grey `#A39A92`, lines `#2B231E`.
