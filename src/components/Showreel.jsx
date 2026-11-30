@@ -39,7 +39,7 @@ const Showreel = () => {
         <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-4 bg-gradient-to-t from-black/70 to-transparent">
           <div className="text-white">
             <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/70">Showreel</p>
-            <p className="font-display text-xl sm:text-3xl">{showreel.title}</p>
+            <p className="hidden sm:block font-display text-3xl">{showreel.title}</p>
           </div>
           <button
             onClick={() => setMuted((m) => !m)}
