@@ -9,7 +9,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
 
 ## Current work
-- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor`) → Process (+ agency comparison) → Studio (founder + team, data `founder`, `team`) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
+- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor`) → Process (+ agency comparison) → Studio (founder + team, data `founder`, `team`) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
 - Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
 - New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
@@ -20,11 +20,10 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 - Routes are in `src/Routes/Routes.jsx`: `/`, `/contactSection`, `/aboutSection`, `/team`.
 
 ## Hosting (changed 30 Nov 2026)
-- **Vercel** is the main host: project `saifurhub` → https://saifurhub.vercel.app. Every push to `main` deploys production.
+- **Vercel** is the main host: project `saifurhub` → **https://saifurhub.com** (custom domain, Vercel DNS, verified 30 Nov 2026; also https://saifurhub.vercel.app). Every push to `main` deploys production.
 - `vercel.json` sends every route to `index.html` so SPA routes work when opened directly. Keep it.
 - The Vercel project has two environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 - The old **Cloudflare Pages** site (saifurhub.pages.dev) still builds from `main`. It has no Supabase env vars, so it shows the JSON fallback data and the contact form falls back to WhatsApp. It is waiting to be retired.
-- The custom domain `saifurhub.com` is not connected to Vercel yet. `public/CNAME` is left over from older hosting.
 
 ## Data and database (Supabase, added 30 Nov 2026)
 - Supabase project: `saifurhub-portfolio` (ref `eoidncwtqxgczwvjlrpi`, region eu-west-2).
@@ -53,6 +52,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 
 ## Brand
 - Colors: accent orange `#F97316`, background near-black `#130F0B` (depth `#1B120A`), headings cream `#F0EAE4`, body warm grey `#A39A92`, lines `#2B231E`.
+- Default theme: phones (<768px) start in light, larger screens follow the system setting; a saved toggle choice always wins (inline script in `index.html`).
 - Theme tokens live in `src/index.css` (`--color-accent`, `--color-fg`…). Use the tokens and Tailwind classes (`text-accent`, `bg-card`, `border-line`), not hard-coded hex values.
 - Fonts: Instrument Serif for display headlines (italic + orange to highlight one word), Manrope for body and UI, JetBrains Mono for small labels and numbers.
 - Style: dark, premium, editorial. Big serif headlines, one orange accent, pill buttons, thin lines, plenty of space. Light and dark themes both exist (`ThemeToggle`), so check both.

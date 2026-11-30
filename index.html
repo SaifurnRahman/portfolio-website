@@ -17,11 +17,13 @@
       rel="stylesheet"
     />
     <script>
-      // Apply the saved (or system) theme before the page paints, to avoid a flash.
+      // Apply the saved theme before the page paints, to avoid a flash.
+      // No saved choice: phones start light, larger screens follow the system.
       (function () {
         try {
           var saved = localStorage.getItem('theme');
-          var dark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+          var phone = window.matchMedia('(max-width: 767px)').matches;
+          var dark = saved ? saved === 'dark' : !phone && !window.matchMedia('(prefers-color-scheme: light)').matches;
           document.documentElement.classList.toggle('dark', dark);
         } catch (e) {
           document.documentElement.classList.add('dark');

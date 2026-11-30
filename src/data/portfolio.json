@@ -1127,10 +1127,10 @@
     }
   },
   "showreel": {
-    "title": "Print-ready streetwear graphics",
-    "caption": "Tee graphics, mockups and print files from the studio.",
-    "src": "/work/video/streetwear-tees-showreel.mp4",
-    "poster": "/work/video/streetwear-tees-showreel.webp"
+    "title": "Look like the brand you're becoming",
+    "caption": "SaifurHub studio intro.",
+    "src": "/work/video/saifurhub-intro.mp4",
+    "poster": "/work/video/saifurhub-intro.webp"
   },
   "proof": {
     "stats": [
@@ -1224,6 +1224,31 @@
             "/work/branding/digital-angel/04.jpg",
             "/work/branding/digital-angel/05.jpg"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "streetwear-tees",
+      "brand": "Streetwear Tee Collection",
+      "niche": "Apparel",
+      "what": [
+        "Tee graphics",
+        "Mockups",
+        "Print files"
+      ],
+      "line": "Bold graphic tees with vintage textures and street typography, delivered as print-ready files with mockups for the store.",
+      "cover": {
+        "type": "video",
+        "src": "/work/video/streetwear-tees-showreel.mp4",
+        "poster": "/work/video/streetwear-tees-showreel.webp"
+      },
+      "gallery": [
+        {
+          "title": "Streetwear Tee Collection",
+          "type": "video",
+          "src": "/work/video/streetwear-tees-showreel.mp4",
+          "poster": "/work/video/streetwear-tees-showreel.webp",
+          "ratio": "16/9"
         }
       ]
     },
