@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { HiSpeakerWave, HiSpeakerXMark } from 'react-icons/hi2';
+import { HiSpeakerWave, HiSpeakerXMark, HiPause, HiPlay } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 
 const { showreel } = data;
@@ -14,6 +14,8 @@ const VOLUME = 0.5;
 const Showreel = () => {
   const ref = useRef(null);
   const userMuted = useRef(false);
+  const userPaused = useRef(false);
+  const [paused, setPaused] = useState(false);
   const inView = useInView(ref, { margin: '0px 0px -10% 0px' });
   const [muted, setMuted] = useState(false);
 
@@ -25,6 +27,7 @@ const Showreel = () => {
       video.pause();
       return;
     }
+    if (userPaused.current) return; // the visitor paused it; respect that
     video.muted = muted;
     video.play().catch(() => {
       // Sound was blocked: play muted for now and unmute on first interaction.
@@ -48,6 +51,20 @@ const Showreel = () => {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
+
+  const togglePlay = () => {
+    const video = ref.current;
+    if (!video) return;
+    if (video.paused) {
+      userPaused.current = false;
+      video.play().catch(() => {});
+      setPaused(false);
+    } else {
+      userPaused.current = true;
+      video.pause();
+      setPaused(true);
+    }
+  };
 
   const toggleSound = () => {
     const next = !muted;
@@ -82,14 +99,23 @@ const Showreel = () => {
             <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/70">Showreel</p>
             <p className="hidden sm:block font-display text-3xl">{showreel.title}</p>
           </div>
-          <button
-            onClick={toggleSound}
-            data-sound-toggle
-            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-            className="shrink-0 w-11 h-11 rounded-full bg-white/15 hover:bg-accent text-white flex items-center justify-center backdrop-blur transition-colors"
-          >
-            {muted ? <HiSpeakerXMark size={18} /> : <HiSpeakerWave size={18} />}
-          </button>
+          <div className="shrink-0 flex items-center gap-2">
+            <button
+              onClick={togglePlay}
+              aria-label={paused ? 'Play video' : 'Pause video'}
+              className="w-11 h-11 rounded-full bg-white/15 hover:bg-accent text-white flex items-center justify-center backdrop-blur transition-colors"
+            >
+              {paused ? <HiPlay size={18} /> : <HiPause size={18} />}
+            </button>
+            <button
+              onClick={toggleSound}
+              data-sound-toggle
+              aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+              className="w-11 h-11 rounded-full bg-white/15 hover:bg-accent text-white flex items-center justify-center backdrop-blur transition-colors"
+            >
+              {muted ? <HiSpeakerXMark size={18} /> : <HiSpeakerWave size={18} />}
+            </button>
+          </div>
         </figcaption>
       </motion.figure>
     </section>
