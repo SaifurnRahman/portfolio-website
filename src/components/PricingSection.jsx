@@ -6,7 +6,7 @@ import SectionHeading from './ui/SectionHeading';
 
 const { packages } = data;
 
-// Packages without fixed prices: every project gets a custom quote.
+// Packages show starting prices only; every project gets a custom, negotiable quote.
 const PricingSection = ({ index = '05' }) => (
   <section id="packages" className="relative py-16 sm:py-28 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
@@ -30,6 +30,11 @@ const PricingSection = ({ index = '05' }) => (
             <div className="space-y-2">
               <h3 className="font-display text-4xl text-fg">{p.name}</h3>
               <p className="text-sm text-muted">{p.for}</p>
+            </div>
+            <div className="pb-6 border-b border-line">
+              <p className="label !text-[0.6rem]">Starting from</p>
+              <p className="mt-1 font-display text-5xl text-fg leading-none">{p.from}</p>
+              <p className="mt-2 text-xs text-muted">Flexible, based on your scope</p>
             </div>
             <ul className="space-y-3 text-sm text-fg">
               {p.includes.map((x) => (

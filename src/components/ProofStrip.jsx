@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HiArrowUpRight } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 
 const { proof } = data;
@@ -25,15 +24,6 @@ const ProofStrip = () => (
     </div>
     <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm">
       <p className="text-muted">{proof.regions}</p>
-      <a
-        href={proof.platform.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1.5 text-fg hover:text-accent transition-colors"
-      >
-        {proof.platform.label}
-        <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-      </a>
     </div>
   </section>
 );

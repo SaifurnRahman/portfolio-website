@@ -48,7 +48,7 @@
     "studioBio": "Saifur has designed for clothing and lifestyle brands since 2021: logos, custom lettering, tee graphics and merch for founders in the US, UK, Australia and Europe. He's also a frontend engineer, so the identity and the store come from the same hands. He started SaifurHub to give small labels the launch a big brand gets, without the agency timeline.",
     "credentials": [
       {
-        "title": "1,100+ Fiverr reviews",
+        "title": "1,100+ client reviews",
         "text": "From 1,500+ projects for brands worldwide"
       },
       {
@@ -304,7 +304,7 @@
     },
     {
       "q": "How much does it cost?",
-      "a": "Every project is quoted on its scope. Send a short brief and we'll reply with a custom quote within 24 hours."
+      "a": "Packages start from the prices shown, and the final quote depends on your scope. Smaller scope, early-stage brand or a tight budget? Tell us, and we'll shape the package to fit."
     },
     {
       "q": "Do you work with brands outside fashion?",
@@ -312,7 +312,7 @@
     },
     {
       "q": "How do I pay?",
-      "a": "50% upfront to book your slot and 50% on delivery, by Wise, Payoneer or bank transfer. Fiverr works too if you prefer buyer protection."
+      "a": "50% upfront to book your slot and 50% on delivery, by Wise, Payoneer or bank transfer."
     },
     {
       "q": "What files do I get?",
@@ -1066,7 +1066,7 @@
     {
       "id": 1,
       "name": "acchan1",
-      "role": "Fiverr client · Australia",
+      "role": "Client · Australia",
       "content": "I love working with Saif. He is creative, a great communicator, responsive and very easy to work with. He's created a fabulous visual direction for us. This is our second project and there will be many more.",
       "rating": 5,
       "project": "Ongoing collaboration"
@@ -1074,7 +1074,7 @@
     {
       "id": 2,
       "name": "rickeysmind74",
-      "role": "Fiverr client · USA",
+      "role": "Client · USA",
       "content": "Saif always does a great job. He's done several jobs for me in the past, and all have been done faster than expected. He's my go to graphic designer. Fiverr is lucky to have him on their platform. I highly recommend you give him a try.",
       "rating": 5,
       "project": "Repeat client"
@@ -1082,7 +1082,7 @@
     {
       "id": 3,
       "name": "dfrye37",
-      "role": "Fiverr client · USA",
+      "role": "Client · USA",
       "content": "Saif is wonderful to work with. He's creative and accommodating and makes the process productive and enjoyable. I would prefer that no one else use him, but that's just me being selfish. I cannot recommend him enough.",
       "rating": 5,
       "project": "T-shirt & merch design"
@@ -1090,7 +1090,7 @@
     {
       "id": 4,
       "name": "beckyhopwood",
-      "role": "Fiverr client · Spain",
+      "role": "Client · Spain",
       "content": "Able to conceptualize and create incredible designs from a brief. Will definitely work with him again. Great professional!",
       "rating": 5,
       "project": "Second project"
@@ -1098,7 +1098,7 @@
     {
       "id": 5,
       "name": "lozzedwards93",
-      "role": "Fiverr client · UK",
+      "role": "Client · UK",
       "content": "Excellent communication. Created a design that was exactly what I wanted and was really polite and understanding about minor changes. I would certainly recommend and use again.",
       "rating": 5,
       "project": "ROAM Studios"
@@ -1106,7 +1106,7 @@
     {
       "id": 6,
       "name": "brook_lynn803",
-      "role": "Fiverr client · USA",
+      "role": "Client · USA",
       "content": "Excellent experience! Saif was very patient, responsive, and paid close attention to detail. He manually recreated my design as a clean vector, made revisions without hesitation, and even created a complete custom A–Z vector alphabet for future designs.",
       "rating": 5,
       "project": "Vector recreation"
@@ -1151,11 +1151,7 @@
         "label": "Days to launch"
       }
     ],
-    "regions": "Clients across the US, UK, Canada, Australia and Europe",
-    "platform": {
-      "label": "See reviews on Fiverr",
-      "url": "https://www.fiverr.com/saif_chowdhury"
-    }
+    "regions": "Clients across the US, UK, Canada, Australia and Europe"
   },
   "cases": [
     {
@@ -1475,7 +1471,7 @@
     ]
   },
   "packages": {
-    "note": "Every project is quoted on its scope. Send a brief and get a custom quote within 24 hours, in USD or BDT.",
+    "note": "Starting prices to give you an idea. Every brand is different, so the final quote follows your scope, timeline and budget, and it's always open to discussion.",
     "items": [
       {
         "name": "Launch Kit",
@@ -1485,7 +1481,8 @@
           "Colour and type system",
           "Social templates",
           "Mockups"
-        ]
+        ],
+        "from": "$600"
       },
       {
         "name": "Brand Launch",
@@ -1495,7 +1492,8 @@
           "Shopify store or custom site",
           "Brand guide"
         ],
-        "featured": true
+        "featured": true,
+        "from": "$1,800"
       },
       {
         "name": "Full Launch",
@@ -1504,7 +1502,8 @@
           "Everything in Brand Launch",
           "Product commercial",
           "Launch reels"
-        ]
+        ],
+        "from": "$3,000"
       }
     ]
   }

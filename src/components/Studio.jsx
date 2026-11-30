@@ -5,7 +5,7 @@ import { HiArrowUpRight } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 
-const { founder, team, socials, proof } = data;
+const { founder, team, socials } = data;
 const ease = [0.22, 1, 0.36, 1];
 const linkedin = socials.find((s) => s.platform === 'LinkedIn');
 
@@ -67,15 +67,6 @@ const Studio = () => (
                 <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             )}
-            <a
-              href={proof.platform.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 h-11 px-5 rounded-full border border-line text-sm text-fg hover:border-accent/60 transition-colors"
-            >
-              Fiverr profile
-              <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
           </div>
         </motion.div>
       </div>
