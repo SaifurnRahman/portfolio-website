@@ -39,7 +39,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 
 - Row Level Security is on for all three tables. Never weaken it, and never put a service-role or secret key in frontend code. The publishable key is meant to be public.
 - To add a project or review, add a row in Supabase. No code change is needed. Keep `portfolio.json` roughly in sync, because it is the fallback.
-- The contact form saves the message to `messages`. If that fails, it opens WhatsApp with the message already written, so no lead is lost.
+- The contact form saves the message to `messages` and, at the same time, emails it to `contact.email` through FormSubmit (`src/lib/notify.js`, no key needed). If both fail, it opens WhatsApp with the message already written, so no lead is lost.
 - Everything else (studio, founder, team, services, pricing, faq, work/branding galleries, skills, socials, contact details) still comes from `src/data/portfolio.json`.
 
 ## Content rules

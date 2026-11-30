@@ -6,6 +6,7 @@ import data from '../data/portfolio.json';
 import SectionHeading from '../components/ui/SectionHeading';
 import LocalTime from '../components/ui/LocalTime';
 import { insertRow } from '../lib/supabase';
+import { sendLeadEmail } from '../lib/notify';
 
 const ease = [0.22, 1, 0.36, 1];
 const projectTypes = ['Brand identity', 'Website / Shopify', 'Launch content', 'Full launch', 'Something else'];
@@ -69,32 +70,35 @@ const ContactSection = ({ index }) => {
     window.open(`${whatsappUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
-  // Messages are saved to Supabase. If that fails, WhatsApp opens with the
-  // message already written so the lead is never lost.
+  // Each message is saved to Supabase AND emailed to the studio inbox (FormSubmit),
+  // in parallel. If both fail, WhatsApp opens with the message already written.
   const handleSubmit = async (e) => {
     e.preventDefault();
     const formEl = e.target;
     const form = new FormData(formEl);
+    const lead = {
+      name: form.get('name'),
+      email: form.get('email'),
+      subject: form.get('subject') || projectType,
+      message: form.get('message'),
+      project_type: projectType,
+      budget: form.get('budget'),
+      brand_link: form.get('brand_link') || null,
+    };
     setSending(true);
-    try {
-      await insertRow('messages', {
-        name: form.get('name'),
-        email: form.get('email'),
-        subject: form.get('subject') || projectType,
-        message: form.get('message'),
-        project_type: projectType,
-        budget: form.get('budget'),
-        brand_link: form.get('brand_link') || null,
-      });
+    const [saved, mailed] = await Promise.allSettled([
+      insertRow('messages', lead),
+      sendLeadEmail(email, lead),
+    ]);
+    if (saved.status === 'fulfilled' || mailed.status === 'fulfilled') {
       setFormStatus('Thanks! Your message is in. We reply within 24 hours.');
       formEl.reset();
-    } catch {
+    } else {
       openWhatsApp(form);
       setFormStatus('WhatsApp opened. Press send there to deliver your message.');
-    } finally {
-      setSending(false);
-      setTimeout(() => setFormStatus(''), 8000);
     }
+    setSending(false);
+    setTimeout(() => setFormStatus(''), 8000);
   };
 
   return (
