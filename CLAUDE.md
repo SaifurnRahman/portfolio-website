@@ -1,6 +1,6 @@
 # SaifurHub portfolio — context for Claude Code
 
-The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It sells launches for fashion & lifestyle brands (identity, website, AI ads). Visitors are international brand founders (US, UK, EU, AU, CA, UAE), so all site copy is in English.
+The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif with a small specialist team (video, UI/UX, motion). Never call it a one-person studio or say work is "built by one person". It sells launches for fashion & lifestyle brands (identity, website, AI ads). Visitors are international brand founders (US, UK, EU, AU, CA, UAE), so all site copy is in English.
 
 ## Before you start
 1. Run `git pull origin main`. Work is also done from Claude on the web, which pushes straight to `main`.
