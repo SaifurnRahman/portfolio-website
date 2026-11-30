@@ -10,6 +10,9 @@ const { showreel } = data;
 // happens it starts muted and turns the sound on at the first tap, click,
 // scroll or key press (unless the visitor muted it themselves).
 const VOLUME = 0.5;
+// Phones get a lighter 480p file so the film starts faster on mobile data.
+const isPhone = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+const videoSrc = isPhone && showreel.srcMobile ? showreel.srcMobile : showreel.src;
 
 const Showreel = () => {
   const ref = useRef(null);
@@ -86,12 +89,13 @@ const Showreel = () => {
       >
         <video
           ref={ref}
-          src={showreel.src}
+          src={videoSrc}
           poster={showreel.poster}
           muted={muted}
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          autoPlay
           className="w-full aspect-video object-cover"
         />
         <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-4 bg-gradient-to-t from-black/70 to-transparent">

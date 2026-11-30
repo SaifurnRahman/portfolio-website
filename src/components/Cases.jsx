@@ -11,14 +11,14 @@ const pad = (n) => String(n).padStart(2, '0');
 // Cover video plays muted only while the card is on screen.
 const CoverVideo = ({ src, poster }) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { margin: '100px' });
+  const inView = useInView(ref, { margin: '400px 0px' });
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     if (inView) v.play().catch(() => {});
     else v.pause();
   }, [inView]);
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" className="w-full h-full object-cover" />;
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="w-full h-full object-cover" />;
 };
 
 const slideCount = (c) => c.gallery.reduce((n, g) => n + (g.type === 'carousel' ? g.slides.length : 1), 0);

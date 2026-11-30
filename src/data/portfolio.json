@@ -1130,7 +1130,8 @@
     "title": "Look like the brand you're becoming",
     "caption": "SaifurHub studio intro.",
     "src": "/work/video/saifurhub-intro.mp4",
-    "poster": "/work/video/saifurhub-intro.webp"
+    "poster": "/work/video/saifurhub-intro.webp",
+    "srcMobile": "/work/video/saifurhub-intro-mobile.mp4"
   },
   "proof": {
     "stats": [
@@ -1239,8 +1240,8 @@
       "line": "Bold graphic tees with vintage textures and street typography, delivered as print-ready files with mockups for the store.",
       "cover": {
         "type": "video",
-        "src": "/work/video/streetwear-tees-showreel.mp4",
-        "poster": "/work/video/streetwear-tees-showreel.webp"
+        "src": "/work/video/streetwear-tees-cover.mp4",
+        "poster": "/work/video/streetwear-tees-cover.webp"
       },
       "gallery": [
         {
