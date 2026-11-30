@@ -47,7 +47,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 - Sell the outcome (a launched brand), never "AI" or the tools.
 - Voice: confident, short, specific, founder-to-founder. No buzzwords ("synergy", "elevate", "cutting-edge").
 - Email is `saifurrahman24to7@gmail.com` (letter "o", confirmed by Saif).
-- Prices: show **starting prices only** ("Starting from": Launch Kit $600, Brand Launch $1,800, Full Launch $3,000), always framed as flexible and negotiable. Never show floors or discounts.
+- Prices: show **starting prices only** ("Starting from": Launch Kit $300, Brand Launch $900, Full Launch $1,500), always framed as flexible and negotiable. Never show floors or discounts.
 - Don't link to Fiverr anywhere on the site (Saif's request). Stats can mention reviews, but not the platform.
 - Stats (confirmed by Saif): 1,500+ projects delivered and 1,100+ client reviews on Fiverr, designing since 2021.
 

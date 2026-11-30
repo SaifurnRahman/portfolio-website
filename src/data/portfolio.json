@@ -1482,7 +1482,7 @@
           "Social templates",
           "Mockups"
         ],
-        "from": "$600"
+        "from": "$300"
       },
       {
         "name": "Brand Launch",
@@ -1493,7 +1493,7 @@
           "Brand guide"
         ],
         "featured": true,
-        "from": "$1,800"
+        "from": "$900"
       },
       {
         "name": "Full Launch",
@@ -1503,7 +1503,7 @@
           "Product commercial",
           "Launch reels"
         ],
-        "from": "$3,000"
+        "from": "$1,500"
       }
     ]
   }
