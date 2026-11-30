@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { HiArrowUp, HiArrowUpRight } from 'react-icons/hi2';
-import { Link } from 'react-router';
 import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 import { NavLink } from './Navbar';
 import LocalTime from './ui/LocalTime';
 import Magnetic from './ui/Magnetic';
+import Logo from './ui/Logo';
 
 const { studio, contact, socials, navLinks } = data;
 
@@ -26,22 +26,22 @@ const Footer = () => {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-8"
         >
           <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] tracking-tight text-fg max-w-3xl">
-            Let's build something <em className="text-accent">worth remembering.</em>
+            Ready to launch <em className="text-accent">your brand?</em>
           </h2>
           <Magnetic className="shrink-0 self-start lg:self-auto">
-            <Link
-              to="/contactSection"
+            <a
+              href="/#contact"
               className="group shrink-0 inline-flex items-center gap-3 h-14 px-7 rounded-full bg-accent text-white font-semibold shadow-lg shadow-accent/25 self-start lg:self-auto"
             >
               Start a project
               <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+            </a>
           </Magnetic>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pt-10 border-t border-line">
           <div className="lg:col-span-5 space-y-3">
-            <p className="font-display text-3xl text-fg">{studio.name}</p>
+            <Logo className="h-14 -ml-3" />
             <p className="text-sm text-muted leading-relaxed max-w-sm">{studio.footerBio}</p>
             <a href={`mailto:${contact.email}`} className="inline-block text-sm text-fg hover:text-accent break-all">
               {contact.email}

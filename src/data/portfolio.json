@@ -3,77 +3,146 @@
     "name": "SaifurHub",
     "brandName": "Saifur",
     "brandSuffix": "Hub",
-    "label": "Creative digital studio",
+    "label": "Brand studio for fashion & lifestyle",
     "location": "Dhaka, Bangladesh",
     "timezone": "Asia/Dhaka",
     "available": true,
     "availability": "Taking new projects",
     "headline": "We craft",
-    "rotating": ["websites.", "UI / UX.", "brand designs.", "video edits.", "motion graphics.", "animations."],
-    "tagline": "SaifurHub is a creative studio from Dhaka. Our small team designs and builds websites, creates graphics, and edits and animates videos for brands and startups.",
-    "keywords": ["Website Development", "UI / UX Design", "Video Editing", "Motion Graphics", "Animation", "Poster Design", "Flyer Design", "Brand Identity"],
-    "footerBio": "A creative digital studio for websites, interfaces, graphics and motion content that people remember."
+    "rotating": [
+      "websites.",
+      "UI / UX.",
+      "brand designs.",
+      "video edits.",
+      "motion graphics.",
+      "animations."
+    ],
+    "tagline": "SaifurHub launches fashion and lifestyle brands: identity, website and launch ads, ready in 14 days.",
+    "keywords": [
+      "Website Development",
+      "UI / UX Design",
+      "Video Editing",
+      "Motion Graphics",
+      "Animation",
+      "Poster Design",
+      "Flyer Design",
+      "Brand Identity"
+    ],
+    "footerBio": "A brand studio that launches fashion and lifestyle brands: identity, website and launch content, built for founders who want to look as big as they plan to be."
   },
-
   "founder": {
     "name": "Saifur Rahman",
     "shortName": "Saifur",
     "role": "Founder & Owner",
     "focus": "Design & Development",
     "bio": "Saifur started SaifurHub after years of freelance logo, t-shirt and web projects for clients around the world. He leads the studio and personally handles design and development, from brand identity and UI to full-stack websites.",
-    "skills": ["UI / UX", "Graphic Design", "Branding", "React / Next.js", "Full-Stack Development"]
+    "skills": [
+      "UI / UX",
+      "Graphic Design",
+      "Branding",
+      "React / Next.js",
+      "Full-Stack Development"
+    ]
   },
-
   "team": [
     {
       "name": "MD Santo",
       "role": "Video Editor",
       "icon": "FaVideo",
       "description": "Edits reels, promos, YouTube videos and ads with clean cuts, colour grading, sound and subtitles.",
-      "tags": ["Reels", "YouTube", "Ads"]
+      "tags": [
+        "Reels",
+        "YouTube",
+        "Ads"
+      ]
     },
     {
       "name": "Shariar Khan",
       "role": "UI / UX Designer",
       "icon": "FaPencilRuler",
       "description": "Designs user-friendly interfaces, wireframes and clickable prototypes for websites and apps.",
-      "tags": ["Wireframes", "Prototypes", "Figma"]
+      "tags": [
+        "Wireframes",
+        "Prototypes",
+        "Figma"
+      ]
     },
     {
       "name": "Hossain Khan",
       "role": "Motion Designer",
       "icon": "FaFilm",
       "description": "Creates animated titles, logo reveals, explainer graphics and social media animations.",
-      "tags": ["Logo reveals", "Explainers", "Animation"]
+      "tags": [
+        "Logo reveals",
+        "Explainers",
+        "Animation"
+      ]
     }
   ],
-
   "contact": {
     "email": "saifurrahman24to7@gmail.com",
     "phone": "01822690061",
     "whatsappNumber": "8801822690061",
     "intro": "Have a project in mind? Tell us about it and we will get back to you, or reach us directly below."
   },
-
   "socials": [
-    { "platform": "Facebook", "icon": "FaFacebookF", "url": "https://www.facebook.com/saifchowdhury2002" },
-    { "platform": "Twitter", "icon": "FaTwitter", "url": "https://x.com/mdsaifur2002" },
-    { "platform": "Instagram", "icon": "FaInstagram", "url": "https://www.instagram.com/saif_chowdhury02/" },
-    { "platform": "LinkedIn", "icon": "FaLinkedinIn", "url": "https://www.linkedin.com/in/saifurdevv/" },
-    { "platform": "YouTube", "icon": "FaYoutube", "url": "#" },
-    { "platform": "GitHub", "icon": "FaGithub", "url": "https://github.com/SaifurnRahman" }
+    {
+      "platform": "Facebook",
+      "icon": "FaFacebookF",
+      "url": "https://www.facebook.com/saifchowdhury2002"
+    },
+    {
+      "platform": "Twitter",
+      "icon": "FaTwitter",
+      "url": "https://x.com/mdsaifur2002"
+    },
+    {
+      "platform": "Instagram",
+      "icon": "FaInstagram",
+      "url": "https://www.instagram.com/saif_chowdhury02/"
+    },
+    {
+      "platform": "LinkedIn",
+      "icon": "FaLinkedinIn",
+      "url": "https://www.linkedin.com/in/saifurdevv/"
+    },
+    {
+      "platform": "YouTube",
+      "icon": "FaYoutube",
+      "url": "#"
+    },
+    {
+      "platform": "GitHub",
+      "icon": "FaGithub",
+      "url": "https://github.com/SaifurnRahman"
+    }
   ],
-
   "navLinks": [
-    { "name": "Home", "href": "/#home" },
-    { "name": "About", "href": "/aboutSection" },
-    { "name": "Services", "href": "/#services" },
-    { "name": "Projects", "href": "/#projects" },
-    { "name": "Pricing", "href": "/#pricing" },
-    { "name": "Team", "href": "/team" },
-    { "name": "Contact", "href": "/contactSection" }
+    {
+      "name": "Work",
+      "href": "/#work"
+    },
+    {
+      "name": "Services",
+      "href": "/#services"
+    },
+    {
+      "name": "Process",
+      "href": "/#process"
+    },
+    {
+      "name": "Packages",
+      "href": "/#packages"
+    },
+    {
+      "name": "About",
+      "href": "/aboutSection"
+    },
+    {
+      "name": "Contact",
+      "href": "/#contact"
+    }
   ],
-
   "about": {
     "headline": "Design, code & motion under one roof",
     "intro": "**SaifurHub** is a creative digital studio founded by Saifur Rahman in Dhaka, Bangladesh.",
@@ -99,46 +168,69 @@
       }
     ]
   },
-
   "services": [
     {
       "icon": "FaLaptopCode",
       "title": "Website Development",
       "description": "Fast, responsive websites and full-stack web apps built with React, Next.js, Node.js and MongoDB, from landing pages to complete platforms.",
-      "tags": ["Websites", "Web apps", "E-commerce"]
+      "tags": [
+        "Websites",
+        "Web apps",
+        "E-commerce"
+      ]
     },
     {
       "icon": "FaPencilRuler",
       "title": "UI / UX Design",
       "description": "Clear, user-friendly interfaces and clickable prototypes designed in Figma, so your product looks great and is easy to use on every screen.",
-      "tags": ["Wireframes", "Prototypes", "Design systems"]
+      "tags": [
+        "Wireframes",
+        "Prototypes",
+        "Design systems"
+      ]
     },
     {
       "icon": "FaPalette",
       "title": "Graphic Design",
       "description": "Eye-catching posters, flyers, social media posts, logos and t-shirt designs, with strong typography and print-ready files.",
-      "tags": ["Posters", "Flyers", "Logos", "T-shirts"]
+      "tags": [
+        "Posters",
+        "Flyers",
+        "Logos",
+        "T-shirts"
+      ]
     },
     {
       "icon": "FaVideo",
       "title": "Video Editing",
       "description": "Reels, promos, YouTube videos and ads edited with clean cuts, colour grading, sound design, subtitles and smooth transitions.",
-      "tags": ["Reels", "YouTube", "Ads"]
+      "tags": [
+        "Reels",
+        "YouTube",
+        "Ads"
+      ]
     },
     {
       "icon": "FaFilm",
       "title": "Motion Graphics",
       "description": "Animated titles, logo reveals, lower thirds and explainer graphics that make your videos and brand feel alive.",
-      "tags": ["Logo reveals", "Titles", "Explainers"]
+      "tags": [
+        "Logo reveals",
+        "Titles",
+        "Explainers"
+      ]
     },
     {
       "icon": "FaMagic",
       "title": "Animation",
       "description": "Animated social posts, ads and website animations, taken from idea and storyboard to the final render.",
-      "tags": ["Social media", "Ads", "Web"]
+      "tags": [
+        "Social media",
+        "Ads",
+        "Web"
+      ]
     }
   ],
-
   "pricing": {
     "currency": "USD",
     "note": "Prices are a starting point. Every project begins with a free call so we can match the package to your goals.",
@@ -148,7 +240,13 @@
         "price": 99,
         "period": "one-time",
         "tagline": "For new brands that need a strong identity.",
-        "features": ["Logo & brand identity", "Colour & font system", "Social media kit (5 templates)", "2 revision rounds", "Source files included"],
+        "features": [
+          "Logo & brand identity",
+          "Colour & font system",
+          "Social media kit (5 templates)",
+          "2 revision rounds",
+          "Source files included"
+        ],
         "cta": "Start my brand"
       },
       {
@@ -157,7 +255,13 @@
         "period": "per month",
         "popular": true,
         "tagline": "For brands ready to post and sell every week.",
-        "features": ["Everything in Start", "5 streetwear designs", "4 edited reels", "8 Instagram post designs", "Priority WhatsApp support"],
+        "features": [
+          "Everything in Start",
+          "5 streetwear designs",
+          "4 edited reels",
+          "8 Instagram post designs",
+          "Priority WhatsApp support"
+        ],
         "cta": "Grow my brand"
       },
       {
@@ -165,39 +269,39 @@
         "price": 500,
         "period": "one-time",
         "tagline": "For brands launching a full online store.",
-        "features": ["Everything in Grow (first month)", "E-commerce website", "Product pages & checkout", "Launch content plan", "30 days of support"],
+        "features": [
+          "Everything in Grow (first month)",
+          "E-commerce website",
+          "Product pages & checkout",
+          "Launch content plan",
+          "30 days of support"
+        ],
         "cta": "Launch my brand"
       }
     ]
   },
-
   "faq": [
     {
-      "q": "How long does a logo take?",
-      "a": "First concepts are usually ready in 3–5 days, then 1–2 days for each revision round. Need it sooner? Ask about rush delivery."
+      "q": "How fast can you launch my brand?",
+      "a": "Most launches take 14 days from the brief to final files. Identity-only projects are often faster."
     },
     {
-      "q": "Do you do revisions?",
-      "a": "Yes. Every package includes revision rounds: 2 on Start, 3 on Grow and Launch. Small tweaks after delivery are free for 7 days."
+      "q": "How much does it cost?",
+      "a": "Every project is quoted on its scope. Send a short brief and we'll reply with a custom quote within 24 hours."
+    },
+    {
+      "q": "Do you work with brands outside fashion?",
+      "a": "Yes. Food, beauty, creators and events use the same process: identity, store and launch content."
     },
     {
       "q": "How do I pay?",
-      "a": "50% upfront to book your slot and 50% on delivery. You can pay through Fiverr or Upwork for buyer protection, or directly by bank transfer, PayPal or Wise."
+      "a": "50% upfront to book your slot and 50% on delivery, by Wise, Payoneer or bank transfer. Fiverr works too if you prefer buyer protection."
     },
     {
-      "q": "How long does a website take?",
-      "a": "A landing page takes about one week. A full e-commerce store takes 3–4 weeks, depending on the number of pages and features."
-    },
-    {
-      "q": "Do you work with clients outside Bangladesh?",
-      "a": "Yes, most of our clients are in the US, UK, Canada and Europe. We work across time zones over WhatsApp, email and video calls."
-    },
-    {
-      "q": "What files will I get?",
-      "a": "Everything you need to print and post: source files (AI, PSD, SVG), 300 DPI PNGs and MP4 videos in the sizes you need, with full commercial rights."
+      "q": "What files do I get?",
+      "a": "Everything you need to print and post: source files (AI, PSD, SVG), print-ready PNGs and MP4s, with full commercial rights."
     }
   ],
-
   "projects": [
     {
       "id": 8,
@@ -205,7 +309,12 @@
       "category": "E-Commerce",
       "description": "Streetwear store for oversized graphic tees and hoodies, with drops, collections, currency switching for the UK, US, Canada and Europe, and a smooth animated shopping experience.",
       "image": "/work/web/northwell.webp",
-      "tech": ["React", "Tailwind CSS", "Motion", "Zustand"],
+      "tech": [
+        "React",
+        "Tailwind CSS",
+        "Motion",
+        "Zustand"
+      ],
       "liveUrl": "https://north-well.netlify.app/",
       "githubUrl": "https://github.com/SaifurnRahman/Northwell"
     },
@@ -215,7 +324,12 @@
       "category": "Marrage tracking",
       "description": "কবুল বলার পর থেকে প্রতিটা সেকেন্ডের হিসাব",
       "image": "https://i.ibb.co.com/hJn4W7Pt/Screenshot-27.png",
-      "tech": ["React", "Node.js", "Tailwind", "MongoDB"],
+      "tech": [
+        "React",
+        "Node.js",
+        "Tailwind",
+        "MongoDB"
+      ],
       "liveUrl": "https://kobul-counter.netlify.app/",
       "githubUrl": "https://github.com/SaifurnRahman/Kobul-Counter"
     },
@@ -225,7 +339,12 @@
       "category": "E-Commerce",
       "description": "নোয়াখালীর বিশ্বস্ত অর্গানিক খাবারের দোকান। ভেজালের এই সময়ে আমরা চাই প্রতিটি পরিবার যেন নিশ্চিন্তে খাঁটি খাবার খেতে পারে। তাই সুন্দরবনের মধু থেকে শুরু করে ঘানি ভাঙা সরিষার তেল, গাওয়া ঘি ও ঘরে ভাঙানো মসলা — সবকিছু আমরা নিজেরা যাচাই করে সংগ্রহ করি।.",
       "image": "https://i.ibb.co.com/PzP1Yp2X/Screenshot-25.png",
-      "tech": ["React", "Node.js", "Tailwind", "MongoDB"],
+      "tech": [
+        "React",
+        "Node.js",
+        "Tailwind",
+        "MongoDB"
+      ],
       "liveUrl": "https://rifat-organic-shop.netlify.app/",
       "githubUrl": "https://github.com/SaifurnRahman/rifat-organic-shop"
     },
@@ -235,7 +354,12 @@
       "category": "E-Commerce",
       "description": "Find trusted dentists, book appointments, make secure payments and manage your dental treatment from one simple platform.",
       "image": "https://i.postimg.cc/RF0WSbYf/Screenshot-23.png",
-      "tech": ["React", "Node.js", "Tailwind", "MongoDB"],
+      "tech": [
+        "React",
+        "Node.js",
+        "Tailwind",
+        "MongoDB"
+      ],
       "liveUrl": "https://dental-clinic-manage-system.netlify.app/",
       "githubUrl": "https://github.com/SaifurnRahman/Dentel-Clinic-Management-System"
     },
@@ -245,7 +369,12 @@
       "category": "Tracker website",
       "description": "ছোটবেলায় যা যা করেছেন টিক দিন, আর বানিয়ে ফেলুন নিজের শৈশবের কার্ড।",
       "image": "https://i.ibb.co.com/ym5YDfBg/Screenshot-26.png",
-      "tech": ["React", "Node.js", "Tailwind", "MongoDB"],
+      "tech": [
+        "React",
+        "Node.js",
+        "Tailwind",
+        "MongoDB"
+      ],
       "liveUrl": "https://amar-shoishob.netlify.app/",
       "githubUrl": "https://github.com/SaifurnRahman/amar-shoishob"
     },
@@ -255,7 +384,12 @@
       "category": "Web Apps",
       "description": "The centralized platform to explore campus organizations, track your engagement history, and collaborate on high-impact projects.",
       "image": "https://i.ibb.co.com/Y48Czswv/Screenshot-21.png",
-      "tech": ["React", "Tailwind CSS", "Framer Motion", "HTML5 Canvas"],
+      "tech": [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "HTML5 Canvas"
+      ],
       "liveUrl": "https://unicarebd.netlify.app/",
       "githubUrl": "https://github.com/SaifurnRahman/university-club-membership-portal"
     },
@@ -265,7 +399,12 @@
       "category": "Branding",
       "description": "SaifurHUB delivers cutting-edge digital solutions. From stunning graphic design to powerful web development and strategic brand promotion..",
       "image": "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=1000&auto=format&fit=crop",
-      "tech": ["Illustrator", "Typography", "UI/UX", "Figma"],
+      "tech": [
+        "Illustrator",
+        "Typography",
+        "UI/UX",
+        "Figma"
+      ],
       "liveUrl": "https://saifurhub-it-agency-xxqt.bolt.host/",
       "githubUrl": "#"
     },
@@ -275,12 +414,16 @@
       "category": "Web Apps",
       "description": "NiyogBangla connects you with top employers across Bangladesh. Discover the right opportunities, apply easily, and move forward in your career — all in one place.",
       "image": "https://i.postimg.cc/FHdXjtfJ/Screenshot-24.png",
-      "tech": ["Next.js", "TypeScript", "Chart.js", "Tailwind"],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "Chart.js",
+        "Tailwind"
+      ],
       "liveUrl": "https://dragon-news-auth-1c028.web.app/",
       "githubUrl": "#"
     }
   ],
-
   "work": [
     {
       "id": "websites",
@@ -300,49 +443,88 @@
           "title": "Motion Co. Brand Identity",
           "type": "carousel",
           "slides": [
-            "/work/branding/motion-co/01.jpg", "/work/branding/motion-co/02.jpg", "/work/branding/motion-co/03.jpg",
-            "/work/branding/motion-co/04.jpg", "/work/branding/motion-co/05.jpg", "/work/branding/motion-co/06.jpg",
-            "/work/branding/motion-co/07.jpg", "/work/branding/motion-co/08.jpg", "/work/branding/motion-co/09.jpg",
-            "/work/branding/motion-co/10.jpg", "/work/branding/motion-co/11.jpg", "/work/branding/motion-co/12.jpg",
-            "/work/branding/motion-co/13.jpg", "/work/branding/motion-co/14.jpg", "/work/branding/motion-co/15.jpg"
+            "/work/branding/motion-co/01.jpg",
+            "/work/branding/motion-co/02.jpg",
+            "/work/branding/motion-co/03.jpg",
+            "/work/branding/motion-co/04.jpg",
+            "/work/branding/motion-co/05.jpg",
+            "/work/branding/motion-co/06.jpg",
+            "/work/branding/motion-co/07.jpg",
+            "/work/branding/motion-co/08.jpg",
+            "/work/branding/motion-co/09.jpg",
+            "/work/branding/motion-co/10.jpg",
+            "/work/branding/motion-co/11.jpg",
+            "/work/branding/motion-co/12.jpg",
+            "/work/branding/motion-co/13.jpg",
+            "/work/branding/motion-co/14.jpg",
+            "/work/branding/motion-co/15.jpg"
           ],
-          "tags": ["Logo", "Lettering", "Brand identity", "Streetwear"],
+          "tags": [
+            "Logo",
+            "Lettering",
+            "Brand identity",
+            "Streetwear"
+          ],
           "description": "A 70s-inspired hand-lettered wordmark for a streetwear label: primary and outlined wordmarks, monogram, woven label, colour palette, and apparel, packaging and billboard mockups."
         },
         {
           "title": "Street Dreams Graffiti Identity",
           "type": "carousel",
           "slides": [
-            "/work/branding/street-dreams/01.jpg", "/work/branding/street-dreams/02.jpg", "/work/branding/street-dreams/03.jpg",
-            "/work/branding/street-dreams/04.jpg", "/work/branding/street-dreams/05.jpg", "/work/branding/street-dreams/06.jpg",
-            "/work/branding/street-dreams/07.jpg", "/work/branding/street-dreams/08.jpg", "/work/branding/street-dreams/09.jpg",
+            "/work/branding/street-dreams/01.jpg",
+            "/work/branding/street-dreams/02.jpg",
+            "/work/branding/street-dreams/03.jpg",
+            "/work/branding/street-dreams/04.jpg",
+            "/work/branding/street-dreams/05.jpg",
+            "/work/branding/street-dreams/06.jpg",
+            "/work/branding/street-dreams/07.jpg",
+            "/work/branding/street-dreams/08.jpg",
+            "/work/branding/street-dreams/09.jpg",
             "/work/branding/street-dreams/10.jpg"
           ],
-          "tags": ["Logo", "Graffiti lettering", "Brand identity", "Merch"],
+          "tags": [
+            "Logo",
+            "Graffiti lettering",
+            "Brand identity",
+            "Merch"
+          ],
           "description": "Graffiti lettering with a crown, arrows and paint drips, carried onto hoodies, tees, skate decks, patches, stickers, a mural and packaging."
         },
         {
           "title": "Digital Angel Streetwear Brand",
           "type": "carousel",
           "slides": [
-            "/work/branding/digital-angel/01.jpg", "/work/branding/digital-angel/02.jpg", "/work/branding/digital-angel/03.jpg",
-            "/work/branding/digital-angel/04.jpg", "/work/branding/digital-angel/05.jpg"
+            "/work/branding/digital-angel/01.jpg",
+            "/work/branding/digital-angel/02.jpg",
+            "/work/branding/digital-angel/03.jpg",
+            "/work/branding/digital-angel/04.jpg",
+            "/work/branding/digital-angel/05.jpg"
           ],
-          "tags": ["Logo", "Brand identity", "Merch", "Packaging"],
+          "tags": [
+            "Logo",
+            "Brand identity",
+            "Merch",
+            "Packaging"
+          ],
           "description": "A chrome, Y2K-style winged logo built into a full streetwear brand: brand guide, merch collection, woven labels, unboxing and a poster launch campaign."
         },
         {
           "title": "SaifurHub Logo System",
           "type": "image",
           "src": "/work/branding/saifurhub-logo-system.webp",
-          "tags": ["Brand identity", "Logo system"],
+          "tags": [
+            "Brand identity",
+            "Logo system"
+          ],
           "description": "Primary, stacked and icon versions in light, dark and orange."
         },
         {
           "title": "SaifurHub LinkedIn Cover",
           "type": "image",
           "src": "/work/branding/saifurhub-linkedin-cover.webp",
-          "tags": ["Social banner"],
+          "tags": [
+            "Social banner"
+          ],
           "description": "A clean cover that carries the brand onto LinkedIn."
         }
       ]
@@ -356,58 +538,139 @@
         {
           "title": "Void × Kraken: Drop 04 Campaign",
           "type": "carousel",
-          "slides": ["/work/social/void-kraken/01.webp", "/work/social/void-kraken/02.webp", "/work/social/void-kraken/03.webp", "/work/social/void-kraken/04.webp", "/work/social/void-kraken/05.webp"],
+          "slides": [
+            "/work/social/void-kraken/01.webp",
+            "/work/social/void-kraken/02.webp",
+            "/work/social/void-kraken/03.webp",
+            "/work/social/void-kraken/04.webp",
+            "/work/social/void-kraken/05.webp"
+          ],
           "description": "Full launch kit for a streetwear collab: seamless carousel, stories, fit check, two colourways and a feed planned as one system.",
-          "tags": ["Campaign", "Carousel", "Stories", "Feed"]
+          "tags": [
+            "Campaign",
+            "Carousel",
+            "Stories",
+            "Feed"
+          ]
         },
         {
           "title": "SaifurHub Social Banners",
           "type": "carousel",
-          "slides": ["/work/social/banners/01.webp", "/work/social/banners/02.webp", "/work/social/banners/03.webp", "/work/social/banners/04.webp"],
+          "slides": [
+            "/work/social/banners/01.webp",
+            "/work/social/banners/02.webp",
+            "/work/social/banners/03.webp",
+            "/work/social/banners/04.webp"
+          ],
           "description": "Profile cover banners in dark, light and orange styles for LinkedIn, X and other platforms.",
-          "tags": ["Banners", "Brand"]
+          "tags": [
+            "Banners",
+            "Brand"
+          ]
         },
         {
           "title": "7 Mistakes That Make Your Brand Look Cheap",
           "type": "carousel",
-          "slides": ["/work/social/mistakes/01.webp", "/work/social/mistakes/02.webp", "/work/social/mistakes/03.webp", "/work/social/mistakes/04.webp", "/work/social/mistakes/05.webp", "/work/social/mistakes/06.webp", "/work/social/mistakes/07.webp", "/work/social/mistakes/08.webp", "/work/social/mistakes/09.webp"],
+          "slides": [
+            "/work/social/mistakes/01.webp",
+            "/work/social/mistakes/02.webp",
+            "/work/social/mistakes/03.webp",
+            "/work/social/mistakes/04.webp",
+            "/work/social/mistakes/05.webp",
+            "/work/social/mistakes/06.webp",
+            "/work/social/mistakes/07.webp",
+            "/work/social/mistakes/08.webp",
+            "/work/social/mistakes/09.webp"
+          ],
           "description": "Educational carousel with one fix per slide.",
-          "tags": ["Carousel", "9 slides"]
+          "tags": [
+            "Carousel",
+            "9 slides"
+          ]
         },
         {
           "title": "Anatomy of a Tee That Sells",
           "type": "carousel",
-          "slides": ["/work/social/anatomy-of-a-tee/01.webp", "/work/social/anatomy-of-a-tee/02.webp", "/work/social/anatomy-of-a-tee/03.webp", "/work/social/anatomy-of-a-tee/04.webp", "/work/social/anatomy-of-a-tee/05.webp", "/work/social/anatomy-of-a-tee/06.webp", "/work/social/anatomy-of-a-tee/07.webp"],
+          "slides": [
+            "/work/social/anatomy-of-a-tee/01.webp",
+            "/work/social/anatomy-of-a-tee/02.webp",
+            "/work/social/anatomy-of-a-tee/03.webp",
+            "/work/social/anatomy-of-a-tee/04.webp",
+            "/work/social/anatomy-of-a-tee/05.webp",
+            "/work/social/anatomy-of-a-tee/06.webp",
+            "/work/social/anatomy-of-a-tee/07.webp"
+          ],
           "description": "Design breakdown of the Midnight Drift tee.",
-          "tags": ["Carousel", "Breakdown"]
+          "tags": [
+            "Carousel",
+            "Breakdown"
+          ]
         },
         {
           "title": "Your Instagram Page Is Not a Store",
           "type": "carousel",
-          "slides": ["/work/social/page-not-a-store/01.webp", "/work/social/page-not-a-store/02.webp", "/work/social/page-not-a-store/03.webp", "/work/social/page-not-a-store/04.webp", "/work/social/page-not-a-store/05.webp", "/work/social/page-not-a-store/06.webp"],
+          "slides": [
+            "/work/social/page-not-a-store/01.webp",
+            "/work/social/page-not-a-store/02.webp",
+            "/work/social/page-not-a-store/03.webp",
+            "/work/social/page-not-a-store/04.webp",
+            "/work/social/page-not-a-store/05.webp",
+            "/work/social/page-not-a-store/06.webp"
+          ],
           "description": "Why growing brands need their own website.",
-          "tags": ["Carousel", "Web offer"]
+          "tags": [
+            "Carousel",
+            "Web offer"
+          ]
         },
         {
           "title": "Meet the Founder",
           "type": "carousel",
-          "slides": ["/work/social/meet-the-founder/01.webp", "/work/social/meet-the-founder/02.webp", "/work/social/meet-the-founder/03.webp", "/work/social/meet-the-founder/04.webp"],
+          "slides": [
+            "/work/social/meet-the-founder/01.webp",
+            "/work/social/meet-the-founder/02.webp",
+            "/work/social/meet-the-founder/03.webp",
+            "/work/social/meet-the-founder/04.webp"
+          ],
           "description": "Introducing Saifur and how the studio works.",
-          "tags": ["Carousel", "Personal brand"]
+          "tags": [
+            "Carousel",
+            "Personal brand"
+          ]
         },
         {
           "title": "Free Brand Review Week",
           "type": "carousel",
-          "slides": ["/work/social/brand-review/01.webp", "/work/social/brand-review/02.webp", "/work/social/brand-review/03.webp", "/work/social/brand-review/04.webp", "/work/social/brand-review/05.webp"],
+          "slides": [
+            "/work/social/brand-review/01.webp",
+            "/work/social/brand-review/02.webp",
+            "/work/social/brand-review/03.webp",
+            "/work/social/brand-review/04.webp",
+            "/work/social/brand-review/05.webp"
+          ],
           "description": "Lead-generation offer with a clear call to action.",
-          "tags": ["Carousel", "Offer"]
+          "tags": [
+            "Carousel",
+            "Offer"
+          ]
         },
         {
           "title": "Daily Stories",
           "type": "carousel",
-          "slides": ["/work/social/stories/01.webp", "/work/social/stories/02.webp", "/work/social/stories/03.webp", "/work/social/stories/04.webp", "/work/social/stories/05.webp", "/work/social/stories/06.webp", "/work/social/stories/07.webp"],
+          "slides": [
+            "/work/social/stories/01.webp",
+            "/work/social/stories/02.webp",
+            "/work/social/stories/03.webp",
+            "/work/social/stories/04.webp",
+            "/work/social/stories/05.webp",
+            "/work/social/stories/06.webp",
+            "/work/social/stories/07.webp"
+          ],
           "description": "Seven story frames with polls and questions.",
-          "tags": ["Stories", "9:16"]
+          "tags": [
+            "Stories",
+            "9:16"
+          ]
         }
       ]
     },
@@ -424,7 +687,9 @@
           "src": "/work/motion/saifurhub-clean-build.mp4",
           "poster": "/work/motion/saifurhub-clean-build.webp",
           "ratio": "16/9",
-          "tags": ["Logo reveal"]
+          "tags": [
+            "Logo reveal"
+          ]
         },
         {
           "title": "SaifurHub: Hub Connect",
@@ -433,7 +698,9 @@
           "src": "/work/motion/saifurhub-hub-connect.mp4",
           "poster": "/work/motion/saifurhub-hub-connect.webp",
           "ratio": "16/9",
-          "tags": ["Logo reveal"]
+          "tags": [
+            "Logo reveal"
+          ]
         },
         {
           "title": "SaifurHub: Kinetic Cut",
@@ -442,7 +709,10 @@
           "src": "/work/motion/saifurhub-kinetic-cut.mp4",
           "poster": "/work/motion/saifurhub-kinetic-cut.webp",
           "ratio": "16/9",
-          "tags": ["Logo reveal", "Kinetic type"]
+          "tags": [
+            "Logo reveal",
+            "Kinetic type"
+          ]
         },
         {
           "title": "Mutate Co: Brush Draw",
@@ -451,7 +721,9 @@
           "src": "/work/motion/mutateco-brush-draw.mp4",
           "poster": "/work/motion/mutateco-brush-draw.webp",
           "ratio": "16/9",
-          "tags": ["Logo animation"]
+          "tags": [
+            "Logo animation"
+          ]
         },
         {
           "title": "Mutate Co: Slice Reveal",
@@ -460,7 +732,9 @@
           "src": "/work/motion/mutateco-slice-reveal.mp4",
           "poster": "/work/motion/mutateco-slice-reveal.webp",
           "ratio": "16/9",
-          "tags": ["Logo animation"]
+          "tags": [
+            "Logo animation"
+          ]
         },
         {
           "title": "Novair Co: Float Up",
@@ -469,7 +743,9 @@
           "src": "/work/motion/novairco-float-up.mp4",
           "poster": "/work/motion/novairco-float-up.webp",
           "ratio": "16/9",
-          "tags": ["Logo animation"]
+          "tags": [
+            "Logo animation"
+          ]
         },
         {
           "title": "Novair Co: Neon",
@@ -478,7 +754,10 @@
           "src": "/work/motion/novairco-neon.mp4",
           "poster": "/work/motion/novairco-neon.webp",
           "ratio": "16/9",
-          "tags": ["Logo animation", "Glow"]
+          "tags": [
+            "Logo animation",
+            "Glow"
+          ]
         },
         {
           "title": "Motion Co: Speed",
@@ -487,7 +766,9 @@
           "src": "/work/motion/motionco-speed.mp4",
           "poster": "/work/motion/motionco-speed.webp",
           "ratio": "16/9",
-          "tags": ["Logo animation"]
+          "tags": [
+            "Logo animation"
+          ]
         },
         {
           "title": "Stay Laced: Thread",
@@ -496,7 +777,9 @@
           "src": "/work/motion/staylaced-thread.mp4",
           "poster": "/work/motion/staylaced-thread.webp",
           "ratio": "16/9",
-          "tags": ["Logo animation"]
+          "tags": [
+            "Logo animation"
+          ]
         }
       ]
     },
@@ -514,7 +797,10 @@
           "ratio": "9/16",
           "duration": "0:29",
           "description": "Brand reel covering apparel, video and websites.",
-          "tags": ["Reel", "Brand"]
+          "tags": [
+            "Reel",
+            "Brand"
+          ]
         },
         {
           "title": "Paris Tee: Speed Design",
@@ -524,7 +810,10 @@
           "ratio": "9/16",
           "duration": "0:20",
           "description": "Speed-design reel showing a streetwear tee built step by step, from type to colour to mockup.",
-          "tags": ["Reel", "Speed design"]
+          "tags": [
+            "Reel",
+            "Speed design"
+          ]
         },
         {
           "title": "8 Logos, 1 Studio",
@@ -534,7 +823,10 @@
           "ratio": "9/16",
           "duration": "0:14",
           "description": "A reel showing eight logos in fourteen seconds.",
-          "tags": ["Reel", "Logo showcase"]
+          "tags": [
+            "Reel",
+            "Logo showcase"
+          ]
         },
         {
           "title": "Clothing Brand Reel",
@@ -544,7 +836,10 @@
           "ratio": "9/16",
           "duration": "0:18",
           "description": "Fast promo for streetwear clients, cut to music.",
-          "tags": ["Reel", "Music"]
+          "tags": [
+            "Reel",
+            "Music"
+          ]
         },
         {
           "title": "AI Productivity Explainer",
@@ -554,7 +849,10 @@
           "ratio": "9/16",
           "duration": "0:48",
           "description": "Animated explainer reel with kinetic text.",
-          "tags": ["Reel", "Explainer"]
+          "tags": [
+            "Reel",
+            "Explainer"
+          ]
         },
         {
           "title": "Custom Website Promo",
@@ -564,7 +862,10 @@
           "ratio": "16/9",
           "duration": "0:40",
           "description": "Service video showing a store, dashboard and build process.",
-          "tags": ["Promo", "Web"]
+          "tags": [
+            "Promo",
+            "Web"
+          ]
         },
         {
           "title": "MERN E-commerce Promo",
@@ -574,7 +875,10 @@
           "ratio": "16/9",
           "duration": "0:40",
           "description": "Walkthrough of a full-stack store from idea to launch.",
-          "tags": ["Promo", "Web"]
+          "tags": [
+            "Promo",
+            "Web"
+          ]
         },
         {
           "title": "Streetwear Tee Promo",
@@ -584,7 +888,10 @@
           "ratio": "16/9",
           "duration": "0:40",
           "description": "Showcase of custom tee designs and what clients receive.",
-          "tags": ["Promo", "Apparel"]
+          "tags": [
+            "Promo",
+            "Apparel"
+          ]
         },
         {
           "title": "Logo Design Promo",
@@ -594,31 +901,128 @@
           "ratio": "16/9",
           "duration": "0:40",
           "description": "Behind-the-design video for custom lettering logos.",
-          "tags": ["Promo", "Logo"]
+          "tags": [
+            "Promo",
+            "Logo"
+          ]
         }
       ]
     }
   ],
-
   "skills": [
-    { "name": "React.js", "category": "Frontend", "icon": "FaReact", "color": "text-cyan-400", "level": "Advanced" },
-    { "name": "JavaScript (ES6+)", "category": "Frontend", "icon": "FaJs", "color": "text-yellow-400", "level": "Expert" },
-    { "name": "Tailwind CSS", "category": "Styling", "icon": "SiTailwindcss", "color": "text-teal-400", "level": "Expert" },
-    { "name": "HTML5 / CSS3", "category": "Frontend", "icon": "FaHtml5", "color": "text-orange-500", "level": "Expert" },
-    { "name": "Next.js", "category": "Framework", "icon": "SiNextdotjs", "color": "text-fg", "level": "Intermediate" },
-    { "name": "TypeScript", "category": "Language", "icon": "SiTypescript", "color": "text-blue-500", "level": "Intermediate" },
-    { "name": "Figma / UI-UX", "category": "Design", "icon": "FaFigma", "color": "text-pink-500", "level": "Advanced" },
-    { "name": "Adobe Photoshop", "category": "Design", "icon": "FaImage", "color": "text-blue-400", "level": "Advanced" },
-    { "name": "Adobe Illustrator", "category": "Design", "icon": "FaPenNib", "color": "text-orange-400", "level": "Advanced" },
-    { "name": "Node.js", "category": "Backend", "icon": "FaNodeJs", "color": "text-green-500", "level": "Intermediate" },
-    { "name": "Express.js", "category": "Backend", "icon": "SiExpress", "color": "text-muted", "level": "Intermediate" },
-    { "name": "MongoDB", "category": "Backend", "icon": "SiMongodb", "color": "text-emerald-500", "level": "Intermediate" },
-    { "name": "Git & GitHub", "category": "Tools", "icon": "FaGitAlt", "color": "text-orange-600", "level": "Advanced" },
-    { "name": "WordPress", "category": "CMS", "icon": "SiWordpress", "color": "text-sky-600", "level": "Advanced" },
-    { "name": "C++ Programming", "category": "Language", "icon": "SiCplusplus", "color": "text-blue-600", "level": "Intermediate" },
-    { "name": "Vite / Bundlers", "category": "Tools", "icon": "SiVite", "color": "text-purple-400", "level": "Advanced" }
+    {
+      "name": "React.js",
+      "category": "Frontend",
+      "icon": "FaReact",
+      "color": "text-cyan-400",
+      "level": "Advanced"
+    },
+    {
+      "name": "JavaScript (ES6+)",
+      "category": "Frontend",
+      "icon": "FaJs",
+      "color": "text-yellow-400",
+      "level": "Expert"
+    },
+    {
+      "name": "Tailwind CSS",
+      "category": "Styling",
+      "icon": "SiTailwindcss",
+      "color": "text-teal-400",
+      "level": "Expert"
+    },
+    {
+      "name": "HTML5 / CSS3",
+      "category": "Frontend",
+      "icon": "FaHtml5",
+      "color": "text-orange-500",
+      "level": "Expert"
+    },
+    {
+      "name": "Next.js",
+      "category": "Framework",
+      "icon": "SiNextdotjs",
+      "color": "text-fg",
+      "level": "Intermediate"
+    },
+    {
+      "name": "TypeScript",
+      "category": "Language",
+      "icon": "SiTypescript",
+      "color": "text-blue-500",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Figma / UI-UX",
+      "category": "Design",
+      "icon": "FaFigma",
+      "color": "text-pink-500",
+      "level": "Advanced"
+    },
+    {
+      "name": "Adobe Photoshop",
+      "category": "Design",
+      "icon": "FaImage",
+      "color": "text-blue-400",
+      "level": "Advanced"
+    },
+    {
+      "name": "Adobe Illustrator",
+      "category": "Design",
+      "icon": "FaPenNib",
+      "color": "text-orange-400",
+      "level": "Advanced"
+    },
+    {
+      "name": "Node.js",
+      "category": "Backend",
+      "icon": "FaNodeJs",
+      "color": "text-green-500",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Express.js",
+      "category": "Backend",
+      "icon": "SiExpress",
+      "color": "text-muted",
+      "level": "Intermediate"
+    },
+    {
+      "name": "MongoDB",
+      "category": "Backend",
+      "icon": "SiMongodb",
+      "color": "text-emerald-500",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Git & GitHub",
+      "category": "Tools",
+      "icon": "FaGitAlt",
+      "color": "text-orange-600",
+      "level": "Advanced"
+    },
+    {
+      "name": "WordPress",
+      "category": "CMS",
+      "icon": "SiWordpress",
+      "color": "text-sky-600",
+      "level": "Advanced"
+    },
+    {
+      "name": "C++ Programming",
+      "category": "Language",
+      "icon": "SiCplusplus",
+      "color": "text-blue-600",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Vite / Bundlers",
+      "category": "Tools",
+      "icon": "SiVite",
+      "color": "text-purple-400",
+      "level": "Advanced"
+    }
   ],
-
   "experience": [
     {
       "role": "Founder & Owner",
@@ -633,7 +1037,6 @@
       "description": "Delivering thousands of high-end logo designs, custom t-shirt graphics, and responsive web development projects."
     }
   ],
-
   "education": [
     {
       "degree": "Computer Science & Engineering",
@@ -642,7 +1045,6 @@
       "description": "Focused on modern software development, C++ programming, database management, and web architecture."
     }
   ],
-
   "testimonials": [
     {
       "id": 1,
@@ -692,5 +1094,401 @@
       "rating": 5,
       "project": "Vector recreation"
     }
-  ]
+  ],
+  "hero": {
+    "eyebrow": "Brand studio for fashion & lifestyle",
+    "title": "We launch fashion & lifestyle",
+    "accent": "brands.",
+    "sub": "Identity, website and launch content for clothing, streetwear and lifestyle labels. Ready to sell in 14 days.",
+    "primary": {
+      "label": "Start a project",
+      "href": "#contact"
+    },
+    "secondary": {
+      "label": "See the work",
+      "href": "#work"
+    }
+  },
+  "showreel": {
+    "title": "Print-ready streetwear graphics",
+    "caption": "Tee graphics, mockups and print files from the studio.",
+    "src": "/work/video/streetwear-tees-showreel.mp4",
+    "poster": "/work/video/streetwear-tees-showreel.webp"
+  },
+  "proof": {
+    "stats": [
+      {
+        "value": "1,500+",
+        "label": "Projects delivered"
+      },
+      {
+        "value": "1,100+",
+        "label": "Client reviews"
+      },
+      {
+        "value": "2021",
+        "label": "Designing for brands since"
+      },
+      {
+        "value": "14",
+        "label": "Days to launch"
+      }
+    ],
+    "regions": "Clients across the US, UK, Canada, Australia and Europe",
+    "platform": {
+      "label": "See reviews on Fiverr",
+      "url": "https://www.fiverr.com/saif_chowdhury"
+    }
+  },
+  "cases": [
+    {
+      "slug": "motion-co",
+      "brand": "Motion Co.",
+      "niche": "Streetwear",
+      "what": [
+        "Identity",
+        "Lettering",
+        "Merch"
+      ],
+      "line": "A 70s hand-lettered wordmark that leans like it's mid-move, built to print, stitch and emboss from a woven label to a billboard.",
+      "cover": {
+        "type": "image",
+        "src": "/work/branding/motion-co/01.jpg"
+      },
+      "gallery": [
+        {
+          "title": "Motion Co. Brand Identity",
+          "type": "carousel",
+          "slides": [
+            "/work/branding/motion-co/01.jpg",
+            "/work/branding/motion-co/02.jpg",
+            "/work/branding/motion-co/03.jpg",
+            "/work/branding/motion-co/04.jpg",
+            "/work/branding/motion-co/05.jpg",
+            "/work/branding/motion-co/06.jpg",
+            "/work/branding/motion-co/07.jpg",
+            "/work/branding/motion-co/08.jpg",
+            "/work/branding/motion-co/09.jpg",
+            "/work/branding/motion-co/10.jpg",
+            "/work/branding/motion-co/11.jpg",
+            "/work/branding/motion-co/12.jpg",
+            "/work/branding/motion-co/13.jpg",
+            "/work/branding/motion-co/14.jpg",
+            "/work/branding/motion-co/15.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "digital-angel",
+      "brand": "Digital Angel",
+      "niche": "Streetwear · Concept",
+      "what": [
+        "Identity",
+        "Merch",
+        "Brand reel"
+      ],
+      "line": "Chrome logo, hoodie, cap and packaging, plus a launch reel made for Instagram.",
+      "cover": {
+        "type": "image",
+        "src": "/work/branding/digital-angel/01.jpg"
+      },
+      "gallery": [
+        {
+          "title": "Digital Angel: launch reel",
+          "type": "video",
+          "src": "/work/video/digital-angel-reel.mp4",
+          "poster": "/work/video/digital-angel-reel.webp",
+          "ratio": "9/16"
+        },
+        {
+          "title": "Digital Angel Brand Identity",
+          "type": "carousel",
+          "slides": [
+            "/work/branding/digital-angel/01.jpg",
+            "/work/branding/digital-angel/02.jpg",
+            "/work/branding/digital-angel/03.jpg",
+            "/work/branding/digital-angel/04.jpg",
+            "/work/branding/digital-angel/05.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "void-kraken",
+      "brand": "Void × Kraken",
+      "niche": "Streetwear drop",
+      "what": [
+        "Drop campaign",
+        "Social"
+      ],
+      "line": "Drop 04 launch kit: feed posts, carousel and stories that tell people what's dropping, when, and why it sells out.",
+      "cover": {
+        "type": "image",
+        "src": "/work/social/void-kraken/01.webp"
+      },
+      "gallery": [
+        {
+          "title": "Void × Kraken: Drop 04 Campaign",
+          "type": "carousel",
+          "slides": [
+            "/work/social/void-kraken/01.webp",
+            "/work/social/void-kraken/02.webp",
+            "/work/social/void-kraken/03.webp",
+            "/work/social/void-kraken/04.webp",
+            "/work/social/void-kraken/05.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "street-dreams",
+      "brand": "Street Dreams",
+      "niche": "Streetwear",
+      "what": [
+        "Identity",
+        "Graffiti lettering",
+        "Packaging"
+      ],
+      "line": "A graffiti logo with a crown, arrows and drips, refined to stay clean on hoodies, patches, puff print and mailer boxes.",
+      "cover": {
+        "type": "image",
+        "src": "/work/branding/street-dreams/01.jpg"
+      },
+      "gallery": [
+        {
+          "title": "Street Dreams Graffiti Identity",
+          "type": "carousel",
+          "slides": [
+            "/work/branding/street-dreams/01.jpg",
+            "/work/branding/street-dreams/02.jpg",
+            "/work/branding/street-dreams/03.jpg",
+            "/work/branding/street-dreams/04.jpg",
+            "/work/branding/street-dreams/05.jpg",
+            "/work/branding/street-dreams/06.jpg",
+            "/work/branding/street-dreams/07.jpg",
+            "/work/branding/street-dreams/08.jpg",
+            "/work/branding/street-dreams/09.jpg",
+            "/work/branding/street-dreams/10.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "northwell",
+      "brand": "Northwell",
+      "niche": "Streetwear store",
+      "what": [
+        "Website",
+        "E-commerce"
+      ],
+      "line": "An online store for oversized tees and hoodies with drops, collections and currency switching for the UK, US, Canada and Europe.",
+      "cover": {
+        "type": "image",
+        "src": "/work/web/northwell.webp"
+      },
+      "link": {
+        "label": "Visit live store",
+        "url": "https://north-well.netlify.app/"
+      },
+      "gallery": [
+        {
+          "title": "Northwell store",
+          "type": "image",
+          "src": "/work/web/northwell.webp"
+        }
+      ]
+    },
+    {
+      "slug": "logos-in-motion",
+      "brand": "Logos in motion",
+      "niche": "Apparel & lifestyle",
+      "what": [
+        "Logo animation",
+        "Reels"
+      ],
+      "line": "Logo reveals for Motion Co., Stay Laced, Novair and Mutate, cut for intros, drops and stories.",
+      "cover": {
+        "type": "video",
+        "src": "/work/motion/motionco-speed.mp4",
+        "poster": "/work/motion/motionco-speed.webp"
+      },
+      "gallery": [
+        {
+          "title": "8 Logos, 1 Studio",
+          "type": "video",
+          "src": "/work/motion/eight-logos-reel.mp4",
+          "poster": "/work/motion/eight-logos-reel.webp",
+          "ratio": "9/16"
+        },
+        {
+          "title": "Motion Co: Speed",
+          "type": "video",
+          "loop": true,
+          "src": "/work/motion/motionco-speed.mp4",
+          "poster": "/work/motion/motionco-speed.webp",
+          "ratio": "16/9"
+        },
+        {
+          "title": "Stay Laced: Thread",
+          "type": "video",
+          "loop": true,
+          "src": "/work/motion/staylaced-thread.mp4",
+          "poster": "/work/motion/staylaced-thread.webp",
+          "ratio": "16/9"
+        },
+        {
+          "title": "Novair Co: Neon",
+          "type": "video",
+          "loop": true,
+          "src": "/work/motion/novairco-neon.mp4",
+          "poster": "/work/motion/novairco-neon.webp",
+          "ratio": "16/9"
+        },
+        {
+          "title": "Mutate Co: Brush Draw",
+          "type": "video",
+          "loop": true,
+          "src": "/work/motion/mutateco-brush-draw.mp4",
+          "poster": "/work/motion/mutateco-brush-draw.webp",
+          "ratio": "16/9"
+        }
+      ]
+    }
+  ],
+  "offer": [
+    {
+      "title": "Brand Identity",
+      "promise": "Look like the brand you're becoming.",
+      "deliverables": [
+        "Logo & custom lettering",
+        "Colour and type system",
+        "Social templates",
+        "Apparel, tag and packaging mockups"
+      ],
+      "bestFor": "New labels before their first drop, and brands that look smaller than they are."
+    },
+    {
+      "title": "Website & Shopify",
+      "promise": "A store that sells without your DMs.",
+      "deliverables": [
+        "Shopify store or custom site",
+        "Mobile-first product pages",
+        "Drops and collections",
+        "Launch-ready copy"
+      ],
+      "bestFor": "Brands selling through Instagram that need a real store."
+    },
+    {
+      "title": "Launch Content",
+      "promise": "Give the drop a reason to sell out.",
+      "deliverables": [
+        "Product commercial (15–30s)",
+        "Reels and logo animation",
+        "Drop campaign graphics",
+        "Print-ready tee graphics"
+      ],
+      "bestFor": "Brands with a drop coming and nothing to post."
+    }
+  ],
+  "process": [
+    {
+      "title": "Brief",
+      "days": "Day 1",
+      "text": "A short call about your brand, customer and launch date. You get a written scope."
+    },
+    {
+      "title": "Direction",
+      "days": "Days 2–4",
+      "text": "Two or three directions to choose from. You pick one, we refine it."
+    },
+    {
+      "title": "Build",
+      "days": "Days 5–12",
+      "text": "Identity, store and content built together, shared as we go."
+    },
+    {
+      "title": "Launch",
+      "days": "Days 13–14",
+      "text": "Final files, store live, content ready to post."
+    }
+  ],
+  "compare": {
+    "columns": [
+      "Typical agency",
+      "SaifurHub"
+    ],
+    "rows": [
+      [
+        "Timeline",
+        "6–12 weeks",
+        "14 days"
+      ],
+      [
+        "Who you talk to",
+        "An account manager",
+        "The designer doing the work"
+      ],
+      [
+        "Identity, website and content",
+        "Often three separate vendors",
+        "One studio, one look"
+      ],
+      [
+        "Revisions",
+        "Billed by the hour",
+        "Set rounds, written into the scope"
+      ],
+      [
+        "Quote",
+        "After several meetings",
+        "Within 24 hours of your brief"
+      ]
+    ]
+  },
+  "alsoFor": {
+    "title": "Not a fashion brand?",
+    "text": "We launch any product brand the same way.",
+    "items": [
+      "Food & beverage",
+      "Beauty & skincare",
+      "Creators & merch",
+      "Events & clubs",
+      "Cafés & restaurants"
+    ]
+  },
+  "packages": {
+    "note": "Every project is quoted on its scope. Send a brief and get a custom quote within 24 hours, in USD or BDT.",
+    "items": [
+      {
+        "name": "Launch Kit",
+        "for": "Brands that need a look before anything else.",
+        "includes": [
+          "Logo and lettering",
+          "Colour and type system",
+          "Social templates",
+          "Mockups"
+        ]
+      },
+      {
+        "name": "Brand Launch",
+        "for": "Brands ready to sell online.",
+        "includes": [
+          "Everything in Launch Kit",
+          "Shopify store or custom site",
+          "Brand guide"
+        ],
+        "featured": true
+      },
+      {
+        "name": "Full Launch",
+        "for": "Brands going all in on a drop.",
+        "includes": [
+          "Everything in Brand Launch",
+          "Product commercial",
+          "Launch reels"
+        ]
+      }
+    ]
+  }
 }

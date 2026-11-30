@@ -8,6 +8,8 @@ import LocalTime from '../components/ui/LocalTime';
 import { insertRow } from '../lib/supabase';
 
 const ease = [0.22, 1, 0.36, 1];
+const projectTypes = ['Brand identity', 'Website / Shopify', 'Launch content', 'Full launch', 'Something else'];
+const budgets = ['Under $1k', '$1k–2.5k', '$2.5k–5k', '$5k+', 'Not sure yet'];
 const inputClass =
   'peer w-full bg-transparent border-0 border-b border-line focus:border-accent px-0 pt-6 pb-2 text-fg placeholder-transparent outline-none transition-colors';
 const labelClass =
@@ -36,10 +38,11 @@ const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action })
   </div>
 );
 
-const ContactSection = () => {
+const ContactSection = ({ index }) => {
   const [copied, setCopied] = useState('');
   const [formStatus, setFormStatus] = useState('');
   const [sending, setSending] = useState(false);
+  const [projectType, setProjectType] = useState(projectTypes[0]);
 
   const { email, phone, whatsappNumber, intro } = data.contact;
   const { studio } = data;
@@ -57,7 +60,9 @@ const ContactSection = () => {
       '',
       `*Name:* ${form.get('name')}`,
       `*Email:* ${form.get('email')}`,
-      `*Subject:* ${form.get('subject')}`,
+      `*Project:* ${projectType}`,
+      `*Budget:* ${form.get('budget')}`,
+      `*Brand:* ${form.get('brand_link') || '-'}`,
       '',
       form.get('message'),
     ].join('\n');
@@ -75,8 +80,11 @@ const ContactSection = () => {
       await insertRow('messages', {
         name: form.get('name'),
         email: form.get('email'),
-        subject: form.get('subject'),
+        subject: form.get('subject') || projectType,
         message: form.get('message'),
+        project_type: projectType,
+        budget: form.get('budget'),
+        brand_link: form.get('brand_link') || null,
       });
       setFormStatus('Thanks! Your message is in. We reply within 24 hours.');
       formEl.reset();
@@ -92,7 +100,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="relative py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        <SectionHeading label="Contact" title="Let's work" accent="together." intro={intro} />
+        <SectionHeading index={index} label="Contact" title="Let's launch" accent="your brand." intro={intro} />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
@@ -163,13 +171,39 @@ const ContactSection = () => {
                 <label htmlFor="email" className={labelClass}>Email address</label>
               </div>
             </div>
-            <div className="relative">
-              <input id="subject" name="subject" type="text" required placeholder="Subject" className={inputClass} />
-              <label htmlFor="subject" className={labelClass}>Subject: website, design, video, motion…</label>
+            <fieldset className="space-y-3">
+              <legend className="text-xs text-faint mb-3">What do you need?</legend>
+              <div className="flex flex-wrap gap-2">
+                {projectTypes.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setProjectType(t)}
+                    aria-pressed={projectType === t}
+                    className={`h-9 px-4 rounded-full text-sm border transition-colors ${
+                      projectType === t ? 'bg-accent border-accent text-white' : 'border-line text-muted hover:text-fg hover:border-faint'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="relative">
+                <input id="brand_link" name="brand_link" type="text" placeholder="Instagram or website" className={inputClass} />
+                <label htmlFor="brand_link" className={labelClass}>Instagram or website (optional)</label>
+              </div>
+              <div className="relative">
+                <select id="budget" name="budget" defaultValue="Not sure yet" className={`${inputClass} pt-6 bg-transparent [&>option]:bg-card`}>
+                  {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
+                </select>
+                <label htmlFor="budget" className="absolute left-0 top-0 text-xs text-faint">Budget</label>
+              </div>
             </div>
             <div className="relative">
               <textarea id="message" name="message" rows={4} required placeholder="Message" className={`${inputClass} resize-none`} />
-              <label htmlFor="message" className={labelClass}>Tell us about your project…</label>
+              <label htmlFor="message" className={labelClass}>Tell us about your brand and launch date…</label>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4">

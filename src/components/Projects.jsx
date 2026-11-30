@@ -107,14 +107,13 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="relative py-16 sm:py-32 scroll-mt-20">
+    <section id="projects" className="relative py-16 sm:py-24 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeading
-          index="02"
-          label="Selected work"
-          title="Our"
+          label="Archive"
+          title="More"
           accent="work."
-          intro="Websites, graphics, logos, social content, motion and video, all made by the SaifurHub team."
+          intro="Websites, identities, social content, motion and video from the studio."
         />
 
         {/* Category tabs */}

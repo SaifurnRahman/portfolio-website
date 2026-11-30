@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 import ThemeToggle from './ui/ThemeToggle';
-import logoIcon from '../assets/saifurhub-icon.webp';
+import Logo from './ui/Logo';
 import LocalTime from './ui/LocalTime';
 import Magnetic from './ui/Magnetic';
 
@@ -49,17 +49,8 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-3 group" onClick={() => setIsOpen(false)}>
-            <img
-              src={logoIcon}
-              alt=""
-              width="36"
-              height="36"
-              className="w-9 h-9 rounded-[10px] group-hover:rotate-[-8deg] transition-transform"
-            />
-            <span className="font-display text-2xl tracking-tight text-fg">
-              {studio.brandName}<em className="text-accent">{studio.brandSuffix}</em>
-            </span>
+          <Link to="/" aria-label="SaifurHub home" className="flex items-center -ml-2" onClick={() => setIsOpen(false)}>
+            <Logo className="h-11 sm:h-12" />
           </Link>
 
           {/* Desktop links */}
@@ -78,12 +69,12 @@ const Navbar = () => {
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             <Magnetic>
-              <Link
-                to="/contactSection"
-                className="hidden sm:inline-flex items-center px-5 h-10 rounded-full bg-fg text-bg text-sm font-semibold hover:bg-accent hover:text-white transition-colors"
+              <a
+                href="/#contact"
+                className="hidden sm:inline-flex items-center px-5 h-10 rounded-full bg-accent text-white text-sm font-semibold hover:brightness-110 transition"
               >
-                Let's talk
-              </Link>
+                Start a project
+              </a>
             </Magnetic>
             <button
               onClick={() => setIsOpen(!isOpen)}

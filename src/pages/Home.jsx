@@ -1,29 +1,31 @@
 import React from 'react';
 import Hero from '../components/Hero';
-import WhatIDo from '../components/WhatIDo';
+import Showreel from '../components/Showreel';
+import ProofStrip from '../components/ProofStrip';
+import Cases from '../components/Cases';
 import Projects from '../components/Projects';
-import TeamSection from '../components/TeamSection';
+import Services from '../components/Services';
+import Process from '../components/Process';
 import TestimonialsSection from '../components/TestimonialsSection';
-import SkillsSection from '../components/SkillsSection';
 import PricingSection from '../components/PricingSection';
 import FaqSection from '../components/FaqSection';
+import ContactSection from './ContactSection';
 
-const Home = () => {
-    return (
-        <div id="home">       
-            <Hero></Hero>
-            <WhatIDo></WhatIDo>
-            
-            <Projects></Projects>
-            <SkillsSection></SkillsSection>
-            <TestimonialsSection></TestimonialsSection>
-        
-            <PricingSection index="05" />
-            <TeamSection index="06" showPageLink />
-            <FaqSection index="07" />
-            
-        </div>
-    );
-};
+// Work-first home page: promise, reel, proof, then the work itself.
+const Home = () => (
+  <div id="home">
+    <Hero />
+    <Showreel />
+    <ProofStrip />
+    <Cases />
+    <Services />
+    <Process />
+    <TestimonialsSection />
+    <Projects />
+    <PricingSection index="05" />
+    <FaqSection index="06" />
+    <ContactSection index="07" />
+  </div>
+);
 
 export default Home;
