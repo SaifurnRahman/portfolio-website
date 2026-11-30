@@ -21,8 +21,14 @@ const Studio = () => (
           transition={{ duration: 0.7, ease }}
           className="lg:col-span-4"
         >
-          <div className="relative max-w-sm mx-auto lg:mx-0 aspect-square rounded-full overflow-hidden border border-line bg-black">
-            <img src={founder.photo} alt={founder.name} loading="lazy" className="w-full h-full object-cover" />
+          <div className="relative max-w-sm mx-auto lg:mx-0 aspect-[4/5] rounded-[1.75rem] overflow-hidden border border-line bg-gradient-to-b from-card to-accent/20">
+            <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(ellipse_at_bottom,var(--glow),transparent_70%)]" />
+            <img
+              src={founder.photo}
+              alt={founder.name}
+              loading="lazy"
+              className="absolute inset-x-0 bottom-0 w-full h-auto object-contain object-bottom"
+            />
           </div>
         </motion.div>
 
