@@ -8,6 +8,7 @@ import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 import SectionHeading from '../components/ui/SectionHeading';
 import LocalTime from '../components/ui/LocalTime';
+import { useContent } from '../lib/useContent';
 
 const { about, studio, founder, team, services, contact } = data;
 const ease = [0.22, 1, 0.36, 1];
@@ -19,10 +20,11 @@ const withBold = (text, boldClass) =>
   );
 
 const AboutSection = () => {
+  const projects = useContent('projects');
   const stats = [
     { value: services.length, label: 'Services' },
     { value: team.length + 1, label: 'Team members' },
-    { value: data.projects.length, label: 'Featured projects' },
+    { value: projects.length, label: 'Featured projects' },
   ];
 
   return (

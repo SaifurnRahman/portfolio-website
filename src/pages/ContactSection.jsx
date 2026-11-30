@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaWhatsapp, FaCopy, FaCheck } from 'react-icons/fa';
+import { FaEnvelope, FaWhatsapp, FaCopy, FaCheck, FaPaperPlane } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 import SectionHeading from '../components/ui/SectionHeading';
 import LocalTime from '../components/ui/LocalTime';
+import { insertRow } from '../lib/supabase';
 
 const ease = [0.22, 1, 0.36, 1];
 const inputClass =
@@ -38,6 +39,7 @@ const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action })
 const ContactSection = () => {
   const [copied, setCopied] = useState('');
   const [formStatus, setFormStatus] = useState('');
+  const [sending, setSending] = useState(false);
 
   const { email, phone, whatsappNumber, intro } = data.contact;
   const { studio } = data;
@@ -49,11 +51,7 @@ const ContactSection = () => {
     setTimeout(() => setCopied(''), 2500);
   };
 
-  // A static site can't send WhatsApp messages by itself, so this opens WhatsApp
-  // (app or web) with the message already written; the visitor just taps Send.
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const form = new FormData(e.target);
+  const openWhatsApp = (form) => {
     const text = [
       `Hi ${studio.name}! 👋`,
       '',
@@ -63,11 +61,32 @@ const ContactSection = () => {
       '',
       form.get('message'),
     ].join('\n');
-
     window.open(`${whatsappUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    setFormStatus('WhatsApp opened. Press send there to deliver your message.');
-    e.target.reset();
-    setTimeout(() => setFormStatus(''), 8000);
+  };
+
+  // Messages are saved to Supabase. If that fails, WhatsApp opens with the
+  // message already written so the lead is never lost.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const formEl = e.target;
+    const form = new FormData(formEl);
+    setSending(true);
+    try {
+      await insertRow('messages', {
+        name: form.get('name'),
+        email: form.get('email'),
+        subject: form.get('subject'),
+        message: form.get('message'),
+      });
+      setFormStatus('Thanks! Your message is in. We reply within 24 hours.');
+      formEl.reset();
+    } catch {
+      openWhatsApp(form);
+      setFormStatus('WhatsApp opened. Press send there to deliver your message.');
+    } finally {
+      setSending(false);
+      setTimeout(() => setFormStatus(''), 8000);
+    }
   };
 
   return (
@@ -155,14 +174,15 @@ const ContactSection = () => {
 
             <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="text-sm text-accent max-w-xs" aria-live="polite">
-                {formStatus || <span className="text-faint text-xs">Your message opens in WhatsApp, ready to send.</span>}
+                {formStatus || <span className="text-faint text-xs">We reply within 24 hours.</span>}
               </span>
               <button
                 type="submit"
-                className="group inline-flex items-center gap-2 h-12 px-7 rounded-full bg-accent text-white text-sm font-semibold shadow-lg shadow-accent/25 hover:shadow-accent/40 transition-shadow"
+                disabled={sending}
+                className="disabled:opacity-60 group inline-flex items-center gap-2 h-12 px-7 rounded-full bg-accent text-white text-sm font-semibold shadow-lg shadow-accent/25 hover:shadow-accent/40 transition-shadow"
               >
-                <FaWhatsapp size={16} />
-                Send message
+                <FaPaperPlane size={14} />
+                {sending ? 'Sending…' : 'Send message'}
                 <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
             </div>

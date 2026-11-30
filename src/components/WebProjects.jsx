@@ -2,22 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
 import { HiArrowLeft, HiArrowRight, HiArrowUpRight } from 'react-icons/hi2';
-import data from '../data/portfolio.json';
+import { useContent } from '../lib/useContent';
 
-const projectsData = data.projects;
 const pad = (n) => String(n).padStart(2, '0');
 const slug = (project) => project.slug || project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const hasLink = (url) => url && url !== '#';
 
 // Websites: numbered list on the left, detail card on the right.
 const WebProjects = () => {
+  const projectsData = useContent('projects');
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const sectionRef = useRef(null);
   const listRef = useRef(null);
   const inView = useInView(sectionRef, { margin: '-30% 0px -30% 0px' });
   const total = projectsData.length;
-  const project = projectsData[active];
+  const project = projectsData[active] ?? projectsData[0];
 
   const goTo = (index) => {
     setDirection(index > active ? 1 : -1);

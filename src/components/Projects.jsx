@@ -5,10 +5,10 @@ import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 import SectionHeading from './ui/SectionHeading';
 import WebProjects from './WebProjects';
+import { useContent } from '../lib/useContent';
 import Lightbox from './ui/Lightbox';
 
 const categories = data.work;
-const countOf = (category) => (category.layout === 'web' ? data.projects.length : category.items.length);
 
 // Short motion clips play silently on loop while they are on screen.
 const LoopVideo = ({ item }) => {
@@ -95,6 +95,8 @@ const WorkCard = ({ item, index, onOpen }) => {
 };
 
 const Projects = () => {
+  const projects = useContent('projects');
+  const countOf = (category) => (category.layout === 'web' ? projects.length : category.items.length);
   const [activeId, setActiveId] = useState(categories[0].id);
   const [open, setOpen] = useState(null); // index of the item shown in the lightbox
   const category = categories.find((c) => c.id === activeId);

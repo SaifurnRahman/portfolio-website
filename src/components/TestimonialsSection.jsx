@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaStar } from 'react-icons/fa';
 import { HiArrowLeft, HiArrowRight } from 'react-icons/hi2';
-import data from '../data/portfolio.json';
+import { useContent } from '../lib/useContent';
 import SectionHeading from './ui/SectionHeading';
 
-const testimonialsData = data.testimonials;
 const pad = (n) => String(n).padStart(2, '0');
 
 const TestimonialsSection = () => {
+  const testimonialsData = useContent('testimonials');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = testimonialsData.length;
@@ -23,7 +23,7 @@ const TestimonialsSection = () => {
     return () => clearInterval(timer);
   }, [currentIndex, paused, total]);
 
-  const current = testimonialsData[currentIndex];
+  const current = testimonialsData[currentIndex] ?? testimonialsData[0];
   const long = current.content.length > 260;
 
   return (

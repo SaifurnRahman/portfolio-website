@@ -646,43 +646,51 @@
   "testimonials": [
     {
       "id": 1,
-      "name": "Alex Morgan",
-      "role": "Startup Founder",
-      "content": "Saifur delivered an exceptional e-commerce platform for us. His attention to design detail, clean code structure, and lightning-fast responsiveness blew our team away.",
+      "name": "acchan1",
+      "role": "Fiverr client · Australia",
+      "content": "I love working with Saif. He is creative, a great communicator, responsive and very easy to work with. He's created a fabulous visual direction for us. This is our second project and there will be many more.",
       "rating": 5,
-      "project": "E-Commerce Platform"
+      "project": "Ongoing collaboration"
     },
     {
       "id": 2,
-      "name": "Sarah Jenkins",
-      "role": "Creative Director",
-      "content": "Working with Saifur on our brand identity and custom logo system was seamless. He blends creative design intuition with professional execution effortlessly.",
+      "name": "rickeysmind74",
+      "role": "Fiverr client · USA",
+      "content": "Saif always does a great job. He's done several jobs for me in the past, and all have been done faster than expected. He's my go to graphic designer. Fiverr is lucky to have him on their platform. I highly recommend you give him a try.",
       "rating": 5,
-      "project": "Brand & Logo System"
+      "project": "Repeat client"
     },
     {
       "id": 3,
-      "name": "David K.",
-      "role": "Product Manager",
-      "content": "Absolute professional on Upwork! Completed our web app project ahead of schedule with top-tier React architecture and beautiful Tailwind styling.",
+      "name": "dfrye37",
+      "role": "Fiverr client · USA",
+      "content": "Saif is wonderful to work with. He's creative and accommodating and makes the process productive and enjoyable. I would prefer that no one else use him, but that's just me being selfish. I cannot recommend him enough.",
       "rating": 5,
-      "project": "SaaS Analytics Dashboard"
+      "project": "T-shirt & merch design"
     },
     {
       "id": 4,
-      "name": "new_brute",
-      "role": "HR",
-      "content": "Saif is a total gentleman and works really hard. I am very busy and takes a long time for me to make decisions. He was fine with that and extending his delivery date for me, always quick with his adjustments and patient with my thinking time. He also took time to explain to me how I could adjust colors etc myself with Adobe, which meant I didn’t have to have him find the perfect colour combination, I can try those myself! :) I’ll work with him again. He was great FIVE STARS all round.",
+      "name": "beckyhopwood",
+      "role": "Fiverr client · Spain",
+      "content": "Able to conceptualize and create incredible designs from a brief. Will definitely work with him again. Great professional!",
       "rating": 5,
-      "project": "Marchendise product"
+      "project": "Second project"
     },
     {
       "id": 5,
-      "name": "ctcreativemedia.",
-      "role": "Executive Manager",
-      "content": "Excellent work by Saif! He was patient with me and stayed in constant communication which is super important to me when I hire someone. He has an eye for creativity that can't be found just anywhere. I went with the highest tier he offers and it was worth it. Will work with again!.",
+      "name": "lozzedwards93",
+      "role": "Fiverr client · UK",
+      "content": "Excellent communication. Created a design that was exactly what I wanted and was really polite and understanding about minor changes. I would certainly recommend and use again.",
       "rating": 5,
-      "project": "Poster"
+      "project": "ROAM Studios"
+    },
+    {
+      "id": 6,
+      "name": "brook_lynn803",
+      "role": "Fiverr client · USA",
+      "content": "Excellent experience! Saif was very patient, responsive, and paid close attention to detail. He manually recreated my design as a clean vector, made revisions without hesitation, and even created a complete custom A–Z vector alphabet for future designs.",
+      "rating": 5,
+      "project": "Vector recreation"
     }
   ]
 }
