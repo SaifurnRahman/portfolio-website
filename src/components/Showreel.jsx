@@ -19,39 +19,54 @@ const Showreel = () => {
   const userMuted = useRef(false);
   const userPaused = useRef(false);
   const [paused, setPaused] = useState(false);
-  const inView = useInView(ref, { margin: '0px 0px -10% 0px' });
+  const inView = useInView(ref);
   const [muted, setMuted] = useState(false);
+  const soundUnlockSet = useRef(false);
 
-  useEffect(() => {
+  // Start playing: with sound at 50% if the browser allows it, otherwise muted
+  // until the visitor's first tap, click, scroll or key press.
+  const start = () => {
     const video = ref.current;
-    if (!video) return;
+    if (!video || userPaused.current) return;
     video.volume = VOLUME;
-    if (!inView) {
-      video.pause();
-      return;
-    }
-    if (userPaused.current) return; // the visitor paused it; respect that
-    video.muted = muted;
+    video.muted = userMuted.current;
     video.play().catch(() => {
-      // Sound was blocked: play muted for now and unmute on first interaction.
       video.muted = true;
       setMuted(true);
       video.play().catch(() => {});
+      if (soundUnlockSet.current) return;
+      soundUnlockSet.current = true;
+      const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
       const unlock = (e) => {
-        // A tap on the sound button is handled by the button itself.
-        if (e?.target?.closest?.('[data-sound-toggle]')) {
-          events.forEach((ev) => window.removeEventListener(ev, unlock));
-          return;
-        }
         events.forEach((ev) => window.removeEventListener(ev, unlock));
+        // A tap on the sound button is handled by the button itself.
+        if (e?.target?.closest?.('[data-sound-toggle]')) return;
         if (userMuted.current || !ref.current) return;
         ref.current.muted = false;
         ref.current.volume = VOLUME;
         setMuted(false);
       };
-      const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
       events.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
     });
+  };
+
+  // Play as soon as the page opens, even if the film is only partly on screen.
+  useEffect(() => {
+    start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Pause while scrolled away, resume when back (unless the visitor paused it).
+  const seen = useRef(false);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (inView) {
+      seen.current = true;
+      if (video.paused) start();
+    } else if (seen.current) {
+      video.pause();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
