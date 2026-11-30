@@ -1,0 +1,63 @@
+# SaifurHub portfolio — context for Claude Code
+
+The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It sells launches for fashion & lifestyle brands (identity, website, AI ads). Visitors are international brand founders (US, UK, EU, AU, CA, UAE), so all site copy is in English.
+
+## Before you start
+1. Run `git pull origin main`. Work is also done from Claude on the web, which pushes straight to `main`.
+2. Make sure `.env.local` exists. Copy `.env.example` to `.env.local` if it doesn't (the file is git-ignored).
+3. Run `npm install`, then `npm run dev` (port 5173) and check every change in the browser.
+4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
+
+## Stack
+- React 19 + Vite 7, Tailwind CSS 4 (`@tailwindcss/vite`), framer-motion, react-router 7, react-icons, lucide-react.
+- Plain JavaScript (JSX), no TypeScript.
+- Routes are in `src/Routes/Routes.jsx`: `/`, `/contactSection`, `/aboutSection`, `/team`.
+
+## Hosting (changed 30 Nov 2026)
+- **Vercel** is the main host: project `saifurhub` → https://saifurhub.vercel.app. Every push to `main` deploys production.
+- `vercel.json` sends every route to `index.html` so SPA routes work when opened directly. Keep it.
+- The Vercel project has two environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- The old **Cloudflare Pages** site (saifurhub.pages.dev) still builds from `main`. It has no Supabase env vars, so it shows the JSON fallback data and the contact form falls back to WhatsApp. It is waiting to be retired.
+- The custom domain `saifurhub.com` is not connected to Vercel yet. `public/CNAME` is left over from older hosting.
+
+## Data and database (Supabase, added 30 Nov 2026)
+- Supabase project: `saifurhub-portfolio` (ref `eoidncwtqxgczwvjlrpi`, region eu-west-2).
+- `src/lib/supabase.js` is a tiny REST client built on `fetch`, with no supabase-js dependency.
+- `src/lib/useContent.js` provides the `useContent('projects' | 'testimonials')` hook. It loads rows from Supabase and caches them. If Supabase is unreachable, or the env vars are missing, it falls back to `src/data/portfolio.json`.
+
+| Table | Used by | Access for visitors |
+|---|---|---|
+| `projects` (title, category, description, image, tech[], live_url, github_url, sort_order, published) | `WebProjects.jsx`, project counts in `Projects.jsx` and `pages/AboutSection.jsx` | read only, `published = true` |
+| `testimonials` (name, role, content, rating, project, sort_order, published) | `TestimonialsSection.jsx` | read only, `published = true` |
+| `messages` (name, email, subject, message, is_read, created_at) | contact form in `pages/ContactSection.jsx` | insert only (cannot read) |
+
+- Row Level Security is on for all three tables. Never weaken it, and never put a service-role or secret key in frontend code. The publishable key is meant to be public.
+- To add a project or review, add a row in Supabase. No code change is needed. Keep `portfolio.json` roughly in sync, because it is the fallback.
+- The contact form saves the message to `messages`. If that fails, it opens WhatsApp with the message already written, so no lead is lost.
+- Everything else (studio, founder, team, services, pricing, faq, work/branding galleries, skills, socials, contact details) still comes from `src/data/portfolio.json`.
+
+## Content rules
+- Testimonials must be **real Fiverr reviews**, quoted word for word with the original grammar, credited by Fiverr handle and country. The old fake reviews ("Alex Morgan", "Sarah Jenkins"…) were removed on purpose. Never add invented ones.
+- Sell the outcome (a launched brand), never "AI" or the tools.
+- Voice: confident, short, specific, founder-to-founder. No buzzwords ("synergy", "elevate", "cutting-edge").
+- Contact (unresolved): `portfolio.json` has `saifurrahman24to7@gmail.com` (letter "o"), while the brand file says `saifurrahman24t07@gmail.com` (zero). Ask Saif which is correct before changing it.
+
+## Brand
+- Colors: accent orange `#F97316`, background near-black `#130F0B` (depth `#1B120A`), headings cream `#F0EAE4`, body warm grey `#A39A92`, lines `#2B231E`.
+- Theme tokens live in `src/index.css` (`--color-accent`, `--color-fg`…). Use the tokens and Tailwind classes (`text-accent`, `bg-card`, `border-line`), not hard-coded hex values.
+- Fonts: Instrument Serif for display headlines (italic + orange to highlight one word), Manrope for body and UI, JetBrains Mono for small labels and numbers.
+- Style: dark, premium, editorial. Big serif headlines, one orange accent, pill buttons, thin lines, plenty of space. Light and dark themes both exist (`ThemeToggle`), so check both.
+
+## Logo (final, Nov 2026)
+- Symbol: an orange "S" made of one thick ribbon whose top end becomes an up-right arrow ("we launch brands").
+- Lockup: the symbol, then "SAIFUR / HUB" stacked in Montserrat ExtraBold, a thin vertical divider, then "Brand Studio" in Montserrat Medium on two lines.
+- Wordmark color: cream `#F0EAE4` on dark backgrounds, near-black `#130F0B` on light backgrounds. The symbol is always orange `#F97316`.
+- Icon, favicon and profile picture: the S-arrow alone, orange on a near-black circle.
+- Rules: never recolor the symbol, never add outlines, shadows or gradients, never stretch it, and keep clear space equal to the S stroke width on every side. The old swoosh logo (`src/assets/logo.png`, `saifurhub-icon.webp`) is retired.
+- Logo kit files (each as SVG + PNG): `saifurhub-logo-dark`, `saifurhub-logo-light`, `saifurhub-logo-cream-transparent`, `saifurhub-logo-black-transparent`, `saifurhub-icon-profile`, `saifurhub-symbol-orange`. Put them in `public/brand/` and use the SVGs. Switch the logo with the theme (cream version on dark, black version on light). Regenerate `public/favicon-32.png`, `favicon-64.png` and `apple-touch-icon.png` from the icon.
+
+## Working rules
+- Keep changes small and focused. Don't rewrite sections that work.
+- Images for the portfolio galleries live in `public/work/{branding,motion,social,video,web}`.
+- After visual changes, check mobile (≈375px) and desktop, in both themes.
+- Write commit messages in plain English describing what changed.
