@@ -5,18 +5,59 @@ import data from '../data/portfolio.json';
 
 const { showreel } = data;
 
-// Full-width studio reel under the hero. Muted loop while on screen; tap to hear it.
+// Full-width studio film under the hero. Plays with sound on at 50% volume.
+// Browsers block sound until the visitor interacts with the page, so if that
+// happens it starts muted and turns the sound on at the first tap, click,
+// scroll or key press (unless the visitor muted it themselves).
+const VOLUME = 0.5;
+
 const Showreel = () => {
   const ref = useRef(null);
+  const userMuted = useRef(false);
   const inView = useInView(ref, { margin: '0px 0px -10% 0px' });
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (inView) video.play().catch(() => {});
-    else video.pause();
+    video.volume = VOLUME;
+    if (!inView) {
+      video.pause();
+      return;
+    }
+    video.muted = muted;
+    video.play().catch(() => {
+      // Sound was blocked: play muted for now and unmute on first interaction.
+      video.muted = true;
+      setMuted(true);
+      video.play().catch(() => {});
+      const unlock = (e) => {
+        // A tap on the sound button is handled by the button itself.
+        if (e?.target?.closest?.('[data-sound-toggle]')) {
+          events.forEach((ev) => window.removeEventListener(ev, unlock));
+          return;
+        }
+        events.forEach((ev) => window.removeEventListener(ev, unlock));
+        if (userMuted.current || !ref.current) return;
+        ref.current.muted = false;
+        ref.current.volume = VOLUME;
+        setMuted(false);
+      };
+      const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+      events.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
+
+  const toggleSound = () => {
+    const next = !muted;
+    userMuted.current = next;
+    if (ref.current) {
+      ref.current.muted = next;
+      ref.current.volume = VOLUME;
+    }
+    setMuted(next);
+  };
 
   return (
     <section aria-label="Showreel" className="px-4 sm:px-6 lg:px-8">
@@ -42,7 +83,8 @@ const Showreel = () => {
             <p className="hidden sm:block font-display text-3xl">{showreel.title}</p>
           </div>
           <button
-            onClick={() => setMuted((m) => !m)}
+            onClick={toggleSound}
+            data-sound-toggle
             aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
             className="shrink-0 w-11 h-11 rounded-full bg-white/15 hover:bg-accent text-white flex items-center justify-center backdrop-blur transition-colors"
           >
