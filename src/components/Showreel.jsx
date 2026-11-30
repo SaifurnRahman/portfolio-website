@@ -24,7 +24,7 @@ const Showreel = () => {
   const soundUnlockSet = useRef(false);
 
   // Start playing: with sound at 50% if the browser allows it, otherwise muted
-  // until the visitor's first tap, click, scroll or key press.
+  // until the visitor's first tap, click or key press.
   const start = () => {
     const video = ref.current;
     if (!video || userPaused.current) return;
@@ -36,15 +36,35 @@ const Showreel = () => {
       video.play().catch(() => {});
       if (soundUnlockSet.current) return;
       soundUnlockSet.current = true;
-      const events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+      // Only real taps, clicks and key presses count as permission for sound.
+      // A scroll does not: unmuting on scroll makes mobile browsers pause the video.
+      const events = ['click', 'touchend', 'keydown'];
       const unlock = (e) => {
-        events.forEach((ev) => window.removeEventListener(ev, unlock));
         // A tap on the sound button is handled by the button itself.
-        if (e?.target?.closest?.('[data-sound-toggle]')) return;
-        if (userMuted.current || !ref.current) return;
-        ref.current.muted = false;
-        ref.current.volume = VOLUME;
-        setMuted(false);
+        if (e?.target?.closest?.('[data-sound-toggle]')) {
+          events.forEach((ev) => window.removeEventListener(ev, unlock));
+          return;
+        }
+        const v = ref.current;
+        if (userMuted.current || !v) {
+          events.forEach((ev) => window.removeEventListener(ev, unlock));
+          return;
+        }
+        const wasPlaying = !v.paused;
+        v.volume = VOLUME;
+        v.muted = false;
+        const keepGoing = wasPlaying ? v.play() : Promise.resolve();
+        keepGoing
+          .then(() => {
+            if (wasPlaying && v.paused) throw new Error('paused');
+            events.forEach((ev) => window.removeEventListener(ev, unlock));
+            setMuted(false);
+          })
+          .catch(() => {
+            // Not allowed yet (e.g. the touch was a scroll): stay muted, keep playing, try next tap.
+            v.muted = true;
+            if (wasPlaying) v.play().catch(() => {});
+          });
       };
       events.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
     });
