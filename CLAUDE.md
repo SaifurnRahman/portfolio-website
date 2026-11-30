@@ -9,7 +9,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
 
 ## Current work
-- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor`) → Process (+ agency comparison) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
+- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor`) → Process (+ agency comparison) → Studio (founder + team, data `founder`, `team`) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
 - Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
 - New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.

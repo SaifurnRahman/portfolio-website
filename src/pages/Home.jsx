@@ -6,6 +6,7 @@ import Cases from '../components/Cases';
 import Projects from '../components/Projects';
 import Services from '../components/Services';
 import Process from '../components/Process';
+import Studio from '../components/Studio';
 import TestimonialsSection from '../components/TestimonialsSection';
 import PricingSection from '../components/PricingSection';
 import FaqSection from '../components/FaqSection';
@@ -20,6 +21,7 @@ const Home = () => (
     <Cases />
     <Services />
     <Process />
+    <Studio />
     <TestimonialsSection />
     <Projects />
     <PricingSection index="05" />

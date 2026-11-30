@@ -42,6 +42,23 @@
       "Branding",
       "React / Next.js",
       "Full-Stack Development"
+    ],
+    "title": "Founder · Brand designer & developer",
+    "photo": "/brand/saifur-rahman.webp",
+    "studioBio": "Saifur has designed for clothing and lifestyle brands since 2021: logos, custom lettering, tee graphics and merch for founders in the US, UK, Australia and Europe. He's also a frontend engineer, so the identity and the store come from the same hands. He started SaifurHub to give small labels the launch a big brand gets, without the agency timeline.",
+    "credentials": [
+      {
+        "title": "1,100+ Fiverr reviews",
+        "text": "From 1,500+ projects for brands worldwide"
+      },
+      {
+        "title": "Design + code",
+        "text": "Identity and Shopify store built by one person"
+      },
+      {
+        "title": "Streetwear specialist",
+        "text": "Lettering, tee graphics, merch and drops"
+      }
     ]
   },
   "team": [
@@ -135,8 +152,8 @@
       "href": "/#packages"
     },
     {
-      "name": "About",
-      "href": "/aboutSection"
+      "name": "Studio",
+      "href": "/#studio"
     },
     {
       "name": "Contact",
