@@ -8,6 +8,11 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 3. Run `npm install`, then `npm run dev` (port 5173) and check every change in the browser.
 4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
 
+## Current work
+- A work-first redesign for fashion & lifestyle brands is planned in `docs/REDESIGN.md`. Follow it phase by phase.
+- The new logo kit is already in `public/brand/`, and the favicons have been regenerated. The navbar and footer still use the old logo (Phase 1).
+- `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
+
 ## Stack
 - React 19 + Vite 7, Tailwind CSS 4 (`@tailwindcss/vite`), framer-motion, react-router 7, react-icons, lucide-react.
 - Plain JavaScript (JSX), no TypeScript.
@@ -54,7 +59,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") one-person brand studio. It s
 - Wordmark color: cream `#F0EAE4` on dark backgrounds, near-black `#130F0B` on light backgrounds. The symbol is always orange `#F97316`.
 - Icon, favicon and profile picture: the S-arrow alone, orange on a near-black circle.
 - Rules: never recolor the symbol, never add outlines, shadows or gradients, never stretch it, and keep clear space equal to the S stroke width on every side. The old swoosh logo (`src/assets/logo.png`, `saifurhub-icon.webp`) is retired.
-- Logo kit files (each as SVG + PNG): `saifurhub-logo-dark`, `saifurhub-logo-light`, `saifurhub-logo-cream-transparent`, `saifurhub-logo-black-transparent`, `saifurhub-icon-profile`, `saifurhub-symbol-orange`. Put them in `public/brand/` and use the SVGs. Switch the logo with the theme (cream version on dark, black version on light). Regenerate `public/favicon-32.png`, `favicon-64.png` and `apple-touch-icon.png` from the icon.
+- Logo kit files (each as SVG + PNG): `saifurhub-logo-dark`, `saifurhub-logo-light`, `saifurhub-logo-cream-transparent`, `saifurhub-logo-black-transparent`, `saifurhub-icon-profile`, `saifurhub-symbol-orange`. They are in `public/brand/`; use the SVGs. Switch the logo with the theme (cream version on dark, black version on light). Regenerate `public/favicon-32.png`, `favicon-64.png` and `apple-touch-icon.png` from the icon.
 
 ## Working rules
 - Keep changes small and focused. Don't rewrite sections that work.
