@@ -50,7 +50,12 @@ const CaseCard = ({ item, index, onOpen }) => {
             className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
           />
         )}
-        <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 text-white text-xs backdrop-blur">{item.niche}</span>
+        <span className="absolute top-4 left-4 flex gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-black/60 text-white text-xs backdrop-blur">{item.niche}</span>
+          {item.concept && (
+            <span className="px-3 py-1 rounded-full bg-accent text-white text-xs font-semibold">Concept</span>
+          )}
+        </span>
         <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
           {hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}
         </span>
@@ -91,10 +96,10 @@ const Cases = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <SectionHeading
           index="01"
-          label="Selected work"
-          title="Brands we've"
-          accent="launched."
-          intro="Identity, merch, stores and launch content for streetwear and lifestyle labels. Tap any project to see the full set."
+          label="Portfolio"
+          title="Selected"
+          accent="work."
+          intro="Identity, merch, stores and launch content for streetwear and lifestyle labels. Projects tagged Concept are self-initiated studio work. Tap any project to see the full set."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
           {cases.map((c, i) => (

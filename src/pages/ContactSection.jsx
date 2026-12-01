@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaWhatsapp, FaCopy, FaCheck, FaPaperPlane } from 'react-icons/fa';
+import { FaEnvelope, FaWhatsapp, FaCopy, FaCheck, FaPaperPlane, FaInstagram } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -16,13 +16,13 @@ const inputClass =
 const labelClass =
   'absolute left-0 top-0 text-xs text-faint transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-sm peer-focus:top-0 peer-focus:text-xs peer-focus:text-accent';
 
-const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action }) => (
+const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action, copyLabel = 'Copy' }) => (
   <div className="group rounded-2xl border border-line bg-card/70 p-5 sm:p-6 hover:border-accent/50 transition-colors">
     <div className="flex items-start gap-4">
       <span className="w-11 h-11 shrink-0 rounded-full bg-accent/10 text-accent flex items-center justify-center">{icon}</span>
       <div className="min-w-0 flex-1">
         <p className="label !text-[0.6rem]">{title}</p>
-        <a href={href} className="block mt-1 text-fg font-semibold hover:text-accent truncate">{value}</a>
+        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="block mt-1 text-fg font-semibold hover:text-accent truncate">{value}</a>
         <p className="text-xs text-muted mt-1">{note}</p>
       </div>
     </div>
@@ -32,7 +32,7 @@ const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action })
         className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-line text-xs text-muted hover:text-fg hover:border-faint transition-colors"
       >
         {copied ? <FaCheck size={10} className="text-emerald-500" /> : <FaCopy size={10} />}
-        {copied ? 'Copied' : 'Copy'}
+        {copied ? 'Copied' : copyLabel}
       </button>
       {action}
     </div>
@@ -45,7 +45,7 @@ const ContactSection = ({ index }) => {
   const [sending, setSending] = useState(false);
   const [projectType, setProjectType] = useState(projectTypes[0]);
 
-  const { email, phone, whatsappNumber, intro } = data.contact;
+  const { email, phone, whatsappNumber, intro, instagram } = data.contact;
   const { studio } = data;
   const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
@@ -140,6 +140,26 @@ const ContactSection = ({ index }) => {
                   className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-xs text-white font-semibold transition-colors"
                 >
                   Chat <HiArrowUpRight size={12} />
+                </a>
+              }
+            />
+            <ContactCard
+              icon={<FaInstagram size={17} />}
+              title="Instagram"
+              note={<>DM the word <strong className="text-accent">{instagram.keyword}</strong> to start a project</>}
+              value={instagram.handle}
+              href={instagram.url}
+              onCopy={() => copy('instagram', instagram.keyword)}
+              copied={copied === 'instagram'}
+              copyLabel={`Copy "${instagram.keyword}"`}
+              action={
+                <a
+                  href={instagram.dm}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-xs text-white font-semibold hover:brightness-110 transition"
+                >
+                  DM {instagram.keyword} <HiArrowUpRight size={12} />
                 </a>
               }
             />

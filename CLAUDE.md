@@ -45,7 +45,8 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 - Testimonials must be **real client reviews** (from Fiverr), quoted word for word with the original grammar, credited by handle and country as "Client · Country". The old fake reviews ("Alex Morgan", "Sarah Jenkins"…) were removed on purpose. Never add invented ones.
 - Sell the outcome (a launched brand), never "AI" or the tools.
 - Voice: confident, short, specific, founder-to-founder. No buzzwords ("synergy", "elevate", "cutting-edge").
-- Email is `saifurrahman24to7@gmail.com` (letter "o", confirmed by Saif).
+- Email is `saifurrahman24to7@gmail.com` (letter "o", confirmed by Saif). Phone/WhatsApp: `+880 1822-690061`. Instagram: `@saifurhub` (DM the word "BRAND" to start; not the personal saif_chowdhury02 account).
+- Every case in `cases` that is self-initiated has `"concept": true` and shows a "Concept" tag. All current cases are concepts; only real client work may go without it.
 - Prices: show **starting prices only** ("Starting from": Launch Kit $300, Brand Launch $900, Full Launch $1,500), always framed as flexible and negotiable. Never show floors or discounts.
 - Don't link to Fiverr anywhere on the site (Saif's request). Stats can mention reviews, but not the platform.
 - Stats (confirmed by Saif): 1,500+ projects delivered and 1,100+ client reviews on Fiverr, designing since 2021.
