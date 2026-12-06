@@ -37,7 +37,7 @@ const Hero = () => (
       >
         {/* One h1, three lines. Line 1 is a sans lead-in sized to span the width of line 2;
             lines 2 and 3 stay whole so no word is orphaned. */}
-        <span className="block w-fit font-sans font-medium tracking-[-0.02em] text-[0.577em] leading-[1.1] mb-[0.15em]">
+        <span className="block w-fit font-sans font-medium italic tracking-[-0.02em] text-[0.577em] leading-[1.1] mb-[0.15em]">
           {hero.lines[0]}
         </span>
         <span className="block whitespace-nowrap">{hero.lines[1]}</span>
