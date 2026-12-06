@@ -33,9 +33,13 @@ const Hero = () => (
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.1, ease }}
-        className="mt-8 font-display text-[3.4rem] leading-[0.92] sm:text-8xl lg:text-[8.5rem] tracking-tight text-fg max-w-6xl"
+        className="mt-8 font-display text-[clamp(2.6rem,11vw,8.5rem)] leading-[0.95] tracking-tight text-fg max-w-6xl"
       >
-        {hero.title} <em className="text-accent">{hero.accent}</em>
+        {/* Two forced lines; each line stays whole so no word is orphaned on phones. */}
+        <span className="block whitespace-nowrap">{hero.lines[0]}</span>
+        <span className="block whitespace-nowrap">
+          {hero.lines[1]} <em className="text-accent">{hero.accent}</em>
+        </span>
       </motion.h1>
 
       <motion.div

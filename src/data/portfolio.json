@@ -1119,10 +1119,13 @@
     }
   ],
   "hero": {
-    "eyebrow": "Brand studio for fashion & lifestyle",
-    "title": "We launch fashion & lifestyle",
-    "accent": "brands.",
-    "sub": "Identity, website and launch content for clothing, streetwear and lifestyle labels. Ready to sell in 14 days.",
+    "eyebrow": "Brand studio for clothing & lifestyle brands",
+    "lines": [
+      "Look premium.",
+      "Sell more"
+    ],
+    "accent": "online.",
+    "sub": "Identity, Shopify store and ads for new and growing brands. Ready in 14 days.",
     "primary": {
       "label": "Start a project",
       "href": "#contact"
