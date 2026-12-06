@@ -35,14 +35,14 @@ const Hero = () => (
         transition={{ duration: 0.9, delay: 0.1, ease }}
         className="mt-8 font-display text-[clamp(2.4rem,12.5vw,8.5rem)] leading-[0.95] tracking-tight text-fg max-w-6xl"
       >
-        {/* One h1, three lines. Line 1 is a sans lead-in sized to span the width of line 2;
+        {/* One h1, three lines. Line 1 is a sans lead-in (Manrope Medium, ~80% of line 2's width); line 2 is orange;
             lines 2 and 3 stay whole so no word is orphaned. */}
-        <span className="block w-fit font-sans font-medium italic tracking-[-0.02em] text-[0.577em] leading-[1.1] mb-[0.15em]">
+        <span className="block w-fit font-sans font-medium tracking-[-0.02em] text-[0.465em] leading-[1.1] mb-[0.15em]">
           {hero.lines[0]}
         </span>
-        <span className="block whitespace-nowrap">{hero.lines[1]}</span>
+        <span className="block whitespace-nowrap text-accent">{hero.lines[1]}</span>
         <span className="block whitespace-nowrap">
-          {hero.lines[2]} <em className="text-accent">{hero.accent}</em>
+          {hero.lines[2]} <em>{hero.accent}</em>
         </span>
       </motion.h1>
 
