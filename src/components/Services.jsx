@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HiArrowUpRight } from 'react-icons/hi2';
+import { HiArrowRight } from 'react-icons/hi2';
+import { Link } from 'react-router';
 import data from '../data/portfolio.json';
 import SectionHeading from './ui/SectionHeading';
 
@@ -55,17 +56,13 @@ const Services = () => (
           <p className="font-display text-3xl text-fg">{alsoFor.title}</p>
           <p className="text-muted mt-1">{alsoFor.text}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {alsoFor.items.map((t) => (
-            <span key={t} className="px-3 h-9 inline-flex items-center rounded-full border border-line text-sm text-muted">{t}</span>
-          ))}
-          <a
-            href="#contact"
-            className="group px-4 h-9 inline-flex items-center gap-1.5 rounded-full bg-fg text-bg text-sm font-semibold hover:bg-accent hover:text-white transition-colors"
-          >
-            Tell us about yours <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-        </div>
+        <Link
+          to={alsoFor.cta.href}
+          className="group shrink-0 inline-flex items-center gap-2 h-11 px-5 rounded-full border border-line text-sm font-semibold text-fg hover:border-accent/60 hover:text-accent transition-colors"
+        >
+          {alsoFor.cta.label}
+          <HiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+        </Link>
       </div>
     </div>
   </section>

@@ -7,7 +7,7 @@ import SectionHeading from './ui/SectionHeading';
 
 const pad = (n) => String(n).padStart(2, '0');
 
-const TestimonialsSection = () => {
+const TestimonialsSection = ({ index = '04' }) => {
   const testimonialsData = useContent('testimonials');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -29,7 +29,7 @@ const TestimonialsSection = () => {
   return (
     <section className="relative py-16 sm:py-32">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeading index="04" label="Kind words" title="Trusted by" accent="clients." align="center" />
+        <SectionHeading index={index} label="Kind words" title="Trusted by" accent="clients." align="center" />
 
         <div
           onMouseEnter={() => setPaused(true)}

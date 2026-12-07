@@ -3,19 +3,27 @@ import { motion } from 'framer-motion';
 import data from '../data/portfolio.json';
 import SectionHeading from './ui/SectionHeading';
 
-const { process: steps, compare } = data;
+const { process: defaultSteps, compare } = data;
 const pad = (n) => String(n).padStart(2, '0');
 
 // How a launch runs (4 steps on a 14-day line), then the agency comparison.
-const Process = () => (
+// /studio reuses it with its own steps and copy, without the comparison table.
+const Process = ({
+  steps = defaultSteps,
+  index = '03',
+  title = 'From brief to launch in',
+  accent = '14 days.',
+  intro = 'One studio, one timeline, no hand-offs between agencies.',
+  showCompare = true,
+}) => (
   <section id="process" className="relative py-16 sm:py-28 scroll-mt-20 bg-bg-soft/60 border-y border-line">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <SectionHeading
-        index="03"
+        index={index}
         label="Process"
-        title="From brief to launch in"
-        accent="14 days."
-        intro="One studio, one timeline, no hand-offs between agencies."
+        title={title}
+        accent={accent}
+        intro={intro}
       />
 
       <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -37,6 +45,7 @@ const Process = () => (
       </ol>
 
       {/* Agency vs SaifurHub */}
+      {showCompare && (
       <div className="rounded-[1.75rem] border border-line bg-card/80 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
@@ -57,6 +66,7 @@ const Process = () => (
           </tbody>
         </table>
       </div>
+      )}
     </div>
   </section>
 );

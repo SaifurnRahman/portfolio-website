@@ -5,10 +5,10 @@ import data from '../data/portfolio.json';
 const { proof } = data;
 
 // Numbers right under the reel, so trust comes before the pitch.
-const ProofStrip = () => (
+const ProofStrip = ({ stats = proof.stats, note = proof.regions }) => (
   <section aria-label="Track record" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-    <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-line">
-      {proof.stats.map((s, i) => (
+    <div className={`grid grid-cols-2 ${stats.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"} border-t border-line`}>
+      {stats.map((s, i) => (
         <motion.div
           key={s.label}
           initial={{ opacity: 0, y: 16 }}
@@ -23,7 +23,7 @@ const ProofStrip = () => (
       ))}
     </div>
     <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm">
-      <p className="text-muted">{proof.regions}</p>
+      <p className="text-muted">{note}</p>
     </div>
   </section>
 );
