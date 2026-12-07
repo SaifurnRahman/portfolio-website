@@ -9,7 +9,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
 
 ## Current work
-- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor`) → Process (+ agency comparison) → Studio (founder + team, data `founder`, `team`) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
+- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor` links to /studio) → Process (+ agency comparison) → About (`#about`, component `Studio.jsx`: founder + team, data `founder`, `team`) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
 - Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
 - New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
@@ -17,7 +17,9 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 ## Stack
 - React 19 + Vite 7, Tailwind CSS 4 (`@tailwindcss/vite`), framer-motion, react-router 7, react-icons, lucide-react.
 - Plain JavaScript (JSX), no TypeScript.
-- Routes are in `src/Routes/Routes.jsx`: `/`, `/contactSection`, `/aboutSection`, `/team`.
+- Routes are in `src/Routes/Routes.jsx`: `/`, `/studio`, `/contactSection`, `/aboutSection`, `/team`.
+- `/studio` (`src/pages/StudioPage.jsx`, data `studioPage` in portfolio.json) is the general-services page for non-fashion businesses. No fashion wording there. It has its own HTML entry `studio.html` (same app, different <head> for SEO and link previews), wired in `vite.config.js` and a `/studio` rewrite in `vercel.json`. Footer and navbar CTAs switch to `#studio-form` on that page.
+- Nav order: Work · Services · Process · Packages · About (`/#about`, founder section) · Studio (`/studio`) · Contact. Hash links go through the router; `HashScroller` in Root scrolls to them after navigation.
 
 ## Hosting (changed 30 Nov 2026)
 - **Vercel** is the main host: project `saifurhub` → **https://saifurhub.com** (custom domain, Vercel DNS, verified 30 Nov 2026; also https://saifurhub.vercel.app). Every push to `main` deploys production.
@@ -34,7 +36,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 |---|---|---|
 | `projects` (title, category, description, image, tech[], live_url, github_url, sort_order, published) | `WebProjects.jsx`, project counts in `Projects.jsx` and `pages/AboutSection.jsx` | read only, `published = true` |
 | `testimonials` (name, role, content, rating, project, sort_order, published) | `TestimonialsSection.jsx` | read only, `published = true` |
-| `messages` (name, email, subject, message, is_read, created_at) | contact form in `pages/ContactSection.jsx` | insert only (cannot read) |
+| `messages` (name, email, subject, message, is_read, created_at, `source` fashion/studio, plus studio fields phone, company, industry, needs[], timeline, reference_links, heard_from) | contact form in `pages/ContactSection.jsx` (source fashion) and `components/studio/StudioForm.jsx` (source studio) | insert only (cannot read) |
 
 - Row Level Security is on for all three tables. Never weaken it, and never put a service-role or secret key in frontend code. The publishable key is meant to be public.
 - To add a project or review, add a row in Supabase. No code change is needed. Keep `portfolio.json` roughly in sync, because it is the fallback.
@@ -71,3 +73,6 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 - Images for the portfolio galleries live in `public/work/{branding,motion,social,video,web}`.
 - After visual changes, check mobile (≈375px) and desktop, in both themes.
 - Write commit messages in plain English describing what changed.
+
+## SEO
+- `public/sitemap.xml` lists `/` and `/studio`; add new pages there. `public/robots.txt` points to it.

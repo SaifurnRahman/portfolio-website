@@ -11,7 +11,7 @@ const linkedin = socials.find((s) => s.platform === 'LinkedIn');
 
 // Who you work with: the founder up front, the team beside him.
 const Studio = () => (
-  <section id="studio" className="relative py-16 sm:py-28 scroll-mt-20">
+  <section id="about" className="relative py-16 sm:py-28 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <motion.div

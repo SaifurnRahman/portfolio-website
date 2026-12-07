@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 import ThemeToggle from './ui/ThemeToggle';
@@ -10,11 +10,14 @@ import Magnetic from './ui/Magnetic';
 
 const { studio, navLinks, socials, contact } = data;
 
-// Route links ("/aboutSection") go through the router; hash links ("/#projects") are plain anchors.
+// All internal links go through the router. Hash links ("/#about") work from any page:
+// Root's HashScroller scrolls to the section once the page has rendered.
 export const NavLink = ({ href, children, ...props }) =>
-  href.includes('#') ? <a href={href} {...props}>{children}</a> : <Link to={href} {...props}>{children}</Link>;
+  href.startsWith('http') ? <a href={href} {...props}>{children}</a> : <Link to={href} {...props}>{children}</Link>;
 
 const Navbar = () => {
+  const { pathname } = useLocation();
+  const isActive = (href) => !href.includes('#') && pathname === href; // e.g. "Studio" on /studio
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -59,7 +62,10 @@ const Navbar = () => {
               <NavLink
                 key={link.name}
                 href={link.href}
-                className="text-sm text-muted hover:text-fg transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-accent hover:after:w-full after:transition-all"
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                className={`text-sm hover:text-fg transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:bg-accent hover:after:w-full after:transition-all ${
+                  isActive(link.href) ? 'text-fg after:w-full' : 'text-muted after:w-0'
+                }`}
               >
                 {link.name}
               </NavLink>
@@ -70,7 +76,7 @@ const Navbar = () => {
             <ThemeToggle />
             <Magnetic>
               <a
-                href="/#contact"
+                href={pathname === '/studio' ? '#studio-form' : '/#contact'}
                 className="hidden sm:inline-flex items-center px-5 h-10 rounded-full bg-accent text-white text-sm font-semibold hover:brightness-110 transition"
               >
                 Start a project
@@ -110,10 +116,11 @@ const Navbar = () => {
                   <NavLink
                     href={link.href}
                     onClick={() => setIsOpen(false)}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
                     className="group flex items-baseline gap-4 py-2 border-b border-line"
                   >
                     <span className="font-mono text-xs text-faint group-hover:text-accent">0{index + 1}</span>
-                    <span className="font-display text-5xl sm:text-6xl text-fg group-hover:italic group-hover:text-accent transition-all">
+                    <span className={`font-display text-5xl sm:text-6xl group-hover:italic group-hover:text-accent transition-all ${isActive(link.href) ? 'italic text-accent' : 'text-fg'}`}>
                       {link.name}
                     </span>
                   </NavLink>

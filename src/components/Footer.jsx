@@ -7,11 +7,14 @@ import { NavLink } from './Navbar';
 import LocalTime from './ui/LocalTime';
 import Magnetic from './ui/Magnetic';
 import Logo from './ui/Logo';
+import { Link, useLocation } from 'react-router';
 
 const { studio, contact, socials, navLinks } = data;
 
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  // /studio is the general-services page: no fashion wording there.
+  const onStudio = useLocation().pathname === '/studio';
 
   return (
     <footer className="relative border-t border-line bg-bg-soft/60">
@@ -26,11 +29,11 @@ const Footer = () => {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-8"
         >
           <h2 className="font-display text-5xl sm:text-7xl leading-[0.95] tracking-tight text-fg max-w-3xl">
-            Ready to launch <em className="text-accent">your brand?</em>
+            {onStudio ? <>Ready to start <em className="text-accent">your project?</em></> : <>Ready to launch <em className="text-accent">your brand?</em></>}
           </h2>
           <Magnetic className="shrink-0 self-start lg:self-auto">
             <a
-              href="/#contact"
+              href={onStudio ? '#studio-form' : '/#contact'}
               className="group shrink-0 inline-flex items-center gap-3 h-14 px-7 rounded-full bg-accent text-white font-semibold shadow-lg shadow-accent/25 self-start lg:self-auto"
             >
               Start a project
@@ -42,7 +45,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pt-10 border-t border-line">
           <div className="lg:col-span-5 space-y-3">
             <Logo className="h-14 -ml-3" />
-            <p className="text-sm text-muted leading-relaxed max-w-sm">{studio.footerBio}</p>
+            <p className="text-sm text-muted leading-relaxed max-w-sm">{onStudio ? studio.footerBioGeneral : studio.footerBio}</p>
             <a href={`mailto:${contact.email}`} className="inline-block text-sm text-fg hover:text-accent break-all">
               {contact.email}
             </a>
@@ -60,6 +63,12 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+            <Link
+              to="/studio"
+              className="group inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
+            >
+              Websites &amp; apps for other industries → <span className="text-fg group-hover:text-accent">SaifurHub Studio</span>
+            </Link>
           </div>
 
           <div className="lg:col-span-4 space-y-4">

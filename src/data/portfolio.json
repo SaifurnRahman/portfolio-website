@@ -28,7 +28,8 @@
       "Flyer Design",
       "Brand Identity"
     ],
-    "footerBio": "A brand studio that launches fashion and lifestyle brands: identity, website and launch content, built for founders who want to look as big as they plan to be."
+    "footerBio": "A brand studio that launches fashion and lifestyle brands: identity, website and launch content, built for founders who want to look as big as they plan to be.",
+    "footerBioGeneral": "A design and development studio led by Saif, with a small specialist team: websites, web apps, brand identity and video for growing businesses."
   },
   "founder": {
     "name": "Saifur Rahman",
@@ -158,8 +159,12 @@
       "href": "/#packages"
     },
     {
+      "name": "About",
+      "href": "/#about"
+    },
+    {
       "name": "Studio",
-      "href": "/#studio"
+      "href": "/studio"
     },
     {
       "name": "Contact",
@@ -1504,14 +1509,11 @@
   },
   "alsoFor": {
     "title": "Not a fashion brand?",
-    "text": "We launch any product brand the same way.",
-    "items": [
-      "Food & beverage",
-      "Beauty & skincare",
-      "Creators & merch",
-      "Events & clubs",
-      "Cafés & restaurants"
-    ]
+    "text": "We also design and build websites, apps and brands for businesses of every kind.",
+    "cta": {
+      "label": "See the full studio",
+      "href": "/studio"
+    }
   },
   "packages": {
     "note": "Starting prices to give you an idea. Every brand is different, so the final quote follows your scope, timeline and budget, and it's always open to discussion.",
@@ -1549,5 +1551,199 @@
         "from": "$1,500"
       }
     ]
+  },
+  "studioPage": {
+    "seo": {
+      "title": "SaifurHub Studio | Web Design, Development, UI/UX & Branding",
+      "description": "SaifurHub designs and builds websites, web apps, brands and video for growing businesses. Design and code from one studio."
+    },
+    "hero": {
+      "label": "Design & development studio",
+      "lines": [
+        "We design & build",
+        "for growing"
+      ],
+      "accent": "businesses.",
+      "sub": "Websites, web apps, brand identity and video, designed and coded by one studio. No hand-offs.",
+      "primary": {
+        "label": "Start a project",
+        "href": "#studio-form"
+      },
+      "secondary": {
+        "label": "See the work",
+        "href": "#studio-work"
+      }
+    },
+    "services": [
+      {
+        "title": "Website & Web App",
+        "promise": "Marketing sites, booking platforms, portals and dashboards.",
+        "items": [
+          "Custom React / Next.js builds",
+          "Shopify & e-commerce",
+          "CMS so you can edit content",
+          "Fast, mobile-first, SEO-ready"
+        ]
+      },
+      {
+        "title": "UI/UX Design",
+        "promise": "Interfaces people understand on first use.",
+        "items": [
+          "User flows & wireframes",
+          "Clickable prototypes",
+          "Design systems",
+          "Redesigns of existing products"
+        ]
+      },
+      {
+        "title": "Brand Identity",
+        "promise": "A look that makes you feel established.",
+        "items": [
+          "Logo & custom lettering",
+          "Colour & type system",
+          "Social templates",
+          "Print & merch files"
+        ]
+      },
+      {
+        "title": "Video & Motion",
+        "promise": "Content that explains and sells.",
+        "items": [
+          "Promo & ad videos",
+          "Reels & social edits",
+          "Logo animation",
+          "Explainer motion graphics"
+        ]
+      }
+    ],
+    "work": [
+      {
+        "name": "Northwell",
+        "category": "E-commerce",
+        "line": "React store with drops, collections and multi-currency.",
+        "image": "/work/web/northwell.webp",
+        "url": "https://north-well.netlify.app/",
+        "concept": true
+      },
+      {
+        "name": "DentalCareBD",
+        "category": "Healthcare",
+        "line": "Appointment and clinic website.",
+        "image": "https://i.postimg.cc/RF0WSbYf/Screenshot-23.png",
+        "url": "https://dental-clinic-manage-system.netlify.app/"
+      },
+      {
+        "name": "UniCircleBD",
+        "category": "Platform",
+        "line": "Student community web app.",
+        "image": "https://i.ibb.co.com/Y48Czswv/Screenshot-21.png",
+        "url": "https://unicarebd.netlify.app/"
+      },
+      {
+        "name": "Motion Co.",
+        "category": "Brand identity",
+        "line": "Hand-lettered wordmark and full identity system.",
+        "image": "/work/branding/motion-co/01.jpg",
+        "concept": true
+      },
+      {
+        "name": "Logos in motion",
+        "category": "Motion",
+        "line": "Logo reveals and reels.",
+        "image": "/work/motion/motionco-speed.webp",
+        "video": "/work/motion/motionco-speed.mp4",
+        "concept": true
+      },
+      {
+        "name": "Street Dreams",
+        "category": "Brand identity",
+        "line": "Graffiti logo, merch and packaging system.",
+        "image": "/work/branding/street-dreams/01.jpg",
+        "concept": true
+      }
+    ],
+    "process": [
+      {
+        "title": "Brief",
+        "days": "Step 1",
+        "text": "A short call about your business and goals. You get a written scope."
+      },
+      {
+        "title": "Direction",
+        "days": "Step 2",
+        "text": "Two or three directions to choose from."
+      },
+      {
+        "title": "Build",
+        "days": "Step 3",
+        "text": "Design and development together, shared as we go."
+      },
+      {
+        "title": "Launch",
+        "days": "Step 4",
+        "text": "Live site, final files, handover and support."
+      }
+    ],
+    "tech": [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Shopify",
+      "Tailwind",
+      "Figma",
+      "After Effects"
+    ],
+    "form": {
+      "industries": [
+        "E-commerce / retail",
+        "Restaurant / food",
+        "Health / beauty",
+        "Education",
+        "SaaS / tech",
+        "Agency / services",
+        "Personal brand / creator",
+        "Other"
+      ],
+      "needs": [
+        "Website",
+        "Web app",
+        "E-commerce store",
+        "UI/UX design",
+        "Brand identity",
+        "Video / motion",
+        "Not sure yet"
+      ],
+      "projectTypes": [
+        "New project",
+        "Redesign / rebuild",
+        "Ongoing support"
+      ],
+      "budgets": [
+        "Under $500",
+        "$500–1,500",
+        "$1,500–3,000",
+        "$3,000–6,000",
+        "$6,000+",
+        "Not sure yet"
+      ],
+      "timelines": [
+        "ASAP",
+        "Within 1 month",
+        "1–3 months",
+        "Flexible"
+      ],
+      "sources": [
+        "Instagram",
+        "LinkedIn",
+        "Fiverr",
+        "Google",
+        "Referral",
+        "Other"
+      ]
+    }
+  },
+  "seo": {
+    "title": "SaifurHub | Brand Studio for Clothing & Lifestyle Brands",
+    "description": "Look premium and sell more online. Identity, Shopify store and ads for new and growing clothing & lifestyle brands, ready in 14 days."
   }
 }

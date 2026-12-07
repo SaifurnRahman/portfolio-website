@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import { Outlet, ScrollRestoration } from 'react-router';
+import HashScroller from '../components/ui/HashScroller';
 import Footer from '../components/Footer';
 import BackgroundAnimation from '../utils/BackgroundAnimation';
 import FloatingContact from '../components/ui/FloatingContact';
@@ -22,6 +23,7 @@ const Root = () => {
         <FloatingContact />
         <CustomCursor />
         <ScrollRestoration />
+        <HashScroller />
       </div>
     </div>
   );

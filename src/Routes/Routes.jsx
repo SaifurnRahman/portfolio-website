@@ -9,6 +9,7 @@ import Root from "../Layout/Root";
 import ContactSection from "../pages/ContactSection";
 import AboutSection from "../pages/AboutSection";
 import TeamPage from "../pages/TeamPage";
+import StudioPage from "../pages/StudioPage";
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,10 @@ export const router = createBrowserRouter([
     {
       path:'team',
       Component: TeamPage
+    },
+    {
+      path:'studio',
+      Component: StudioPage
     }
    ]
   },
