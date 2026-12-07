@@ -1,15 +1,15 @@
 import {
   createBrowserRouter,
   RouterProvider,
+  redirect,
 } from "react-router";
 
 import Home from "../pages/Home";
 import Login from "../components/Login";
 import Root from "../Layout/Root";
 import ContactSection from "../pages/ContactSection";
-import AboutSection from "../pages/AboutSection";
-import TeamPage from "../pages/TeamPage";
 import StudioPage from "../pages/StudioPage";
+import AboutPage from "../pages/AboutPage";
 
 export const router = createBrowserRouter([
   {
@@ -26,13 +26,12 @@ export const router = createBrowserRouter([
       Component: ContactSection
     },
     {
-      path:'aboutSection',
-      Component: AboutSection
+      path:'about',
+      Component: AboutPage
     },
-    {
-      path:'team',
-      Component: TeamPage
-    },
+    // Old addresses for the founder/team content now live at /about.
+    { path:'aboutSection', loader: () => redirect('/about') },
+    { path:'team', loader: () => redirect('/about#team') },
     {
       path:'studio',
       Component: StudioPage

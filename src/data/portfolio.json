@@ -60,7 +60,10 @@
         "title": "Streetwear specialist",
         "text": "Lettering, tee graphics, merch and drops"
       }
-    ]
+    ],
+    "aboutBio": "Saif has designed for brands since 2021, starting with logos, custom lettering and tee graphics for clothing labels in the US, UK, Australia and Europe. He's also a frontend engineer, so he leads both the design and the build. Today SaifurHub launches fashion and lifestyle brands, and designs and builds websites, apps and identities for businesses of every kind, with a small specialist team for video, UI/UX and motion.",
+    "teaserHome": "Saif has designed for clothing and lifestyle brands since 2021. He leads every project from the first sketch to the live store, with a small specialist team for video, UI/UX and motion.",
+    "teaserStudio": "Saif is a designer and frontend engineer who has been building for clients since 2021. He leads every project from the first sketch to launch, with a small specialist team for video, UI/UX and motion."
   },
   "team": [
     {
@@ -160,7 +163,7 @@
     },
     {
       "name": "About",
-      "href": "/#about"
+      "href": "/about"
     },
     {
       "name": "Studio",
@@ -1745,5 +1748,31 @@
   "seo": {
     "title": "SaifurHub | Brand Studio for Clothing & Lifestyle Brands",
     "description": "Look premium and sell more online. Identity, Shopify store and ads for new and growing clothing & lifestyle brands, ready in 14 days."
+  },
+  "aboutPage": {
+    "seo": {
+      "title": "About SaifurHub | Saifur Rahman & Team",
+      "description": "Meet Saifur Rahman, founder of SaifurHub, and the specialist team behind the work: brand design, websites, UI/UX, video and motion since 2021."
+    },
+    "label": "About the studio",
+    "lines": [
+      "Led by Saif,"
+    ],
+    "accent": "built by a team.",
+    "sub": "A brand designer and frontend engineer since 2021, working with specialists in video, UI/UX and motion. 1,500+ projects delivered for clients worldwide.",
+    "paths": [
+      {
+        "label": "Fashion & lifestyle brands",
+        "title": "Launch your brand",
+        "text": "Identity, Shopify store and ads, ready in 14 days.",
+        "href": "/"
+      },
+      {
+        "label": "Every other business",
+        "title": "SaifurHub Studio",
+        "text": "Websites, web apps, UI/UX, branding and video.",
+        "href": "/studio"
+      }
+    ]
   }
 }

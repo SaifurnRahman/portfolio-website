@@ -9,7 +9,7 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 4. When done, run `npm run build` (it must pass), then commit and `git push origin main`. Vercel deploys on its own.
 
 ## Current work
-- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor` links to /studio) → Process (+ agency comparison) → About (`#about`, component `Studio.jsx`: founder + team, data `founder`, `team`) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
+- The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor` links to /studio) → Process (+ agency comparison) → About teaser (`#about`, `Studio.jsx` variant "teaser", links to /about) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
 - Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
 - New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
@@ -17,9 +17,10 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 ## Stack
 - React 19 + Vite 7, Tailwind CSS 4 (`@tailwindcss/vite`), framer-motion, react-router 7, react-icons, lucide-react.
 - Plain JavaScript (JSX), no TypeScript.
-- Routes are in `src/Routes/Routes.jsx`: `/`, `/studio`, `/contactSection`, `/aboutSection`, `/team`.
+- Routes are in `src/Routes/Routes.jsx`: `/`, `/studio`, `/about`, `/contactSection`. `/aboutSection` and `/team` redirect to `/about`.
+- `/about` (`src/pages/AboutPage.jsx`, data `aboutPage`, `founder`, `team`) is the founder + team page, shared by both audiences. It has its own HTML entry `about.html` (wired in `vite.config.js`, `/about` rewrite in `vercel.json`). The homepage and /studio show a short teaser (`<Studio variant="teaser" />`) linking to it. Page SEO tags are set by `src/lib/useSeo.js`.
 - `/studio` (`src/pages/StudioPage.jsx`, data `studioPage` in portfolio.json) is the general-services page for non-fashion businesses. No fashion wording there. It has its own HTML entry `studio.html` (same app, different <head> for SEO and link previews), wired in `vite.config.js` and a `/studio` rewrite in `vercel.json`. Footer and navbar CTAs switch to `#studio-form` on that page.
-- Nav order: Work · Services · Process · Packages · About (`/#about`, founder section) · Studio (`/studio`) · Contact. Hash links go through the router; `HashScroller` in Root scrolls to them after navigation.
+- Nav order: Work · Services · Process · Packages · About (`/about`) · Studio (`/studio`) · Contact. Hash links go through the router; `HashScroller` in Root scrolls to them after navigation.
 
 ## Hosting (changed 30 Nov 2026)
 - **Vercel** is the main host: project `saifurhub` → **https://saifurhub.com** (custom domain, Vercel DNS, verified 30 Nov 2026; also https://saifurhub.vercel.app). Every push to `main` deploys production.
@@ -75,4 +76,4 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 - Write commit messages in plain English describing what changed.
 
 ## SEO
-- `public/sitemap.xml` lists `/` and `/studio`; add new pages there. `public/robots.txt` points to it.
+- `public/sitemap.xml` lists `/`, `/studio` and `/about`; add new pages there. `public/robots.txt` points to it.
