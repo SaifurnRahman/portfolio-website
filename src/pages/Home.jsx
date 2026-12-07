@@ -21,7 +21,7 @@ const Home = () => (
     <Cases />
     <Services />
     <Process />
-    <Studio />
+    <Studio variant="teaser" />
     <TestimonialsSection />
     <Projects />
     <PricingSection index="05" />

@@ -9,26 +9,12 @@ import Process from '../components/Process';
 import ProofStrip from '../components/ProofStrip';
 import TestimonialsSection from '../components/TestimonialsSection';
 import StudioForm from '../components/studio/StudioForm';
+import Studio from '../components/Studio';
+import useSeo from '../lib/useSeo';
 
 const { studioPage: page, studio, contact, proof } = data;
 const ease = [0.22, 1, 0.36, 1];
 const pad = (n) => String(n).padStart(2, '0');
-
-// Keep <title> and meta in step when someone navigates here inside the app.
-// (studio.html carries the same tags for crawlers and link previews.)
-const setSeo = ({ title, description }) => {
-  document.title = title;
-  ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']
-    .forEach((q) => document.querySelector(q)?.setAttribute('content', description));
-  ['meta[property="og:title"]', 'meta[name="twitter:title"]']
-    .forEach((q) => document.querySelector(q)?.setAttribute('content', title));
-};
-const useSeo = (seo) => {
-  useEffect(() => {
-    setSeo(seo);
-    return () => setSeo(data.seo); // back to the homepage tags when leaving /studio
-  }, [seo]);
-};
 
 const WorkVideo = ({ src, poster }) => {
   const ref = useRef(null);
@@ -193,6 +179,9 @@ const StudioPage = () => {
       {/* 6 — Proof */}
       <ProofStrip stats={proof.stats.slice(0, 2).concat({ value: '2021', label: 'Designing and building since' })} note="Clients across the US, UK, Canada, Australia and Europe" />
       <TestimonialsSection index="05" />
+
+      {/* Who you work with — links to /about */}
+      <Studio variant="teaser" bio={data.founder.teaserStudio} />
 
       {/* 7 — Project form */}
       <StudioForm />
