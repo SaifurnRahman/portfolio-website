@@ -351,7 +351,7 @@
       "title": "kobul-counter",
       "category": "Marrage tracking",
       "description": "কবুল বলার পর থেকে প্রতিটা সেকেন্ডের হিসাব",
-      "image": "https://i.ibb.co.com/hJn4W7Pt/Screenshot-27.png",
+      "image": "/work/web/kobul-counter.webp",
       "tech": [
         "React",
         "Node.js",
@@ -366,7 +366,7 @@
       "title": "Rifat Organic",
       "category": "E-Commerce",
       "description": "নোয়াখালীর বিশ্বস্ত অর্গানিক খাবারের দোকান। ভেজালের এই সময়ে আমরা চাই প্রতিটি পরিবার যেন নিশ্চিন্তে খাঁটি খাবার খেতে পারে। তাই সুন্দরবনের মধু থেকে শুরু করে ঘানি ভাঙা সরিষার তেল, গাওয়া ঘি ও ঘরে ভাঙানো মসলা — সবকিছু আমরা নিজেরা যাচাই করে সংগ্রহ করি।.",
-      "image": "https://i.ibb.co.com/PzP1Yp2X/Screenshot-25.png",
+      "image": "/work/web/rifat-organic.webp",
       "tech": [
         "React",
         "Node.js",
@@ -396,7 +396,7 @@
       "title": "amar-shoishob",
       "category": "Tracker website",
       "description": "ছোটবেলায় যা যা করেছেন টিক দিন, আর বানিয়ে ফেলুন নিজের শৈশবের কার্ড।",
-      "image": "https://i.ibb.co.com/ym5YDfBg/Screenshot-26.png",
+      "image": "/work/web/amar-shoishob.webp",
       "tech": [
         "React",
         "Node.js",
@@ -411,7 +411,7 @@
       "title": "UniCircleBD",
       "category": "Web Apps",
       "description": "The centralized platform to explore campus organizations, track your engagement history, and collaborate on high-impact projects.",
-      "image": "https://i.ibb.co.com/Y48Czswv/Screenshot-21.png",
+      "image": "/work/web/unicircle.webp",
       "tech": [
         "React",
         "Tailwind CSS",
@@ -1636,7 +1636,7 @@
         "name": "UniCircleBD",
         "category": "Platform",
         "line": "Student community web app.",
-        "image": "https://i.ibb.co.com/Y48Czswv/Screenshot-21.png",
+        "image": "/work/web/unicircle.webp",
         "url": "https://unicarebd.netlify.app/"
       },
       {
