@@ -9,13 +9,29 @@
       "destination": "/about.html"
     },
     {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/packages",
+      "destination": "/packages.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/work/lowtide",
+      "destination": "/lowtide.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/work/(.*)",
+      "source": "/work/(.*)\\.(jpg|jpeg|png|webp|gif|svg|mp4|webm)",
       "headers": [
         {
           "key": "Cache-Control",

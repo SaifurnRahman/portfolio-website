@@ -50,7 +50,7 @@ const Chip = ({ active, onClick, children, role = 'checkbox' }) => (
 
 // Project form for /studio. Saves to Supabase (source = "studio") and emails the inbox,
 // in parallel; either one succeeding counts as delivered.
-const StudioForm = () => {
+const StudioForm = ({ heading = true }) => {
   const [v, setV] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -121,13 +121,15 @@ const StudioForm = () => {
   return (
     <section id="studio-form" className="relative py-16 sm:py-28 scroll-mt-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeading
-          index="06"
-          label="Start a project"
-          title="Tell us about your"
-          accent="project."
-          intro="Fill this in and we’ll reply within 24 hours with next steps."
-        />
+        {heading && (
+          <SectionHeading
+            index="06"
+            label="Start a project"
+            title="Tell us about your"
+            accent="project."
+            intro="Fill this in and we’ll reply within 24 hours with next steps."
+          />
+        )}
 
         {doneName ? (
           <div className="rounded-[1.75rem] border border-accent/50 bg-accent/[0.06] p-8 sm:p-12 text-center space-y-3" role="status">

@@ -3,4 +3,8 @@
   <url><loc>https://saifurhub.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://saifurhub.com/studio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://saifurhub.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://saifurhub.com/work</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://saifurhub.com/work/lowtide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://saifurhub.com/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://saifurhub.com/packages</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

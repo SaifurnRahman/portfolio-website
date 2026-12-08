@@ -7,9 +7,12 @@ import {
 import Home from "../pages/Home";
 import Login from "../components/Login";
 import Root from "../Layout/Root";
-import ContactSection from "../pages/ContactSection";
 import StudioPage from "../pages/StudioPage";
 import AboutPage from "../pages/AboutPage";
+import CaseStudyPage from "../pages/CaseStudyPage";
+import WorkPage from "../pages/WorkPage";
+import PackagesPage from "../pages/PackagesPage";
+import ContactPage from "../pages/ContactPage";
 
 export const router = createBrowserRouter([
   {
@@ -22,12 +25,25 @@ export const router = createBrowserRouter([
         Component: Home
     },
     {
-      path:'contactSection',
-      Component: ContactSection
+      path:'contact',
+      Component: ContactPage
     },
+    {
+      path:'packages',
+      Component: PackagesPage
+    },
+    { path:'contactSection', loader: () => redirect('/contact') },
     {
       path:'about',
       Component: AboutPage
+    },
+    {
+      path:'work',
+      Component: WorkPage
+    },
+    {
+      path:'work/:slug',
+      Component: CaseStudyPage
     },
     // Old addresses for the founder/team content now live at /about.
     { path:'aboutSection', loader: () => redirect('/about') },

@@ -1,0 +1,111 @@
+{
+  "lowtide": {
+    "slug": "lowtide",
+    "brand": "Lowtide Supply",
+    "concept": true,
+    "dir": "/work/lowtide",
+    "seo": {
+      "title": "Lowtide Supply — Case study (Concept) · SaifurHub",
+      "description": "A surf label that sold through DMs, now has a store that sells for it. Brand identity, packaging, custom Shopify theme and a 15s launch film by SaifurHub."
+    },
+    "hero": {
+      "label": "Case study · Lowtide Supply",
+      "title": "A surf label that sold through DMs, now has a store that",
+      "accent": "sells for it.",
+      "image": { "name": "product-hoodie", "w": 1200, "h": 1200, "alt": "Off-white Lowtide Supply hoodie with the terracotta and blue wordmark on the chest" }
+    },
+    "snapshot": [
+      { "k": "Project", "v": "Lowtide Supply (Concept)" },
+      { "k": "Market", "v": "Lisbon, Portugal" },
+      { "k": "Scope", "v": "Identity, packaging, Shopify theme, launch film" },
+      { "k": "Timeline", "v": null },
+      { "k": "Built by", "v": "SaifurHub, end to end" }
+    ],
+    "problem": {
+      "label": "The problem",
+      "title": "Every order was a",
+      "accent": "conversation.",
+      "body": [
+        "Lowtide is a small surf-and-skate label from the Linha de Cascais. Every sale happened in Instagram DMs: price questions, size checks, bank transfers, screenshots of payment.",
+        "It worked for 30 orders. It would never work for 300. The brand looked like any other DM shop, and every drop depended on the founder answering messages at midnight."
+      ]
+    },
+    "brief": {
+      "label": "The brief",
+      "title": "Make it feel like Lisbon.",
+      "accent": "Make it sell without the founder.",
+      "rows": [
+        { "k": "Who it's for", "v": "Surfers and skaters aged 18–30 on Lisbon's coast who buy from small local labels, not mall surf brands." },
+        { "k": "First 3 seconds", "v": "Late-afternoon sun and salt. Relaxed, worn-in, local." },
+        { "k": "What they do next", "v": "Shop the drop on the store, or join the drop list. Not DM." },
+        { "k": "The one line", "v": "Faded by the sun. Made in Lisbon." },
+        { "k": "Never changes", "v": "The sun-faded look, the Lisbon roots, small drops that never restock." }
+      ]
+    },
+    "identity": {
+      "label": "Identity",
+      "title": "Kill the generic one.",
+      "accent": "Rebuild the winner.",
+      "intro": "The lettering comes from the hand-painted shop signs and azulejo tiles of old Lisbon, not from surf-brand clichés. A single blue tide line runs under the wordmark: the moment the water pulls back.",
+      "steps": [
+        { "name": "identity-v1", "w": 1536, "h": 1024, "alt": "First logo direction with brush lettering", "tag": "v1 · Rejected.", "text": "Brush lettering. Could be any surf brand, anywhere." },
+        { "name": "identity-v2", "w": 1536, "h": 1024, "alt": "Second logo direction with Portuguese shop-sign lettering and an azulejo tile badge", "tag": "v2 · Kept.", "text": "Lisbon shop-sign capitals, azulejo tile, one tide line." },
+        { "name": "identity-final", "w": 1536, "h": 1024, "alt": "Final Lowtide logo system: wordmark, tile badge, LT monogram and one-colour version", "tag": "Final.", "text": "Redrawn by hand as vector. Tested at 2 cm for neck labels." }
+      ],
+      "outro": "Four parts: a primary wordmark, an azulejo tile badge, an LT monogram whose crossbar is the same wave, and a one-colour version for screen printing.",
+      "palette": [
+        { "name": "Terracotta", "hex": "#C4673F" },
+        { "name": "Sand", "hex": "#E3CFA8" },
+        { "name": "Azulejo blue", "hex": "#2F5D8A" },
+        { "name": "Off-white", "hex": "#F3EDE2" },
+        { "name": "Charcoal", "hex": "#23292B" }
+      ]
+    },
+    "product": {
+      "label": "On product",
+      "title": "Where customers",
+      "accent": "touch it.",
+      "body": "Wordmark screen-printed across the hoodie chest. LT mark woven into every neck label. The azulejo badge printed on matte hang tags.",
+      "images": [
+        { "name": "product-hoodie", "w": 1200, "h": 1200, "alt": "Lowtide hoodie with chest print" },
+        { "name": "product-neck-label", "w": 1000, "h": 1000, "alt": "Woven LT neck label on a sand tee" },
+        { "name": "product-hang-tag", "w": 1000, "h": 1000, "alt": "Azulejo hang tag on a terracotta tee" }
+      ]
+    },
+    "website": {
+      "label": "Website",
+      "title": "A custom Shopify theme.",
+      "accent": "Built for drops.",
+      "body": "Coded from scratch, not a template. A hero that sells the mood, a Drop 01 grid, a brand story, and a drop-list signup that replaces the DMs. Product pages answer the DM questions before anyone asks: size guide, fit notes, fabric, shipping and a clear \"limited run\" note.",
+      "link": { "label": "View the live store", "url": "https://lowtide-supply.myshopify.com", "note": "password: lowtide" },
+      "desktop": { "name": "store-desktop", "w": 795, "h": 1400, "alt": "Lowtide store homepage on desktop" },
+      "mobile": { "name": "store-mobile", "w": 525, "h": 2200, "alt": "Lowtide store homepage on mobile" },
+      "scroll": { "src": "store-scroll.mp4", "w": 1280, "h": 604, "label": "Scroll through the Lowtide store" }
+    },
+    "film": {
+      "label": "Launch content",
+      "title": "A 15-second film.",
+      "accent": "No model. No shoot.",
+      "body": "Every frame was generated with AI, then directed and edited by hand: the same model across every scene, the brand palette in every shot, a voiceover, and an animated logo end card.",
+      "src": "teaser.mp4",
+      "poster": "film-poster",
+      "videoLabel": "Lowtide Drop 01 teaser"
+    },
+    "result": {
+      "label": "What this gives the brand",
+      "title": "From inbox to",
+      "accent": "store.",
+      "items": [
+        "Orders come through the store, not the inbox. Sizes, prices and stock answer themselves.",
+        "A drop list the brand owns, instead of an algorithm deciding who sees the next release.",
+        "One identity that works on a neck label, a hang tag, a homepage and a 15-second film.",
+        "A launch film for the cost of an edit, not a shoot."
+      ]
+    },
+    "cta": {
+      "title": "Want this for",
+      "accent": "your brand?",
+      "body": "Identity, Shopify store and launch film, from one studio."
+    }
+  }
+}

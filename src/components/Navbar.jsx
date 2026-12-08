@@ -7,6 +7,7 @@ import ThemeToggle from './ui/ThemeToggle';
 import Logo from './ui/Logo';
 import LocalTime from './ui/LocalTime';
 import Magnetic from './ui/Magnetic';
+import { navHref, isCurrent } from '../lib/navHref';
 
 const { studio, navLinks, socials, contact } = data;
 
@@ -17,7 +18,7 @@ export const NavLink = ({ href, children, ...props }) =>
 
 const Navbar = () => {
   const { pathname } = useLocation();
-  const isActive = (href) => !href.includes('#') && pathname === href; // e.g. "Studio" on /studio
+  const isActive = (href) => isCurrent(href, pathname); // e.g. "Studio" on /studio
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -61,7 +62,7 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <NavLink
                 key={link.name}
-                href={link.href}
+                href={navHref(link, pathname)}
                 aria-current={isActive(link.href) ? 'page' : undefined}
                 className={`text-sm hover:text-fg transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:bg-accent hover:after:w-full after:transition-all ${
                   isActive(link.href) ? 'text-fg after:w-full' : 'text-muted after:w-0'
@@ -76,7 +77,7 @@ const Navbar = () => {
             <ThemeToggle />
             <Magnetic>
               <a
-                href={pathname === '/studio' ? '#studio-form' : '/#contact'}
+                href={pathname === '/studio' ? '#studio-form' : pathname === '/' ? '#contact' : '/contact'}
                 className="hidden sm:inline-flex items-center px-5 h-10 rounded-full bg-accent text-white text-sm font-semibold hover:brightness-110 transition"
               >
                 Start a project
@@ -114,7 +115,7 @@ const Navbar = () => {
                   transition={{ delay: 0.15 + index * 0.05 }}
                 >
                   <NavLink
-                    href={link.href}
+                    href={navHref(link, pathname)}
                     onClick={() => setIsOpen(false)}
                     aria-current={isActive(link.href) ? 'page' : undefined}
                     className="group flex items-baseline gap-4 py-2 border-b border-line"

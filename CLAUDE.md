@@ -10,17 +10,20 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 
 ## Current work
 - The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor` links to /studio) → Process (+ agency comparison) → About teaser (`#about`, `Studio.jsx` variant "teaser", links to /about) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
-- Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
+- Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox. A case with `page` (e.g. `/work/lowtide`) links to its full case study instead.
+- Case studies: route `/work/:slug` → `src/pages/CaseStudyPage.jsx`, content in `src/data/caseStudies.json`, assets in `public/work/<slug>/` (each image as .webp + .jpg, shown with <picture>). Each one gets its own HTML entry for SEO/OG (e.g. `lowtide.html`), a `vite.config.js` input, a `vercel.json` rewrite and a sitemap line. Lowtide's Snapshot timeline is `null` (hidden) until Saif gives the real number.
 - New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
 
 ## Stack
 - React 19 + Vite 7, Tailwind CSS 4 (`@tailwindcss/vite`), framer-motion, react-router 7, react-icons, lucide-react.
 - Plain JavaScript (JSX), no TypeScript.
-- Routes are in `src/Routes/Routes.jsx`: `/`, `/studio`, `/about`, `/contactSection`. `/aboutSection` and `/team` redirect to `/about`.
+- Routes are in `src/Routes/Routes.jsx`: `/`, `/work`, `/work/:slug`, `/packages`, `/contact`, `/studio`, `/about`. `/contactSection` redirects to `/contact`.
+- `/packages` (`PackagesPage.jsx`, data `packagesPage`) and `/contact` (`ContactPage.jsx`, data `contactPage`) serve both audiences with tabs (`?type=fashion|studio`, fashion is the default). Packages: the 3 fashion packages (`PackageCards` from `PricingSection.jsx`) or the 4 studio services as "Custom quote" (no studio prices exist yet; never invent them). Contact: the fashion form (`ContactSection` with `heading={false}`) or `StudioForm`. On /studio the nav and footer links for Work, Services, Process, Packages and Contact use each link's `studioHref` (`src/lib/navHref.js`), so they open the studio version. Own HTML entries `packages.html`, `contact.html` + rewrites.
+- `/work` (`src/pages/WorkPage.jsx`, data `workPage`) is the full portfolio for both audiences: every `cases` item plus the `studioPage.work` projects not already in `cases`, with filter tabs All / Fashion & lifestyle / Websites & apps (`?type=fashion|web`). The homepage work section links to `/work`, the /studio work section to `/work?type=web`. Own HTML entry `work.html` + `/work` rewrite. `/aboutSection` and `/team` redirect to `/about`.
 - `/about` (`src/pages/AboutPage.jsx`, data `aboutPage`, `founder`, `team`) is the founder + team page, shared by both audiences. It has its own HTML entry `about.html` (wired in `vite.config.js`, `/about` rewrite in `vercel.json`). The homepage and /studio show a short teaser (`<Studio variant="teaser" />`) linking to it. Page SEO tags are set by `src/lib/useSeo.js`.
 - `/studio` (`src/pages/StudioPage.jsx`, data `studioPage` in portfolio.json) is the general-services page for non-fashion businesses. No fashion wording there. It has its own HTML entry `studio.html` (same app, different <head> for SEO and link previews), wired in `vite.config.js` and a `/studio` rewrite in `vercel.json`. Footer and navbar CTAs switch to `#studio-form` on that page.
-- Nav order: Work · Services · Process · Packages · About (`/about`) · Studio (`/studio`) · Contact. Hash links go through the router; `HashScroller` in Root scrolls to them after navigation.
+- Nav order: Work (`/work`) · Services · Process · Packages (`/packages`) · About (`/about`) · Studio (`/studio`) · Contact (`/contact`). Hash links go through the router; `HashScroller` in Root scrolls to them after navigation.
 
 ## Hosting (changed 30 Nov 2026)
 - **Vercel** is the main host: project `saifurhub` → **https://saifurhub.com** (custom domain, Vercel DNS, verified 30 Nov 2026; also https://saifurhub.vercel.app). Every push to `main` deploys production.
@@ -76,4 +79,4 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 - Write commit messages in plain English describing what changed.
 
 ## SEO
-- `public/sitemap.xml` lists `/`, `/studio` and `/about`; add new pages there. `public/robots.txt` points to it.
+- `public/sitemap.xml` lists `/`, `/work`, `/packages`, `/contact`, `/studio`, `/about` and `/work/lowtide`; add new pages there. `public/robots.txt` points to it.
