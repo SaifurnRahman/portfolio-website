@@ -1132,14 +1132,13 @@
     }
   ],
   "hero": {
-    "eyebrow": "Brand studio for clothing & lifestyle brands",
+    "eyebrow": "Brand studio for clothing & lifestyle labels",
     "lines": [
-      "We help clothing & lifestyle",
-      "brands look premium",
-      "& sell more"
+      "Look premium.",
+      "Sell more"
     ],
     "accent": "online.",
-    "sub": "Identity, Shopify store and ads for new and growing brands. Ready in 14 days.",
+    "sub": "We design your logo and brand identity, build your Shopify store, and make the launch ads and social content that get people buying. Everything a new or growing clothing brand needs to go live, ready in 14 days.",
     "primary": {
       "label": "Start a project",
       "href": "#contact"

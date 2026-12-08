@@ -33,16 +33,12 @@ const Hero = () => (
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.1, ease }}
-        className="mt-8 font-display text-[clamp(2.4rem,12.5vw,8.5rem)] leading-[0.95] tracking-tight text-fg max-w-6xl"
+        className="mt-8 font-display text-[clamp(2.6rem,12vw,8.5rem)] leading-[1] tracking-tight text-fg max-w-6xl"
       >
-        {/* One h1, three lines. Line 1 is a sans lead-in (Manrope Medium, ~80% of line 2's width); line 2 is orange;
-            lines 2 and 3 stay whole so no word is orphaned. */}
-        <span className="block w-fit font-sans font-medium tracking-[-0.02em] text-[0.465em] leading-[1.1] mb-[0.15em]">
-          {hero.lines[0]}
-        </span>
-        <span className="block whitespace-nowrap text-accent">{hero.lines[1]}</span>
+        {/* Option A: two short lines, one orange accent word. */}
+        <span className="block whitespace-nowrap">{hero.lines[0]}</span>
         <span className="block whitespace-nowrap">
-          {hero.lines[2]} <em>{hero.accent}</em>
+          {hero.lines[1]} <em className="text-accent">{hero.accent}</em>
         </span>
       </motion.h1>
 
@@ -52,7 +48,7 @@ const Hero = () => (
         transition={{ duration: 0.8, delay: 0.25, ease }}
         className="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
       >
-        <p className="text-muted text-lg sm:text-xl leading-relaxed max-w-xl">{hero.sub}</p>
+        <p className="text-muted text-lg sm:text-xl leading-relaxed max-w-2xl">{hero.sub}</p>
         <div className="flex flex-wrap items-center gap-3">
           <Magnetic>
             <a
