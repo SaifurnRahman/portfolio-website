@@ -147,19 +147,23 @@
   "navLinks": [
     {
       "name": "Work",
-      "href": "/work"
+      "href": "/work",
+      "studioHref": "/work?type=web"
     },
     {
       "name": "Services",
-      "href": "/#services"
+      "href": "/#services",
+      "studioHref": "/studio#studio-services"
     },
     {
       "name": "Process",
-      "href": "/#process"
+      "href": "/#process",
+      "studioHref": "/studio#process"
     },
     {
       "name": "Packages",
-      "href": "/#packages"
+      "href": "/packages",
+      "studioHref": "/packages?type=studio"
     },
     {
       "name": "About",
@@ -171,7 +175,8 @@
     },
     {
       "name": "Contact",
-      "href": "/#contact"
+      "href": "/contact",
+      "studioHref": "/contact?type=studio"
     }
   ],
   "about": {
@@ -1815,6 +1820,46 @@
       {
         "key": "web",
         "label": "Websites & apps"
+      }
+    ]
+  },
+  "packagesPage": {
+    "seo": {
+      "title": "Packages | SaifurHub — Starting prices for brands and businesses",
+      "description": "Starting prices for brand launches, Shopify stores and launch content, plus custom quotes for websites, web apps, UI/UX and branding. Always flexible and negotiable."
+    },
+    "label": "Packages",
+    "title": "Pick a starting",
+    "accent": "point.",
+    "filters": [
+      {
+        "key": "fashion",
+        "label": "Fashion & lifestyle brands"
+      },
+      {
+        "key": "studio",
+        "label": "Websites, apps & other businesses"
+      }
+    ],
+    "studioNote": "Every website, app and identity is scoped to your business, so each one gets its own quote. Tell us what you need and you'll have a clear price within 24 hours, always open to discussion."
+  },
+  "contactPage": {
+    "seo": {
+      "title": "Contact | SaifurHub — Start a project",
+      "description": "Start a project with SaifurHub. Brand launches for fashion and lifestyle labels, and websites, apps and identities for businesses of every kind. Reply within 24 hours."
+    },
+    "label": "Contact",
+    "title": "Start a",
+    "accent": "project.",
+    "sub": "Tell us what you're building. We reply within 24 hours with next steps.",
+    "filters": [
+      {
+        "key": "fashion",
+        "label": "Fashion & lifestyle brand"
+      },
+      {
+        "key": "studio",
+        "label": "Website, app or other business"
       }
     ]
   }

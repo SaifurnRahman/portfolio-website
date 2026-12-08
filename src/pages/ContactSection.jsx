@@ -39,7 +39,7 @@ const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action, c
   </div>
 );
 
-const ContactSection = ({ index }) => {
+const ContactSection = ({ index, heading = true }) => {
   const [copied, setCopied] = useState('');
   const [formStatus, setFormStatus] = useState('');
   const [sending, setSending] = useState(false);
@@ -104,7 +104,7 @@ const ContactSection = ({ index }) => {
   return (
     <section id="contact" className="relative py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        <SectionHeading index={index} label="Contact" title="Let's launch" accent="your brand." intro={intro} />
+        {heading && <SectionHeading index={index} label="Contact" title="Let's launch" accent="your brand." intro={intro} />}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
 

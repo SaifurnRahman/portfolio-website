@@ -7,6 +7,7 @@ import { NavLink } from './Navbar';
 import LocalTime from './ui/LocalTime';
 import Magnetic from './ui/Magnetic';
 import Logo from './ui/Logo';
+import { navHref } from '../lib/navHref';
 import { Link, useLocation } from 'react-router';
 
 const { studio, contact, socials, navLinks } = data;
@@ -14,7 +15,8 @@ const { studio, contact, socials, navLinks } = data;
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   // /studio is the general-services page: no fashion wording there.
-  const onStudio = useLocation().pathname === '/studio';
+  const { pathname } = useLocation();
+  const onStudio = pathname === '/studio';
 
   return (
     <footer className="relative border-t border-line bg-bg-soft/60">
@@ -33,7 +35,7 @@ const Footer = () => {
           </h2>
           <Magnetic className="shrink-0 self-start lg:self-auto">
             <a
-              href={onStudio ? '#studio-form' : '/#contact'}
+              href={onStudio ? '#studio-form' : pathname === '/' ? '#contact' : '/contact'}
               className="group shrink-0 inline-flex items-center gap-3 h-14 px-7 rounded-full bg-accent text-white font-semibold shadow-lg shadow-accent/25 self-start lg:self-auto"
             >
               Start a project
@@ -56,7 +58,7 @@ const Footer = () => {
             <ul className="grid grid-cols-2 gap-2 text-sm">
               {navLinks.map((link, i) => (
                 <li key={link.name}>
-                  <NavLink href={link.href} className="group inline-flex items-baseline gap-2 text-muted hover:text-fg transition-colors">
+                  <NavLink href={navHref(link, pathname)} className="group inline-flex items-baseline gap-2 text-muted hover:text-fg transition-colors">
                     <span className="font-mono text-[10px] text-faint group-hover:text-accent">0{i + 1}</span>
                     {link.name}
                   </NavLink>

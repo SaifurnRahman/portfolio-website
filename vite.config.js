@@ -16,6 +16,8 @@ export default defineConfig({
         about: resolve(__dirname, 'about.html'),
         lowtide: resolve(__dirname, 'lowtide.html'),
         work: resolve(__dirname, 'work.html'),
+        packages: resolve(__dirname, 'packages.html'),
+        contact: resolve(__dirname, 'contact.html'),
       },
     },
   },

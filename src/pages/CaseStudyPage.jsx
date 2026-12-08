@@ -265,7 +265,7 @@ const CaseStudyPage = () => {
           <p className="text-muted text-lg max-w-xl mx-auto">{cta.body}</p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Magnetic>
-              <Link to="/#contact" className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-accent text-white font-semibold shadow-lg shadow-accent/25">
+              <Link to="/contact" className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-accent text-white font-semibold shadow-lg shadow-accent/25">
                 Start a project
                 <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
