@@ -33,7 +33,7 @@ const Hero = () => (
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.1, ease }}
-        className="mt-8 font-display text-[clamp(2.6rem,12vw,8.5rem)] leading-[1] tracking-tight text-fg max-w-6xl"
+        className="mt-8 font-display text-[clamp(2.6rem,15vw,8.5rem)] leading-[1] tracking-tight text-fg max-w-6xl"
       >
         {/* Option A: two short lines, one orange accent word. */}
         <span className="block whitespace-nowrap">{hero.lines[0]}</span>
