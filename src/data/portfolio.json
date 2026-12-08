@@ -147,7 +147,7 @@
   "navLinks": [
     {
       "name": "Work",
-      "href": "/#work"
+      "href": "/work"
     },
     {
       "name": "Services",
@@ -1791,6 +1791,30 @@
         "title": "SaifurHub Studio",
         "text": "Websites, web apps, UI/UX, branding and video.",
         "href": "/studio"
+      }
+    ]
+  },
+  "workPage": {
+    "seo": {
+      "title": "Work | SaifurHub — Brand identity, websites & launch content",
+      "description": "Selected work by SaifurHub: brand identities, merch, Shopify stores, websites, web apps and launch films for fashion labels and growing businesses."
+    },
+    "label": "Portfolio",
+    "title": "The",
+    "accent": "work.",
+    "intro": "Identities, merch, stores, websites and launch content, for fashion labels and businesses of every kind. Projects tagged Concept are self-initiated studio work.",
+    "filters": [
+      {
+        "key": "all",
+        "label": "All work"
+      },
+      {
+        "key": "fashion",
+        "label": "Fashion & lifestyle"
+      },
+      {
+        "key": "web",
+        "label": "Websites & apps"
       }
     ]
   }

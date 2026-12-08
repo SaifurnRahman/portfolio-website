@@ -65,7 +65,7 @@ const CaseStudyPage = () => {
   const { slug } = useParams();
   const cs = studies[slug];
   useSeo(cs?.seo || data.seo);
-  if (!cs) return <Navigate to="/#work" replace />;
+  if (!cs) return <Navigate to="/work" replace />;
 
   const { dir, hero, snapshot, problem, brief, identity, product, website, film, result, cta } = cs;
   const facts = snapshot.filter((s) => s.v);
@@ -76,7 +76,7 @@ const CaseStudyPage = () => {
       <header className="relative pt-12 sm:pt-20 pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="flex flex-wrap items-center gap-3">
-            <Link to="/#work" className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent transition-colors">
+            <Link to="/work" className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent transition-colors">
               <HiArrowLeft size={12} /> All work
             </Link>
             <span className="h-px w-6 bg-line" />

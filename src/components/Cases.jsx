@@ -24,13 +24,24 @@ const CoverVideo = ({ src, poster }) => {
 
 const slideCount = (c) => c.gallery.reduce((n, g) => n + (g.type === 'carousel' ? g.slides.length : 1), 0);
 
-const CaseCard = ({ item, index, onOpen }) => {
+export const CaseCard = ({ item, index, onOpen }) => {
   const hasVideo = item.gallery.some((g) => g.type === 'video');
   // A case with its own page links there; the rest open the gallery.
-  const Cover = item.page ? Link : 'button';
-  const coverProps = item.page
-    ? { to: item.page, 'data-cursor': 'Read', 'aria-label': `Read the ${item.brand} case study` }
-    : { onClick: onOpen, 'data-cursor': 'View', 'aria-label': `View ${item.brand}` };
+  const hasGallery = item.gallery.length > 0;
+  // A case with its own page links there, one with a gallery opens the Lightbox,
+  // and a plain project links to its live site (or is just a picture).
+  let Cover = 'div';
+  let coverProps = {};
+  if (item.page) {
+    Cover = Link;
+    coverProps = { to: item.page, 'data-cursor': 'Read', 'aria-label': `Read the ${item.brand} case study` };
+  } else if (hasGallery) {
+    Cover = 'button';
+    coverProps = { onClick: onOpen, 'data-cursor': 'View', 'aria-label': `View ${item.brand}` };
+  } else if (item.link) {
+    Cover = 'a';
+    coverProps = { href: item.link.url, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'Visit', 'aria-label': `Visit ${item.brand}` };
+  }
   return (
     <motion.article
       initial={{ opacity: 0, y: 40 }}
@@ -60,9 +71,11 @@ const CaseCard = ({ item, index, onOpen }) => {
             <span className="px-3 py-1 rounded-full bg-accent text-white text-xs font-semibold">Concept</span>
           )}
         </span>
-        <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
-          {item.page ? 'Case study' : <>{hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}</>}
-        </span>
+        {(item.page || hasGallery) && (
+          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
+            {item.page ? 'Case study' : <>{hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}</>}
+          </span>
+        )}
       </Cover>
 
       <div className="pt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
@@ -116,6 +129,15 @@ const Cases = () => {
               <CaseCard item={c} index={i} onOpen={() => { setActive(i); setOpen(0); }} />
             </div>
           ))}
+        </div>
+        <div className="flex justify-center">
+          <Link
+            to="/work"
+            className="group inline-flex items-center gap-2 px-6 py-4 rounded-full border border-line text-fg font-semibold hover:border-accent/60 transition-colors"
+          >
+            See all work
+            <HiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+          </Link>
         </div>
       </div>
 

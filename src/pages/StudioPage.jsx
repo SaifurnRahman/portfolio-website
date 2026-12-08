@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { HiArrowUpRight, HiArrowDown, HiEnvelope } from 'react-icons/hi2';
+import { Link } from 'react-router';
+import { HiArrowUpRight, HiArrowDown, HiArrowRight, HiEnvelope } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
 import data from '../data/portfolio.json';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -159,6 +160,15 @@ const StudioPage = () => {
                 </motion.div>
               );
             })}
+          </div>
+          <div className="flex justify-center">
+            <Link
+              to="/work?type=web"
+              className="group inline-flex items-center gap-2 px-6 py-4 rounded-full border border-line text-fg font-semibold hover:border-accent/60 transition-colors"
+            >
+              See all work
+              <HiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>

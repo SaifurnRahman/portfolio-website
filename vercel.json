@@ -9,6 +9,10 @@
       "destination": "/about.html"
     },
     {
+      "source": "/work",
+      "destination": "/work.html"
+    },
+    {
       "source": "/work/lowtide",
       "destination": "/lowtide.html"
     },

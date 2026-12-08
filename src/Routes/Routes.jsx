@@ -11,6 +11,7 @@ import ContactSection from "../pages/ContactSection";
 import StudioPage from "../pages/StudioPage";
 import AboutPage from "../pages/AboutPage";
 import CaseStudyPage from "../pages/CaseStudyPage";
+import WorkPage from "../pages/WorkPage";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
     {
       path:'about',
       Component: AboutPage
+    },
+    {
+      path:'work',
+      Component: WorkPage
     },
     {
       path:'work/:slug',
