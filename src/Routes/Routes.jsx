@@ -10,6 +10,7 @@ import Root from "../Layout/Root";
 import ContactSection from "../pages/ContactSection";
 import StudioPage from "../pages/StudioPage";
 import AboutPage from "../pages/AboutPage";
+import CaseStudyPage from "../pages/CaseStudyPage";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
     {
       path:'about',
       Component: AboutPage
+    },
+    {
+      path:'work/:slug',
+      Component: CaseStudyPage
     },
     // Old addresses for the founder/team content now live at /about.
     { path:'aboutSection', loader: () => redirect('/about') },

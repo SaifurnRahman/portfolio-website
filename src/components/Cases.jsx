@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { HiArrowUpRight, HiPlay, HiSquare2Stack } from 'react-icons/hi2';
+import { Link } from 'react-router';
+import { HiArrowUpRight, HiArrowRight, HiPlay, HiSquare2Stack } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 import SectionHeading from './ui/SectionHeading';
 import Lightbox from './ui/Lightbox';
@@ -25,6 +26,11 @@ const slideCount = (c) => c.gallery.reduce((n, g) => n + (g.type === 'carousel' 
 
 const CaseCard = ({ item, index, onOpen }) => {
   const hasVideo = item.gallery.some((g) => g.type === 'video');
+  // A case with its own page links there; the rest open the gallery.
+  const Cover = item.page ? Link : 'button';
+  const coverProps = item.page
+    ? { to: item.page, 'data-cursor': 'Read', 'aria-label': `Read the ${item.brand} case study` }
+    : { onClick: onOpen, 'data-cursor': 'View', 'aria-label': `View ${item.brand}` };
   return (
     <motion.article
       initial={{ opacity: 0, y: 40 }}
@@ -33,10 +39,8 @@ const CaseCard = ({ item, index, onOpen }) => {
       transition={{ duration: 0.7, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
       className="group"
     >
-      <button
-        onClick={onOpen}
-        data-cursor="View"
-        aria-label={`View ${item.brand}`}
+      <Cover
+        {...coverProps}
         className="relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card"
       >
         {item.cover.type === 'video' ? (
@@ -57,9 +61,9 @@ const CaseCard = ({ item, index, onOpen }) => {
           )}
         </span>
         <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
-          {hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}
+          {item.page ? 'Case study' : <>{hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}</>}
         </span>
-      </button>
+      </Cover>
 
       <div className="pt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
         <span className="font-mono text-xs text-accent pt-2">{pad(index + 1)}</span>
@@ -69,6 +73,11 @@ const CaseCard = ({ item, index, onOpen }) => {
             <p className="text-xs text-muted">{item.what.join(' · ')}</p>
           </div>
           <p className="text-muted leading-relaxed max-w-lg">{item.line}</p>
+          {item.page && (
+            <Link to={item.page} className="inline-flex items-center gap-1.5 text-sm text-fg hover:text-accent transition-colors">
+              Read the case study <HiArrowRight size={14} />
+            </Link>
+          )}
           {item.link && (
             <a
               href={item.link.url}

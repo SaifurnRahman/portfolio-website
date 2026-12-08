@@ -1174,6 +1174,25 @@
   },
   "cases": [
     {
+      "slug": "lowtide",
+      "brand": "Lowtide Supply",
+      "niche": "Surf & skate label",
+      "what": [
+        "Identity",
+        "Packaging",
+        "Shopify store",
+        "Launch film"
+      ],
+      "line": "A Lisbon surf label that sold through DMs, rebuilt with an identity, a custom Shopify theme and a launch film so the store sells for it.",
+      "cover": {
+        "type": "image",
+        "src": "/work/lowtide/product-hoodie.webp"
+      },
+      "page": "/work/lowtide",
+      "concept": true,
+      "gallery": []
+    },
+    {
       "slug": "motion-co",
       "brand": "Motion Co.",
       "niche": "Streetwear",

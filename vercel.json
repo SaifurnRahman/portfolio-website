@@ -9,13 +9,17 @@
       "destination": "/about.html"
     },
     {
+      "source": "/work/lowtide",
+      "destination": "/lowtide.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/work/(.*)",
+      "source": "/work/(.*)\\.(jpg|jpeg|png|webp|gif|svg|mp4|webm)",
       "headers": [
         {
           "key": "Cache-Control",

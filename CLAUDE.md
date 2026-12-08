@@ -10,7 +10,8 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 
 ## Current work
 - The work-first redesign (`docs/REDESIGN.md`) is built. Home order: Hero → Showreel (studio intro film, `showreel` in portfolio.json) → ProofStrip → Cases (selected work, data `cases`) → Services (`offer`, `alsoFor` links to /studio) → Process (+ agency comparison) → About teaser (`#about`, `Studio.jsx` variant "teaser", links to /about) → Testimonials → Projects (archive) → Packages (quote only) → FAQ → Contact.
-- Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox.
+- Selected work lives in `portfolio.json` → `cases`. Add a case there; each has a cover and a `gallery` opened in the Lightbox. A case with `page` (e.g. `/work/lowtide`) links to its full case study instead.
+- Case studies: route `/work/:slug` → `src/pages/CaseStudyPage.jsx`, content in `src/data/caseStudies.json`, assets in `public/work/<slug>/` (each image as .webp + .jpg, shown with <picture>). Each one gets its own HTML entry for SEO/OG (e.g. `lowtide.html`), a `vite.config.js` input, a `vercel.json` rewrite and a sitemap line. Lowtide's Snapshot timeline is `null` (hidden) until Saif gives the real number.
 - New logo is in the navbar and footer (`src/components/ui/Logo.jsx`). Old components (WhatIDo, SkillsSection, Marquee, About, ServicesSection) are no longer on the home page and can be deleted.
 - `messages` also has `project_type`, `budget` and `brand_link` columns for the new contact form.
 
@@ -76,4 +77,4 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 - Write commit messages in plain English describing what changed.
 
 ## SEO
-- `public/sitemap.xml` lists `/`, `/studio` and `/about`; add new pages there. `public/robots.txt` points to it.
+- `public/sitemap.xml` lists `/`, `/studio`, `/about` and `/work/lowtide`; add new pages there. `public/robots.txt` points to it.

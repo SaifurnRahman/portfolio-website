@@ -14,6 +14,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         studio: resolve(__dirname, 'studio.html'),
         about: resolve(__dirname, 'about.html'),
+        lowtide: resolve(__dirname, 'lowtide.html'),
       },
     },
   },
