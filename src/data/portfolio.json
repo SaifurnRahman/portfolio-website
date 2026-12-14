@@ -1644,6 +1644,39 @@
     ],
     "work": [
       {
+        "name": "Rowan Ellery — Speaker Brand & Booking Site",
+        "category": "Website · Branding",
+        "line": "A personal brand and booking site for a leadership speaker. Built so event planners understand the talks and send an inquiry in under a minute.",
+        "image": "/work/rowan-ellery-preview.webp",
+        "imageAlt": "Rowan Ellery speaker website shown on desktop and mobile",
+        "url": "https://rowan-ellery-site.vercel.app",
+        "concept": true,
+        "details": {
+          "clientType": "Keynote / public speaker",
+          "sections": [
+            {
+              "title": "Problem",
+              "text": "Speakers often have a one-page site with no booking form, no reel and no media kit, so planners leave and book someone else."
+            },
+            {
+              "title": "What I built",
+              "text": "RE monogram and wordmark, dark editorial identity, photo direction, and a full site: hero with one clear promise, signature talks with takeaways, about, media kit, book and newsletter, and a booking form (date, audience, format, budget) that stores inquiries."
+            },
+            {
+              "title": "Stack",
+              "text": "Next.js, React, Supabase-ready API routes, deployed on Vercel."
+            }
+          ],
+          "tags": [
+            "Next.js",
+            "Vercel",
+            "Brand identity",
+            "Booking flow",
+            "Mobile-first"
+          ]
+        }
+      },
+      {
         "name": "Northwell",
         "category": "E-commerce",
         "line": "React store with drops, collections and multi-currency.",

@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiXMark, HiArrowLeft, HiArrowRight } from 'react-icons/hi2';
+import { HiXMark, HiArrowLeft, HiArrowRight, HiArrowUpRight } from 'react-icons/hi2';
 
 // Full-screen viewer for work items. Carousels step through their slides
 // first, then move on to the next item. Keys: ← → Esc.
+// An item with `details` shows its project write-up beside the image.
 const Lightbox = ({ items, index, onChange, onClose }) => {
   const [slide, setSlide] = useState(0);
   const item = index === null ? null : items[index];
@@ -65,7 +66,32 @@ const Lightbox = ({ items, index, onChange, onClose }) => {
             </button>
           </div>
 
-          {/* Media */}
+          {item.details ? (
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-8">
+              <div className="max-w-6xl mx-auto lg:min-h-full grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-10 items-center" onClick={(e) => e.stopPropagation()}>
+                <img src={item.src} alt={item.alt || item.title} className="w-full rounded-xl" />
+                <div className="space-y-5 text-white">
+                  <p className="font-mono text-[11px] text-white/60">{item.details.category} · {item.details.clientType}</p>
+                  {item.details.sections.map((s) => (
+                    <div key={s.title} className="space-y-1">
+                      <h3 className="font-display text-2xl leading-tight">{s.title}</h3>
+                      <p className="text-sm text-white/70 leading-relaxed">{s.text}</p>
+                    </div>
+                  ))}
+                  <ul className="flex flex-wrap gap-2">
+                    {item.details.tags.map((t) => (
+                      <li key={t} className="px-3 py-1 rounded-full border border-white/20 text-xs text-white/80">{t}</li>
+                    ))}
+                  </ul>
+                  {item.details.link && (
+                    <a href={item.details.link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white text-sm font-semibold">
+                      {item.details.link.label} <HiArrowUpRight />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : (
           <div className="relative flex-1 min-h-0 flex items-center justify-center px-4 sm:px-20 pb-6">
             <AnimatePresence mode="wait">
               <motion.div
@@ -105,6 +131,7 @@ const Lightbox = ({ items, index, onChange, onClose }) => {
               <HiArrowRight size={18} />
             </button>
           </div>
+          )}
 
           {slides && (
             <div className="flex justify-center gap-1.5 pb-6" onClick={(e) => e.stopPropagation()}>

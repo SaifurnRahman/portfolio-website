@@ -5,6 +5,7 @@ import data from '../data/portfolio.json';
 import { CaseCard } from '../components/Cases';
 import Lightbox from '../components/ui/Lightbox';
 import useSeo from '../lib/useSeo';
+import { workDetailItem } from '../lib/workDetail';
 
 const { cases, studioPage, workPage: page } = data;
 const ease = [0.22, 1, 0.36, 1];
@@ -31,8 +32,8 @@ const buildItems = () => {
         niche: w.category,
         what: [w.category],
         line: w.line,
-        cover: w.video ? { type: 'video', src: w.video, poster: w.image } : { type: 'image', src: w.image },
-        gallery: [],
+        cover: w.video ? { type: 'video', src: w.video, poster: w.image } : { type: 'image', src: w.image, alt: w.imageAlt },
+        gallery: w.details ? [workDetailItem(w)] : [],
         link: w.url ? { label: 'View live site', url: w.url } : null,
         concept: !!w.concept,
         groups: WEB_CATEGORIES.test(w.category) ? ['web'] : ['fashion'],

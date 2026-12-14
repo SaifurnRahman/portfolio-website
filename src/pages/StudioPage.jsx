@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router';
 import { HiArrowUpRight, HiArrowDown, HiArrowRight, HiEnvelope } from 'react-icons/hi2';
@@ -11,6 +11,8 @@ import ProofStrip from '../components/ProofStrip';
 import TestimonialsSection from '../components/TestimonialsSection';
 import StudioForm from '../components/studio/StudioForm';
 import Studio from '../components/Studio';
+import Lightbox from '../components/ui/Lightbox';
+import { workDetailItem } from '../lib/workDetail';
 import useSeo from '../lib/useSeo';
 
 const { studioPage: page, studio, contact, proof } = data;
@@ -32,6 +34,7 @@ const WorkVideo = ({ src, poster }) => {
 const StudioPage = () => {
   useSeo(page.seo);
   const { hero } = page;
+  const [detail, setDetail] = useState(null); // work item open in the Lightbox
 
   return (
     <div id="studio-page">
@@ -125,7 +128,8 @@ const StudioPage = () => {
           <SectionHeading index="02" label="Portfolio" title="Selected" accent="work." intro="Websites, web apps, identities and motion. Projects tagged Concept are self-initiated studio work." />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {page.work.map((w, i) => {
-              const Wrap = w.url ? 'a' : 'div';
+              // A project with details opens them; the live link is inside.
+              const Wrap = w.url && !w.details ? 'a' : 'div';
               return (
                 <motion.div
                   key={w.name}
@@ -135,14 +139,17 @@ const StudioPage = () => {
                   transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
                 >
                   <Wrap
-                    {...(w.url ? { href: w.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="group block rounded-[1.5rem] border border-line bg-card/70 overflow-hidden h-full hover:border-accent/50 transition-colors"
+                    {...(Wrap === 'a' ? { href: w.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="group relative block rounded-[1.5rem] border border-line bg-card/70 overflow-hidden h-full hover:border-accent/50 transition-colors"
                   >
+                    {w.details && (
+                      <button type="button" onClick={() => setDetail(w)} aria-label={`View ${w.name}`} data-cursor="View" className="absolute inset-0 z-10 rounded-[1.5rem] cursor-pointer" />
+                    )}
                     <div className="relative aspect-[4/3] overflow-hidden bg-bg-soft">
                       {w.video ? (
                         <WorkVideo src={w.video} poster={w.image} />
                       ) : (
-                        <img src={w.image} alt={`${w.name}: ${w.category}`} loading="lazy" decoding="async" className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700" />
+                        <img src={w.image} alt={w.imageAlt || `${w.name}: ${w.category}`} loading="lazy" decoding="async" className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700" />
                       )}
                       <span className="absolute top-3 left-3 flex gap-1.5">
                         <span className="px-3 py-1 rounded-full bg-black/60 text-white text-xs backdrop-blur">{w.category}</span>
@@ -171,6 +178,7 @@ const StudioPage = () => {
             </Link>
           </div>
         </div>
+        <Lightbox items={detail ? [workDetailItem(detail)] : []} index={detail ? 0 : null} onChange={() => {}} onClose={() => setDetail(null)} />
       </section>
 
       {/* 4 — Process (homepage component, generic copy, no comparison table) */}

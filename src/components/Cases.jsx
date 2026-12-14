@@ -59,7 +59,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
         ) : (
           <img
             src={item.cover.src}
-            alt={`${item.brand}: ${item.what.join(', ')}`}
+            alt={item.cover.alt || `${item.brand}: ${item.what.join(', ')}`}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
