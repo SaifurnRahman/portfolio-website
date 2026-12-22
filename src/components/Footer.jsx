@@ -76,7 +76,7 @@ const Footer = () => {
           <div className="lg:col-span-4 space-y-4">
             <p className="label">Connect</p>
             <div className="flex flex-wrap gap-2">
-              {socials.filter((x) => !(onStudio && /instagram/i.test(x.platform))).map((social) => (
+              {socials.filter((x) => x.url && x.url !== '#' && !(onStudio && /instagram/i.test(x.platform))).map((social) => (
                 <a
                   key={social.platform}
                   href={social.url}

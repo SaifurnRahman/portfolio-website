@@ -33,22 +33,34 @@ const Pic = ({ img, className = '' }) => (
   </picture>
 );
 
-// A line that gets an orange strike-through drawn left to right.
+// A line that gets an orange strike-through drawn left to right. The strike is a
+// background on the inline text, so it follows every wrapped line.
 const Struck = ({ text, i }) => {
   const reduce = useReducedMotion();
   return (
-    <motion.li initial={reduce ? false : 'hide'} whileInView="show" viewport={{ once: true, margin: '-40px' }} className="relative w-fit">
+    <motion.li
+      initial={reduce ? false : 'hide'}
+      whileInView="show"
+      viewport={{ once: true, margin: '-40px' }}
+      variants={{ hide: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, delay: i * 0.08 } } }}
+      className="font-display text-3xl sm:text-5xl leading-tight text-muted"
+    >
       <motion.span
-        variants={{ hide: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, delay: i * 0.08 } } }}
-        className="block font-display text-3xl sm:text-5xl leading-tight text-muted"
+        variants={{
+          hide: { backgroundSize: '0% 3px' },
+          show: { backgroundSize: '100% 3px', transition: { duration: 0.6, delay: 0.35 + i * 0.12, ease: [0.65, 0, 0.35, 1] } },
+        }}
+        style={{
+          backgroundImage: 'linear-gradient(var(--color-accent), var(--color-accent))',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: '0 58%',
+          backgroundSize: reduce ? '100% 3px' : undefined,
+          WebkitBoxDecorationBreak: 'clone',
+          boxDecorationBreak: 'clone',
+        }}
       >
-        “{text}”
+        <span className="sr-only">Crossed out: </span>“{text}”
       </motion.span>
-      <motion.span
-        aria-hidden="true"
-        variants={{ hide: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.55, delay: 0.35 + i * 0.12, ease: [0.65, 0, 0.35, 1] } } }}
-        className="absolute left-0 right-0 top-[55%] h-[3px] sm:h-1 rounded-full bg-accent origin-left"
-      />
     </motion.li>
   );
 };

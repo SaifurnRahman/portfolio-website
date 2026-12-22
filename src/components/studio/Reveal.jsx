@@ -15,14 +15,17 @@ export const WordReveal = ({ as: Tag = 'h2', text = '', accent = '', className =
     <Tag className={className}>
       <motion.span initial={reduce ? false : 'hide'} {...trigger} transition={{ staggerChildren: 0.045, delayChildren: delay }} className="inline">
         {words.map(({ w, a }, i) => (
-          <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em] mr-[0.24em] last:mr-0">
-            <motion.span
-              variants={{ hide: { y: '105%' }, show: { y: 0, transition: { duration: 0.55, ease } } }}
-              className={`inline-block ${a ? 'italic text-accent' : ''}`}
-            >
-              {w}
-            </motion.span>
-          </span>
+          <React.Fragment key={i}>
+            <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+              <motion.span
+                variants={{ hide: { y: '105%' }, show: { y: 0, transition: { duration: 0.55, ease } } }}
+                className={`inline-block ${a ? 'italic text-accent' : ''}`}
+              >
+                {w}
+              </motion.span>
+            </span>
+            {i < words.length - 1 && ' '}
+          </React.Fragment>
         ))}
       </motion.span>
     </Tag>

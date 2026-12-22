@@ -150,7 +150,7 @@ const Navbar = () => {
               <div className="space-y-2">
                 <p className="label">Socials</p>
                 <div className="flex flex-wrap gap-2">
-                  {socials.filter((x) => !(pathname === '/studio' && /instagram/i.test(x.platform))).map((s) => (
+                  {socials.filter((x) => x.url && x.url !== '#' && !(pathname === '/studio' && /instagram/i.test(x.platform))).map((s) => (
                     <a
                       key={s.platform}
                       href={s.url}

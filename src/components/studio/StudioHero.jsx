@@ -51,7 +51,7 @@ const StudioHero = ({ hero, callHref }) => {
         {/* the film keeps a 16:9 box and covers the hero, so nothing shifts while it loads */}
         <picture>
           <source srcSet={`${v.poster}.webp`} type="image/webp" />
-          <img src={`${v.poster}.jpg`} alt="" width="1280" height="720" fetchpriority="high" className="absolute inset-0 w-full h-full object-cover" />
+          <img src={`${v.poster}.jpg`} alt="" width="1280" height="720" fetchpriority="high" className="absolute inset-0 w-full h-full object-cover blur-[6px] scale-105" />
         </picture>
         {!reduce && (
           <video
@@ -63,12 +63,17 @@ const StudioHero = ({ hero, callHref }) => {
             preload="metadata"
             poster={`${v.poster}.jpg`}
             aria-label={v.alt}
-            className="absolute inset-0 w-full h-full object-cover"
+            className={`absolute inset-0 w-full h-full object-cover transition-[filter,transform] duration-700 ${sound ? '' : 'blur-[6px] scale-105'}`}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[rgba(19,15,11,0.92)] via-[rgba(19,15,11,0.55)] to-[rgba(19,15,11,0.05)]" />
+        <div className={`absolute inset-0 transition-opacity duration-700 ${sound ? 'opacity-0' : 'opacity-100'}`}>
+        <div className="absolute inset-0 bg-[rgba(19,15,11,0.45)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[rgba(19,15,11,0.85)] via-[rgba(19,15,11,0.45)] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[rgba(19,15,11,0.95)] via-[rgba(19,15,11,0.55)] to-transparent" />
+        </div>
 
-        <div className="absolute inset-x-0 bottom-0">
+        {/* copy fades out while the film plays with sound, so it can be watched */}
+        <div className={`absolute inset-x-0 bottom-0 transition-opacity duration-500 ${sound ? 'opacity-0 pointer-events-none' : 'opacity-100'}`} aria-hidden={sound || undefined}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="font-sans text-[11px] font-bold uppercase tracking-[0.28em] text-[#F97316]">
               {hero.label}
@@ -102,7 +107,7 @@ const StudioHero = ({ hero, callHref }) => {
           <button
             onClick={toggleSound}
             aria-pressed={sound}
-            aria-label={sound ? 'Mute the film' : 'Turn the sound on'}
+            aria-label={sound ? 'Mute and show the page' : 'Watch the film with sound'}
             className="absolute right-4 top-4 sm:right-6 sm:top-6 lg:top-auto lg:right-8 lg:bottom-8 w-12 h-12 rounded-full border border-[#F0EAE4]/25 bg-[#130F0B]/60 backdrop-blur text-[#F0EAE4] flex items-center justify-center hover:border-[#F97316] transition-colors"
           >
             {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
