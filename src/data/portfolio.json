@@ -1596,12 +1596,11 @@
         "label": "Book a 15-min call"
       },
       "trust": "Clients in the US, UK, Australia and Spain · 5-star client reviews",
-      "video": {
-        "src": "/studio/showreel-16x9.mp4",
-        "mobile": "/studio/showreel-16x9-mobile.mp4",
-        "sound": "/studio/showreel-16x9-sound.mp4",
-        "poster": "/studio/showreel-poster",
-        "alt": "SaifurHub Studio showreel: websites, reels and brands for speakers, creators and gyms"
+      "reel": {
+        "title": "You do the work, we make sure it shows",
+        "src": "/studio/showreel-16x9-sound.mp4",
+        "srcMobile": "/studio/showreel-16x9-mobile-sound.mp4",
+        "poster": "/studio/showreel-poster.jpg"
       }
     },
     "services": [
