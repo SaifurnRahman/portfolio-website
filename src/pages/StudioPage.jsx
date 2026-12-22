@@ -112,7 +112,7 @@ const StudioPage = () => {
             <Kicker>{who.label}</Kicker>
             <H2 title={who.title} accent={who.accent} />
           </div>
-          <Stagger className="-mx-4 px-4 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 [scrollbar-width:none]">
+          <Stagger className="-mx-4 px-4 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 pb-2 [scrollbar-width:none]">
             {who.items.map((w, i) => (
               <motion.article
                 key={w.title}
