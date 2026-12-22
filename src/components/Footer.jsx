@@ -35,10 +35,10 @@ const Footer = () => {
           </h2>
           <Magnetic className="shrink-0 self-start lg:self-auto">
             <a
-              href={onStudio ? '#studio-form' : pathname === '/' ? '#contact' : '/contact'}
+              href={onStudio ? '#free-mockup' : pathname === '/' ? '#contact' : '/contact'}
               className="group shrink-0 inline-flex items-center gap-3 h-14 px-7 rounded-full bg-accent text-white font-semibold shadow-lg shadow-accent/25 self-start lg:self-auto"
             >
-              Start a project
+              {onStudio ? 'Get a free mockup' : 'Start a project'}
               <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </Magnetic>
@@ -76,7 +76,7 @@ const Footer = () => {
           <div className="lg:col-span-4 space-y-4">
             <p className="label">Connect</p>
             <div className="flex flex-wrap gap-2">
-              {socials.map((social) => (
+              {socials.filter((x) => x.url && x.url !== '#' && !(onStudio && /instagram/i.test(x.platform))).map((social) => (
                 <a
                   key={social.platform}
                   href={social.url}

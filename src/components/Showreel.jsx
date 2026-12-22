@@ -3,18 +3,20 @@ import { motion, useInView } from 'framer-motion';
 import { HiSpeakerWave, HiSpeakerXMark, HiPause, HiPlay } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 
-const { showreel } = data;
+const { showreel: homeReel } = data;
 
 // Full-width studio film under the hero. Plays with sound on at 50% volume.
 // Browsers block sound until the visitor interacts with the page, so if that
 // happens it starts muted and turns the sound on at the first tap, click,
 // scroll or key press (unless the visitor muted it themselves).
 const VOLUME = 0.5;
-// Phones get a lighter 480p file so the film starts faster on mobile data.
+// Phones get a lighter file so the film starts faster on mobile data.
 const isPhone = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
-const videoSrc = isPhone && showreel.srcMobile ? showreel.srcMobile : showreel.src;
 
-const Showreel = () => {
+// `reel` defaults to the homepage film; /studio passes its own.
+const Showreel = ({ reel = homeReel }) => {
+  const showreel = reel;
+  const videoSrc = isPhone && showreel.srcMobile ? showreel.srcMobile : showreel.src;
   const ref = useRef(null);
   const userMuted = useRef(false);
   const userPaused = useRef(false);

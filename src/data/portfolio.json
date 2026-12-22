@@ -131,12 +131,12 @@
     {
       "platform": "LinkedIn",
       "icon": "FaLinkedinIn",
-      "url": "https://www.linkedin.com/in/saifurdevv/"
+      "url": "https://www.linkedin.com/in/saifurhub/"
     },
     {
       "platform": "YouTube",
       "icon": "FaYoutube",
-      "url": "#"
+      "url": "https://www.youtube.com/@saifurrahman24to7"
     },
     {
       "platform": "GitHub",
@@ -163,7 +163,7 @@
     {
       "name": "Packages",
       "href": "/packages",
-      "studioHref": "/packages?type=studio"
+      "studioHref": "/studio#studio-packages"
     },
     {
       "name": "About",
@@ -176,7 +176,7 @@
     {
       "name": "Contact",
       "href": "/contact",
-      "studioHref": "/contact?type=studio"
+      "studioHref": "/studio#free-mockup"
     }
   ],
   "about": {
@@ -1580,24 +1580,27 @@
   },
   "studioPage": {
     "seo": {
-      "title": "SaifurHub Studio | Web Design, Development, UI/UX & Branding",
-      "description": "SaifurHub designs and builds websites, web apps, brands and video for growing businesses. Design and code from one studio."
+      "title": "SaifurHub Studio | Websites & Reels for Speakers, Creators and Brands",
+      "description": "Websites, short-form reels and branding for speakers, coaches, creators, gyms and growing brands. Get a free mockup in 48 hours."
     },
     "hero": {
-      "label": "Design & development studio",
-      "lines": [
-        "We design & build",
-        "for growing"
-      ],
-      "accent": "businesses.",
-      "sub": "Websites, web apps, brand identity and video, designed and coded by one studio. No hand-offs.",
+      "label": "SaifurHub Studio",
+      "title": "Websites, reels and brands for people who",
+      "accent": "deserve to be seen.",
+      "sub": "For speakers, creators, coaches, gyms and growing brands. You do the work, we make sure it shows.",
       "primary": {
-        "label": "Start a project",
-        "href": "#studio-form"
+        "label": "Get a free mockup",
+        "href": "#free-mockup"
       },
       "secondary": {
-        "label": "See the work",
-        "href": "#studio-work"
+        "label": "Book a 15-min call"
+      },
+      "trust": "Clients in the US, UK, Australia and Spain · 5-star client reviews",
+      "reel": {
+        "title": "You do the work, we make sure it shows",
+        "src": "/studio/showreel-16x9-sound.mp4",
+        "srcMobile": "/studio/showreel-16x9-mobile-sound.mp4",
+        "poster": "/studio/showreel-poster.jpg"
       }
     },
     "services": [
@@ -1799,6 +1802,214 @@
         "Referral",
         "Other"
       ]
+    },
+    "calendly": null,
+    "linkedin": "https://www.linkedin.com/in/saifurhub/",
+    "who": {
+      "label": "Who we work with",
+      "title": "Built for people",
+      "accent": "with something to say.",
+      "items": [
+        {
+          "title": "Speakers",
+          "line": "A website that gets you booked."
+        },
+        {
+          "title": "Creators & podcast hosts",
+          "line": "Clips and reels from every episode."
+        },
+        {
+          "title": "Coaches",
+          "line": "A brand that builds trust before the first call."
+        },
+        {
+          "title": "Gyms & studios",
+          "line": "Show the space, the classes, the results."
+        },
+        {
+          "title": "Growing brands",
+          "line": "Identity, website and ad videos."
+        }
+      ]
+    },
+    "problems": {
+      "label": "The problem",
+      "title": "Sound familiar?",
+      "items": [
+        "My website looks outdated.",
+        "My best talks are just sitting on YouTube.",
+        "I never have time to post.",
+        "I don't have a clear 'Book me' button."
+      ],
+      "answer": "That's where",
+      "answerAccent": "we come in."
+    },
+    "offer": {
+      "label": "Services",
+      "items": [
+        {
+          "n": "01",
+          "name": "Websites",
+          "title": "Websites that get you",
+          "accent": "booked.",
+          "points": [
+            "Custom design",
+            "Booking or inquiry form",
+            "Video section",
+            "Mobile-first",
+            "SEO basics"
+          ],
+          "image": {
+            "name": "work-website",
+            "w": 1600,
+            "h": 1000,
+            "alt": "A speaker website designed by SaifurHub, shown on desktop and mobile"
+          }
+        },
+        {
+          "n": "02",
+          "name": "Reels",
+          "title": "One talk.",
+          "accent": "A month of content.",
+          "points": [
+            "Vertical reels cut from your talks and podcasts",
+            "Burned-in captions in your brand style",
+            "Hooks written for the first 3 seconds",
+            "Ready for Reels, TikTok and Shorts"
+          ],
+          "image": {
+            "name": "work-reels",
+            "w": 960,
+            "h": 720,
+            "alt": "Three vertical reels with captions cut from one talk"
+          }
+        },
+        {
+          "n": "03",
+          "name": "Brand",
+          "title": "A brand that finally",
+          "accent": "looks like you.",
+          "points": [
+            "Logo",
+            "Colours and type",
+            "Social templates",
+            "Brand guide"
+          ],
+          "image": {
+            "name": "work-brand",
+            "w": 1536,
+            "h": 1024,
+            "alt": "A logo system with wordmark, badge, monogram and colour palette"
+          }
+        }
+      ]
+    },
+    "packages": {
+      "label": "Packages",
+      "title": "Pick a starting",
+      "accent": "point.",
+      "note": "Final price depends on scope. Every project starts with a free mockup.",
+      "items": [
+        {
+          "name": "Speaker / Creator Website",
+          "price": "$300",
+          "unit": "",
+          "text": "A custom one-page site that turns visitors into bookings.",
+          "points": [
+            "Custom one-page design",
+            "Booking or inquiry form",
+            "Video section",
+            "Mobile-first",
+            "SEO basics"
+          ]
+        },
+        {
+          "name": "Content Pack",
+          "price": "$150",
+          "unit": "",
+          "text": "5 vertical reels cut from your talks or podcast.",
+          "points": [
+            "5 vertical reels",
+            "Captions in your brand style",
+            "Hooks for the first 3 seconds",
+            "Sized for Reels, TikTok and Shorts"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Monthly Content",
+          "price": "$400",
+          "unit": "/month",
+          "text": "Content, marketing and your website, handled every month.",
+          "points": [
+            "Monthly content plan and posting calendar",
+            "4 reels + 6 posts every month",
+            "Website maintenance and small updates",
+            "Monthly check-in on what's working, and what to try next"
+          ]
+        }
+      ]
+    },
+    "howItWorks": {
+      "label": "How it works",
+      "title": "From link to",
+      "accent": "launch.",
+      "command": "saifurhub ~ $ studio --start",
+      "steps": [
+        {
+          "t": "Send your link"
+        },
+        {
+          "t": "Free mockup in 48 hours",
+          "big": "48h"
+        },
+        {
+          "t": "We build"
+        },
+        {
+          "t": "You launch"
+        }
+      ]
+    },
+    "mockup": {
+      "label": "Free mockup",
+      "title": "Get a free mockup of your site,",
+      "accent": "or a free 60-second reel.",
+      "needs": [
+        "Website",
+        "Reels",
+        "Branding",
+        "Monthly content",
+        "Not sure"
+      ],
+      "success": "Thanks! You'll hear from me within 24 hours."
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Good",
+      "accent": "questions.",
+      "items": [
+        {
+          "q": "How long does a website take?",
+          "a": "1–3 weeks, depending on the number of pages."
+        },
+        {
+          "q": "Is the mockup really free?",
+          "a": "Yes. No cost and no obligation."
+        },
+        {
+          "q": "Can you work with my WordPress / Wix / Squarespace site?",
+          "a": "Yes. Just add me as an editor; I never need your password."
+        },
+        {
+          "q": "How do I pay?",
+          "a": "Payoneer, Wise or bank transfer."
+        }
+      ]
+    },
+    "contactStrip": {
+      "title": "Prefer to",
+      "accent": "talk?"
     }
   },
   "seo": {
@@ -1873,7 +2084,7 @@
         "label": "Websites, apps & other businesses"
       }
     ],
-    "studioNote": "Every website, app and identity is scoped to your business, so each one gets its own quote. Tell us what you need and you'll have a clear price within 24 hours, always open to discussion."
+    "studioNote": "Final price depends on scope. Every project starts with a free mockup."
   },
   "contactPage": {
     "seo": {

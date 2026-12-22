@@ -10,42 +10,44 @@ import useSeo from '../lib/useSeo';
 
 const { packagesPage: page, packages, studioPage } = data;
 
-// Websites, apps and identities for other businesses: no fixed packages,
-// every one gets its own quote.
-const StudioQuotes = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-    {studioPage.services.map((s, i) => (
+// Studio packages (speakers, creators, coaches, gyms): starting prices, same as /studio.
+const StudioPackages = () => (
+  <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    {studioPage.packages.items.map((p, i) => (
       <motion.article
-        key={s.title}
+        key={p.name}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: (i % 2) * 0.1 }}
-        className="rounded-[1.75rem] border border-line bg-card/70 p-7 sm:p-8 flex flex-col gap-6"
+        transition={{ duration: 0.6, delay: i * 0.1 }}
+        className={`relative rounded-[1.75rem] border p-7 sm:p-8 flex flex-col gap-6 ${p.featured ? 'border-accent bg-accent/[0.05]' : 'border-line bg-card/70'}`}
       >
+        {p.featured && (
+          <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-accent text-white text-[11px] font-bold uppercase tracking-[0.12em]">Most popular</span>
+        )}
         <div className="space-y-2">
-          <h3 className="font-display text-4xl text-fg leading-none">{s.title}</h3>
-          <p className="text-sm text-muted">{s.promise}</p>
+          <h3 className="font-display text-4xl text-fg leading-none">{p.name}</h3>
+          <p className="text-sm text-muted">{p.text}</p>
         </div>
         <div className="pb-6 border-b border-line">
-          <p className="label !text-[0.6rem]">Pricing</p>
-          <p className="mt-1 font-display text-4xl text-fg leading-none">Custom quote</p>
-          <p className="mt-2 text-xs text-muted">Within 24 hours, based on your scope</p>
+          <p className="label !text-[0.6rem]">Starting from</p>
+          <p className="mt-1 font-display text-5xl text-fg leading-none">
+            {p.price}
+            {p.unit && <span className="font-sans text-base text-muted ml-1">{p.unit}</span>}
+          </p>
         </div>
-        {s.items?.length > 0 && (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-fg">
-            {s.items.map((x) => (
-              <li key={x} className="flex gap-3">
-                <HiCheck className="text-accent shrink-0 mt-0.5" /> {x}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className="space-y-3 text-sm text-fg">
+          {p.points.map((x) => (
+            <li key={x} className="flex gap-3">
+              <HiCheck className="text-accent shrink-0 mt-0.5" /> {x}
+            </li>
+          ))}
+        </ul>
         <Link
-          to="/contact?type=studio"
-          className="group mt-auto inline-flex items-center justify-center gap-2 h-12 rounded-full border border-line text-sm font-semibold text-fg hover:border-accent/60 transition-colors"
+          to="/studio#free-mockup"
+          className={`group mt-auto inline-flex items-center justify-center gap-2 h-12 rounded-full text-sm font-semibold transition ${p.featured ? 'bg-accent text-white hover:brightness-110' : 'border border-line text-fg hover:border-accent/60'}`}
         >
-          Get a quote
+          Get started
           <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>
       </motion.article>
@@ -67,7 +69,7 @@ const PackagesPage = () => {
           sub={type === 'studio' ? page.studioNote : packages.note}
         />
         <AudienceTabs filters={page.filters} value={type} onChange={pick} label="Packages for" />
-        {type === 'studio' ? <StudioQuotes /> : <PackageCards ctaHref="/contact" />}
+        {type === 'studio' ? <StudioPackages /> : <PackageCards ctaHref="/contact" />}
       </div>
     </section>
   );
