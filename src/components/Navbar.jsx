@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router';
 import data from '../data/portfolio.json';
 import { Icon } from '../data/icons';
 import ThemeToggle from './ui/ThemeToggle';
+import ModeSwitch from './ui/ModeSwitch';
 import Logo from './ui/Logo';
 import LocalTime from './ui/LocalTime';
 import Magnetic from './ui/Magnetic';
@@ -54,11 +55,11 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           {/* Brand */}
           <Link to="/" aria-label="SaifurHub home" className="flex items-center -ml-2" onClick={() => setIsOpen(false)}>
-            <Logo className="h-11 sm:h-12" />
+            <Logo className="h-10 sm:h-12" />
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <NavLink
                 key={link.name}
@@ -74,22 +75,23 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <ModeSwitch />
             <ThemeToggle />
             <Magnetic>
               <a
-                href={pathname === '/studio' ? '#studio-form' : pathname === '/' ? '#contact' : '/contact'}
-                className="hidden sm:inline-flex items-center px-5 h-10 rounded-full bg-accent text-white text-sm font-semibold hover:brightness-110 transition"
+                href={pathname === '/studio' ? '#free-mockup' : pathname === '/' ? '#contact' : '/contact'}
+                className="hidden md:inline-flex items-center px-5 h-10 rounded-full bg-accent text-white text-sm font-semibold hover:brightness-110 transition whitespace-nowrap"
               >
-                Start a project
+                {pathname === '/studio' ? 'Get a free mockup' : 'Start a project'}
               </a>
             </Magnetic>
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-label="Toggle menu"
-              className="lg:hidden inline-flex items-center gap-2 px-4 h-10 rounded-full border border-line text-sm text-fg hover:border-accent/60 transition-colors"
+              className="lg:hidden inline-flex items-center justify-center gap-2 w-10 sm:w-auto sm:px-4 h-10 rounded-full border border-line text-sm text-fg hover:border-accent/60 transition-colors"
             >
-              <span>{isOpen ? 'Close' : 'Menu'}</span>
+              <span className="hidden sm:inline">{isOpen ? 'Close' : 'Menu'}</span>
               <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="text-lg leading-none">+</motion.span>
             </button>
           </div>
@@ -106,6 +108,8 @@ const Navbar = () => {
             transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-40 bg-bg pt-24 pb-8 px-6 sm:px-10 flex flex-col justify-between overflow-y-auto lg:hidden"
           >
+            <div>
+            <ModeSwitch size="full" className="mb-6 w-fit" onNavigate={() => setIsOpen(false)} />
             <ul className="space-y-1">
               {navLinks.map((link, index) => (
                 <motion.li
@@ -128,6 +132,7 @@ const Navbar = () => {
                 </motion.li>
               ))}
             </ul>
+            </div>
 
             <motion.div
               initial={{ opacity: 0 }}
@@ -145,7 +150,7 @@ const Navbar = () => {
               <div className="space-y-2">
                 <p className="label">Socials</p>
                 <div className="flex flex-wrap gap-2">
-                  {socials.map((s) => (
+                  {socials.filter((x) => !(pathname === '/studio' && /instagram/i.test(x.platform))).map((s) => (
                     <a
                       key={s.platform}
                       href={s.url}
