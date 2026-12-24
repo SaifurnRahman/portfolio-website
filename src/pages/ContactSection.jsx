@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaEnvelope, FaWhatsapp, FaCopy, FaCheck, FaPaperPlane, FaInstagram } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
@@ -7,6 +7,8 @@ import SectionHeading from '../components/ui/SectionHeading';
 import LocalTime from '../components/ui/LocalTime';
 import { insertRow } from '../lib/supabase';
 import { sendLeadEmail } from '../lib/notify';
+import { takePrefill, onPrefill } from '../lib/prefill';
+import { track } from '../lib/track';
 
 const ease = [0.22, 1, 0.36, 1];
 const projectTypes = ['Brand identity', 'Website / Shopify', 'Launch content', 'Full launch', 'Something else'];
@@ -44,6 +46,24 @@ const ContactSection = ({ index, heading = true }) => {
   const [formStatus, setFormStatus] = useState('');
   const [sending, setSending] = useState(false);
   const [projectType, setProjectType] = useState(projectTypes[0]);
+  const messageRef = useRef(null);
+  const fromHero = useRef(false);
+
+  // Another part of the site (the hoodie hero) can hand over a pre-written
+  // message. It only fills the form; nothing is sent until the visitor presses Send.
+  useEffect(() => {
+    const apply = (p) => {
+      if (!p || !messageRef.current) return;
+      if (p.message) messageRef.current.value = p.message;
+      if (p.projectType && projectTypes.includes(p.projectType)) setProjectType(p.projectType);
+      fromHero.current = p.from === 'hero';
+    };
+    apply(takePrefill());
+    return onPrefill((p) => {
+      takePrefill();
+      apply(p);
+    });
+  }, []);
 
   const { email, phone, whatsappNumber, intro, instagram } = data.contact;
   const { studio } = data;
@@ -92,6 +112,8 @@ const ContactSection = ({ index, heading = true }) => {
     ]);
     if (saved.status === 'fulfilled' || mailed.status === 'fulfilled') {
       setFormStatus('Thanks! Your message is in. We reply within 24 hours.');
+      track('Contact form sent', { source: 'fashion', from: fromHero.current ? 'hero' : 'form' });
+      fromHero.current = false;
       formEl.reset();
     } else {
       openWhatsApp(form);
@@ -226,7 +248,7 @@ const ContactSection = ({ index, heading = true }) => {
               </div>
             </div>
             <div className="relative">
-              <textarea id="message" name="message" rows={4} required placeholder="Message" className={`${inputClass} resize-none`} />
+              <textarea ref={messageRef} id="message" name="message" rows={4} required placeholder="Message" className={`${inputClass} resize-none`} />
               <label htmlFor="message" className={labelClass}>Tell us about your brand and launch date…</label>
             </div>
 
