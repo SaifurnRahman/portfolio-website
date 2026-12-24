@@ -182,7 +182,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.18, ease }}
-            className="hidden sm:block mt-6 text-muted text-lg leading-relaxed max-w-xl"
+            className="hidden sm:block mt-6 text-muted text-lg leading-relaxed max-w-xl text-balance"
           >
             {hero.short}
           </motion.p>
@@ -197,7 +197,7 @@ const Hero = () => {
           <div className="absolute left-[12%] right-[12%] bottom-[2%] h-[16%] rounded-[50%] bg-black/45 dark:bg-black/80 blur-2xl" />
           <div
             ref={rigRef}
-            className="relative mx-auto aspect-[1090/1190] w-[min(88vw,46svh)] sm:w-[min(70vw,52svh)] lg:w-[min(100%,calc((100svh-140px)*0.93))] [transform-style:preserve-3d] will-change-transform"
+            className="relative mx-auto aspect-[1090/1190] w-[min(82vw,42svh)] sm:w-[min(70vw,52svh)] lg:w-[min(100%,calc((100svh-140px)*0.93))] [transform-style:preserve-3d] will-change-transform"
           >
             <canvas
               ref={canvasRef}
@@ -230,8 +230,8 @@ const Hero = () => {
             className="w-full h-14 rounded-2xl border border-line bg-card px-5 text-xl font-semibold text-fg placeholder:text-faint outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 transition"
           />
 
-          <div className="mt-4 flex flex-wrap items-center justify-between sm:justify-start gap-x-6 gap-y-3">
-            <div role="group" aria-label="Print style" className="flex gap-1.5">
+          <div className="mt-4 flex flex-nowrap items-center justify-between sm:justify-start gap-x-2 sm:gap-x-6">
+            <div role="group" aria-label="Print style" className="flex gap-1 sm:gap-1.5">
               {STYLES.map((s, i) => (
                 <button
                   key={s.k}
@@ -241,7 +241,7 @@ const Hero = () => {
                   aria-label={`${s.k} print`}
                   title={s.k}
                   style={{ fontFamily: `"${s.f}", serif` }}
-                  className={`w-12 sm:w-14 h-12 rounded-xl border text-xl leading-none grid place-items-center transition-colors ${
+                  className={`w-10 sm:w-14 h-12 rounded-xl border text-lg sm:text-xl leading-none grid place-items-center transition-colors ${
                     style === i ? 'border-accent text-accent bg-accent/5' : 'border-line text-fg bg-card hover:border-faint'
                   }`}
                 >
@@ -258,10 +258,10 @@ const Hero = () => {
                   aria-pressed={colour === i}
                   aria-label={`${c.k} hoodie`}
                   title={c.k}
-                  className="w-11 h-12 grid place-items-center rounded-xl"
+                  className="w-9 sm:w-11 h-12 grid place-items-center rounded-xl"
                 >
                   <i
-                    className={`block w-8 h-8 rounded-full ring-1 ring-inset ring-black/15 dark:ring-white/20 transition-transform ${
+                    className={`block w-7 h-7 sm:w-8 sm:h-8 rounded-full ring-1 ring-inset ring-black/15 dark:ring-white/20 transition-transform ${
                       colour === i ? 'scale-[0.86] outline-2 outline-offset-[3px] outline-accent outline' : ''
                     }`}
                     style={{ background: c.c }}
