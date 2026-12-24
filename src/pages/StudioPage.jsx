@@ -8,6 +8,7 @@ import Terminal from '../components/studio/Terminal';
 import MockupForm from '../components/studio/MockupForm';
 import { WordReveal, Kicker, Stagger, item } from '../components/studio/Reveal';
 import useSeo from '../lib/useSeo';
+import Screens3D from '../components/three/Screens3D';
 
 const { studioPage: page, contact } = data;
 
@@ -149,7 +150,18 @@ const StudioPage = () => {
       {/* Services */}
       <Section id="studio-services" className="border-t border-line">
         <div className="space-y-20 sm:space-y-28">
-          <Kicker>{offer.label}</Kicker>
+          <div className="space-y-8">
+            <Kicker>{offer.label}</Kicker>
+            {/* 3D: a website and three reels floating, tilting as you scroll (large screens) */}
+            <Screens3D
+              className="lg:h-[560px] rounded-[2rem] border border-line bg-card/40 overflow-hidden"
+              fallback={
+                <div className="lg:absolute lg:inset-0">
+                  <Pic img={{ name: 'work-reels', w: 960, h: 720, alt: 'A website and three reels made from one talk' }} className="w-full h-full object-cover" />
+                </div>
+              }
+            />
+          </div>
           {offer.items.map((s, i) => (
             <div key={s.n} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <motion.div

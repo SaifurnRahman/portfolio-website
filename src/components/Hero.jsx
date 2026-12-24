@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { HiArrowUpRight, HiArrowDown } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 import Magnetic from './ui/Magnetic';
+import Logo3D from './three/Logo3D';
 
 const { hero, studio } = data;
 const ease = [0.22, 1, 0.36, 1];
@@ -10,7 +11,9 @@ const ease = [0.22, 1, 0.36, 1];
 // Minimal hero: one promise, two actions. The showreel below carries the visuals.
 const Hero = () => (
   <section className="relative pt-16 sm:pt-28 pb-12 sm:pb-16">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3D S-arrow, large screens only (flat symbol until it loads) */}
+      <Logo3D className="hidden xl:block absolute right-0 top-4 w-[400px] h-[400px] pointer-events-none" />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
