@@ -7,10 +7,39 @@ const ORANGE = '#F97316';
 // The orange S-arrow, extruded into 3D. It turns slowly and leans toward
 // the mouse. Until three.js is ready (or on phones / reduced motion) the
 // flat symbol shows instead, so the space is never empty.
-const build = async ({ THREE, el, isVisible, onReady }) => {
-  const { SVGLoader } = await import('three/examples/jsm/loaders/SVGLoader.js');
-  const svg = await new SVGLoader().loadAsync(SYMBOL);
+// The symbol's one SVG path (public/brand/saifurhub-symbol-orange.svg), parsed
+// here so no extra loader is needed. Supports M L H V C Z, absolute and relative.
+const PATH =
+  'M2343.3,1056.5l-260.2,260.2h450.1l-64.3,64.3H1251.7c-371.9,0-673.4,301.5-673.4,673.4v0c0,371.9,301.5,673.4,673.4,673.4h1072.2c82.2,0,148.8,66.6,148.8,148.8v0c0,82.2-66.6,148.8-148.8,148.8H863.5l-433.7,526.9h1923.1c372,0,673.6-301.6,673.6-673.6v0c0-372-301.6-673.6-673.6-673.6H1279.4c-83.5,0-151.2-67.7-151.2-151.2v0c0-83.5,67.7-151.2,151.2-151.2h1211.5l304.2-304.2v304.2h259.4v-846.1H2343.3z';
 
+const shapeFromPath = (THREE, d) => {
+  const shape = new THREE.Shape();
+  const tokens = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g);
+  let i = 0, cmd = '', x = 0, y = 0;
+  const num = () => parseFloat(tokens[i++]);
+  while (i < tokens.length) {
+    if (/[a-zA-Z]/.test(tokens[i])) cmd = tokens[i++];
+    const rel = cmd === cmd.toLowerCase();
+    switch (cmd.toUpperCase()) {
+      case 'M': { const nx = num(), ny = num(); x = rel ? x + nx : nx; y = rel ? y + ny : ny; shape.moveTo(x, y); cmd = rel ? 'l' : 'L'; break; }
+      case 'L': { const nx = num(), ny = num(); x = rel ? x + nx : nx; y = rel ? y + ny : ny; shape.lineTo(x, y); break; }
+      case 'H': { const nx = num(); x = rel ? x + nx : nx; shape.lineTo(x, y); break; }
+      case 'V': { const ny = num(); y = rel ? y + ny : ny; shape.lineTo(x, y); break; }
+      case 'C': {
+        const a = [num(), num(), num(), num(), num(), num()];
+        if (rel) { a[0] += x; a[1] += y; a[2] += x; a[3] += y; a[4] += x; a[5] += y; }
+        shape.bezierCurveTo(...a);
+        x = a[4]; y = a[5];
+        break;
+      }
+      case 'Z': shape.closePath(); break;
+      default: i++;
+    }
+  }
+  return shape;
+};
+
+const build = async ({ THREE, el, isVisible, onReady }) => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -32,8 +61,7 @@ const build = async ({ THREE, el, isVisible, onReady }) => {
   scene.add(rim);
 
   // geometry from the logo's one path
-  const shapes = svg.paths.flatMap((p) => SVGLoader.createShapes(p));
-  const geo = new THREE.ExtrudeGeometry(shapes, {
+  const geo = new THREE.ExtrudeGeometry(shapeFromPath(THREE, PATH), {
     depth: 320,
     bevelEnabled: true,
     bevelThickness: 40,
