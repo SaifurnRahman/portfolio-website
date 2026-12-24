@@ -130,7 +130,7 @@ const build = async ({ THREE, el, isVisible, onReady }) => {
 const Logo3D = ({ className = '' }) => {
   const { mount, ready } = useThreeStage(build, { minWidth: 1280 });
   return (
-    <div className={`relative ${className}`} aria-hidden="true">
+    <div className={className || 'relative'} aria-hidden="true">
       <img
         src={SYMBOL}
         alt=""
