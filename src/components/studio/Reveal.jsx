@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const ease = [0.22, 1, 0.36, 1];
 
-// Words rise one by one from behind a mask. `accent` is orange and slanted.
+// Words rise one by one from behind a mask. `accent` is italic orange.
 export const WordReveal = ({ as: Tag = 'h2', text = '', accent = '', className = '', delay = 0, immediate = false }) => {
   const reduce = useReducedMotion();
   const words = [
@@ -19,7 +19,7 @@ export const WordReveal = ({ as: Tag = 'h2', text = '', accent = '', className =
             <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
               <motion.span
                 variants={{ hide: { y: '105%' }, show: { y: 0, transition: { duration: 0.55, ease } } }}
-                className={`inline-block ${a ? 'slant text-accent' : ''}`}
+                className={`inline-block ${a ? 'italic text-accent' : ''}`}
               >
                 {w}
               </motion.span>

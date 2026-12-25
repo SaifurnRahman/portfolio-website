@@ -50,7 +50,7 @@ const Terminal = ({ command, steps }) => {
                 </span>
                 <span className="text-[#7d736b]">{i + 1}</span>
                 <span className="text-[#F0EAE4]">{s.t}</span>
-                {s.big && <span className="font-display text-[#F97316] text-5xl sm:text-6xl leading-none -my-3">{s.big}</span>}
+                {s.big && <span className="font-display italic text-[#F97316] text-5xl sm:text-6xl leading-none -my-3">{s.big}</span>}
               </li>
             );
           })}

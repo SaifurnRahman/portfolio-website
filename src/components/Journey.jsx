@@ -45,7 +45,7 @@ const Journey = ({ index = '06' }) => {
 
                 {/* Period, on the opposite side of the card */}
                 <div className={`hidden sm:flex items-start ${right ? 'justify-end text-right' : 'order-2'}`}>
-                  <p className="font-display text-5xl text-fg/80 leading-none pt-1">{item.period}</p>
+                  <p className="font-display italic text-5xl text-fg/80 leading-none pt-1">{item.period}</p>
                 </div>
 
                 <div className={`group rounded-2xl border border-line bg-card/70 p-6 sm:p-7 space-y-3 hover:border-accent/50 transition-colors ${right ? '' : 'sm:order-1'}`}>

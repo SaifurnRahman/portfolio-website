@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-// "01 — LABEL" row, then a large title whose last part is the orange accent.
+// "01 — LABEL" row, then a large serif title whose last part is italic accent.
 const SectionHeading = ({ index, label, title, accent, intro, align = 'left' }) => {
   const centered = align === 'center';
   return (
