@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { useTilt, useTouch } from '../lib/motion';
 import { Link } from 'react-router';
 import { HiArrowUpRight, HiArrowRight, HiPlay, HiSquare2Stack } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
@@ -22,9 +23,77 @@ const CoverVideo = ({ src, poster }) => {
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="w-full h-full object-cover" />;
 };
 
+// Pictures a card flips through on hover (or swipe): the case's own `peek`
+// list, else the first slides of its first carousel. Video covers keep the video.
+const peekOf = (c) => {
+  if (c.peek) return c.peek;
+  if (c.cover.type === 'video') return [];
+  const car = c.gallery.find((g) => g.type === 'carousel');
+  if (!car) return [];
+  return car.slides.slice(0, 4).map((x) => ({ src: typeof x === 'string' ? x : x.src }));
+};
+
 const slideCount = (c) => c.gallery.reduce((n, g) => n + (g.type === 'carousel' ? g.slides.length : 1), 0);
 
 export const CaseCard = ({ item, index, onOpen }) => {
+  const peek = peekOf(item);
+  const [shown, setShown] = useState(0);
+  const swipe = useRef(null);
+  const swiped = useRef(false);
+  const flips = peek.length > 1;
+  const cardRef = useRef(null);
+  const manual = useRef(false);
+  const touch = useTouch();
+  const reduce = useReducedMotion();
+  const tilt = useTilt(5);
+  // Phones: the pictures change by themselves as the card scrolls up the screen
+  // (until the visitor swipes, then the swipe is in charge).
+  const { scrollYProgress } = useScroll({ target: cardRef, offset: ['start end', 'end start'] });
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (!flips || !touch || reduce || manual.current) return;
+    const i = Math.min(peek.length - 1, Math.max(0, Math.floor(((p - 0.22) / 0.5) * peek.length)));
+    setShown((cur) => (cur === i ? cur : i));
+  });
+  // Mouse: the position across the card picks the picture. Touch: a sideways swipe.
+  const peekHandlers = flips
+    ? {
+        onPointerMove: (e) => {
+          tilt.handlers.onPointerMove?.(e);
+          if (e.pointerType !== 'mouse') return;
+          const r = e.currentTarget.getBoundingClientRect();
+          setShown(Math.min(peek.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * peek.length))));
+        },
+        onPointerLeave: (e) => {
+          tilt.handlers.onPointerLeave?.(e);
+          if (e.pointerType === 'mouse') setShown(0);
+        },
+        onTouchStart: (e) => {
+          const t = e.touches[0];
+          swipe.current = { x: t.clientX, y: t.clientY };
+          swiped.current = false;
+        },
+        onTouchEnd: (e) => {
+          const s0 = swipe.current;
+          if (!s0) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - s0.x;
+          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(t.clientY - s0.y) * 1.3) {
+            swiped.current = true;
+            manual.current = true;
+            setShown((i) => (i + (dx < 0 ? 1 : -1) + peek.length) % peek.length);
+          }
+          swipe.current = null;
+        },
+        // A swipe flips the picture; it must not also open the case.
+        onClickCapture: (e) => {
+          if (swiped.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            swiped.current = false;
+          }
+        },
+      }
+    : tilt.handlers;
   const hasVideo = item.gallery.some((g) => g.type === 'video');
   // A case with its own page links there; the rest open the gallery.
   const hasGallery = item.gallery.length > 0;
@@ -44,6 +113,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
   }
   return (
     <motion.article
+      ref={cardRef}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -52,9 +122,37 @@ export const CaseCard = ({ item, index, onOpen }) => {
     >
       <Cover
         {...coverProps}
-        className="relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card"
+        {...peekHandlers}
+        style={tilt.style}
+        className={`spot spot-top relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card ${flips ? 'touch-pan-y' : ''}`}
       >
-        {item.cover.type === 'video' ? (
+        {flips ? (
+          <>
+            {peek.map((pic, i) => (
+              <img
+                key={pic.src}
+                src={pic.src}
+                alt={i === 0 ? item.cover.alt || `${item.brand}: ${item.what.join(', ')}` : ''}
+                aria-hidden={i === 0 ? undefined : 'true'}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${shown === i ? 'opacity-100' : 'opacity-0'}`}
+              />
+            ))}
+            {/* Which picture is showing */}
+            <span className="absolute bottom-3 left-4 right-4 flex gap-1.5 pointer-events-none" aria-hidden="true">
+              {peek.map((pic, i) => (
+                <span key={pic.src} className={`h-1 flex-1 rounded-full transition-colors ${shown === i ? 'bg-white' : 'bg-white/35'}`} />
+              ))}
+            </span>
+            {peek[shown].label && (
+              <span className="absolute bottom-6 left-4 px-2.5 py-1 rounded-full bg-black/60 text-white text-[12px] backdrop-blur pointer-events-none" aria-hidden="true">
+                {peek[shown].label}
+              </span>
+            )}
+          </>
+        ) : item.cover.type === 'video' ? (
           <CoverVideo src={item.cover.src} poster={item.cover.poster} />
         ) : (
           <img
@@ -72,7 +170,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
           )}
         </span>
         {(item.page || hasGallery) && (
-          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
+          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[12px] backdrop-blur">
             {item.page ? 'Case study' : <>{hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}</>}
           </span>
         )}
@@ -87,7 +185,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
           </div>
           <p className="text-muted leading-relaxed max-w-lg">{item.line}</p>
           {item.page && (
-            <Link to={item.page} className="inline-flex items-center gap-1.5 text-sm text-fg hover:text-accent transition-colors">
+            <Link to={item.page} className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 text-sm text-fg hover:text-accent transition-colors">
               Read the case study <HiArrowRight size={14} />
             </Link>
           )}
@@ -96,7 +194,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
               href={item.link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-fg hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 text-sm text-fg hover:text-accent transition-colors"
             >
               {item.link.label} <HiArrowUpRight size={14} />
             </a>

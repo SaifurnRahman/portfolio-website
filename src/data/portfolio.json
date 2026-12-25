@@ -109,7 +109,7 @@
       "handle": "@saifurhub",
       "url": "https://www.instagram.com/saifurhub/",
       "dm": "https://ig.me/m/saifurhub",
-      "keyword": "BRAND"
+      "keyword": "AUDIT"
     }
   },
   "socials": [
@@ -357,7 +357,7 @@
     {
       "id": 1,
       "title": "kobul-counter",
-      "category": "Marrage tracking",
+      "category": "Marriage tracking",
       "description": "কবুল বলার পর থেকে প্রতিটা সেকেন্ডের হিসাব",
       "image": "/work/web/kobul-counter.webp",
       "tech": [
@@ -1196,6 +1196,24 @@
         "type": "image",
         "src": "/work/lowtide/product-hoodie.webp"
       },
+      "peek": [
+        {
+          "src": "/work/lowtide/product-hoodie.webp",
+          "label": "Hoodie"
+        },
+        {
+          "src": "/work/lowtide/product-hang-tag.webp",
+          "label": "Hang tag"
+        },
+        {
+          "src": "/work/lowtide/product-neck-label.webp",
+          "label": "Neck label"
+        },
+        {
+          "src": "/work/lowtide/store-desktop.webp",
+          "label": "Store"
+        }
+      ],
       "page": "/work/lowtide",
       "concept": true,
       "gallery": []

@@ -9,6 +9,9 @@ import MockupForm from '../components/studio/MockupForm';
 import TalkScene from '../components/studio/TalkScene';
 import { WordReveal, Kicker, Stagger, item } from '../components/studio/Reveal';
 import useSeo from '../lib/useSeo';
+import { setPrefill } from '../lib/prefill';
+import Focus from '../components/ui/Focus';
+import { useSpotlight } from '../lib/motion';
 
 const { studioPage: page, contact } = data;
 
@@ -101,6 +104,7 @@ const Faq = ({ items }) => {
 const StudioPage = () => {
   useSeo(page.seo);
   const { hero, who, problems, offer, packages, howItWorks, mockup, faq, contactStrip } = page;
+  const spot = useSpotlight();
 
   return (
     <div id="studio-page">
@@ -205,20 +209,21 @@ const StudioPage = () => {
           </div>
           <Stagger className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
             {packages.items.map((p) => (
+              <Focus key={p.name} className="h-full">
               <motion.article
-                key={p.name}
+                {...spot}
                 variants={item}
-                className={`relative rounded-[1.75rem] border p-7 sm:p-8 flex flex-col gap-6 ${p.featured ? 'border-accent bg-accent/[0.05]' : 'border-line bg-card/60'}`}
+                className={`spot h-full relative rounded-[1.75rem] border p-7 sm:p-8 flex flex-col gap-6 ${p.featured ? 'border-accent bg-accent/[0.05]' : 'border-line bg-card/60'}`}
               >
                 {p.featured && (
-                  <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-accent text-white text-[11px] font-bold uppercase tracking-[0.12em]">Most popular</span>
+                  <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-accent text-white text-[12px] font-bold uppercase tracking-[0.12em]">Most popular</span>
                 )}
                 <div className="space-y-2">
                   <h3 className="font-display text-3xl sm:text-4xl text-fg leading-tight">{p.name}</h3>
                   <p className="text-sm text-muted">{p.text}</p>
                 </div>
                 <div className="pb-6 border-b border-line">
-                  <p className="label !text-[0.6rem]">Starting from</p>
+                  <p className="label">Starting from</p>
                   <p className="mt-1 font-display text-6xl text-fg leading-none">
                     {p.price}
                     {p.unit && <span className="font-sans text-base text-muted ml-1">{p.unit}</span>}
@@ -231,12 +236,14 @@ const StudioPage = () => {
                 </ul>
                 <a
                   href="#free-mockup"
+                  onClick={() => setPrefill({ from: 'studio-package', message: `Package: ${p.name} (starting from ${p.price}${p.unit || ''}).` })}
                   className={`group mt-auto inline-flex items-center justify-center gap-2 h-12 rounded-full text-sm font-bold transition ${p.featured ? 'bg-accent text-white hover:brightness-110' : 'border border-line text-fg hover:border-accent/60'}`}
                 >
                   Get started
                   <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               </motion.article>
+              </Focus>
             ))}
           </Stagger>
           <p className="text-sm text-muted">{packages.note}</p>

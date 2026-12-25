@@ -3,12 +3,15 @@ import { motion } from 'framer-motion';
 import { HiArrowRight } from 'react-icons/hi2';
 import { Link } from 'react-router';
 import data from '../data/portfolio.json';
+import { useSpotlight } from '../lib/motion';
 import SectionHeading from './ui/SectionHeading';
 
 const { offer, alsoFor } = data;
 const pad = (n) => String(n).padStart(2, '0');
 
-const Services = () => (
+const Services = () => {
+  const spot = useSpotlight();
+  return (
   <section id="services" className="relative py-16 sm:py-28 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <SectionHeading
@@ -23,11 +26,12 @@ const Services = () => (
         {offer.map((s, i) => (
           <motion.article
             key={s.title}
+            {...spot}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.1 }}
-            className={`py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-6 ${i ? 'border-t lg:border-t-0 lg:border-l border-line' : ''}`}
+            className={`spot py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-6 ${i ? 'border-t lg:border-t-0 lg:border-l border-line' : ''}`}
           >
             <span className="font-mono text-xs text-accent">{pad(i + 1)}</span>
             <div className="space-y-2">
@@ -43,7 +47,7 @@ const Services = () => (
               ))}
             </ul>
             <p className="mt-auto pt-5 border-t border-line text-sm text-muted">
-              <span className="label !text-[0.6rem] block mb-1">Best for</span>
+              <span className="label block mb-1">Best for</span>
               {s.bestFor}
             </p>
           </motion.article>
@@ -67,5 +71,6 @@ const Services = () => (
     </div>
   </section>
 );
+};
 
 export default Services;

@@ -50,7 +50,7 @@ const Journey = ({ index = '06' }) => {
 
                 <div className={`group rounded-2xl border border-line bg-card/70 p-6 sm:p-7 space-y-3 hover:border-accent/50 transition-colors ${right ? '' : 'sm:order-1'}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="label !text-[0.6rem] text-accent">{item.kind}</span>
+                    <span className="label text-accent">{item.kind}</span>
                     <span className="sm:hidden font-mono text-xs text-muted">{item.period}</span>
                   </div>
                   <h3 className="font-display text-3xl leading-tight text-fg">{item.title}</h3>

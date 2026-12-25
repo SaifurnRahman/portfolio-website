@@ -3,7 +3,6 @@ import Hero from '../components/Hero';
 import Showreel from '../components/Showreel';
 import ProofStrip from '../components/ProofStrip';
 import Cases from '../components/Cases';
-import Projects from '../components/Projects';
 import Services from '../components/Services';
 import Process from '../components/Process';
 import Studio from '../components/Studio';
@@ -13,6 +12,7 @@ import FaqSection from '../components/FaqSection';
 import ContactSection from './ContactSection';
 
 // Work-first home page: promise, reel, proof, then the work itself.
+// The full archive lives on /work; the work section links there.
 const Home = () => (
   <div id="home">
     <Hero />
@@ -23,7 +23,6 @@ const Home = () => (
     <Process />
     <Studio variant="teaser" />
     <TestimonialsSection />
-    <Projects />
     <PricingSection index="05" />
     <FaqSection index="06" />
     <ContactSection index="07" />

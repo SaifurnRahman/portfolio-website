@@ -139,7 +139,7 @@ const Studio = ({ variant = 'full', bio }) => {
                   {m.tags?.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {m.tags.map((t) => (
-                        <span key={t} className="px-2 py-0.5 rounded-full border border-line text-[11px] text-muted">{t}</span>
+                        <span key={t} className="px-2 py-0.5 rounded-full border border-line text-[12px] text-muted">{t}</span>
                       ))}
                     </div>
                   )}

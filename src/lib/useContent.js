@@ -5,6 +5,7 @@ import { selectRows, supabaseReady } from './supabase';
 // Projects and testimonials load from Supabase. The JSON file is the fallback,
 // so the site still shows content if the database is unreachable.
 const cache = {};
+const resolved = {};
 
 const sources = {
   projects: {
@@ -41,13 +42,17 @@ function load(table) {
   if (!cache[table]) {
     cache[table] = selectRows(table, src.query)
       .then((rows) => (rows.length ? rows.map(src.map) : src.fallback))
-      .catch(() => src.fallback);
+      .catch(() => src.fallback)
+      .then((rows) => (resolved[table] = rows));
   }
   return cache[table];
 }
 
-export function useContent(table) {
-  const [items, setItems] = useState(sources[table].fallback);
+// `wait: true` returns null until the real rows are known, so a list never
+// shows the fallback first and then jumps when the database answers.
+export function useContent(table, { wait = false } = {}) {
+  const initial = resolved[table] || (!supabaseReady ? sources[table].fallback : wait ? null : sources[table].fallback);
+  const [items, setItems] = useState(initial);
   useEffect(() => {
     let alive = true;
     load(table).then((rows) => alive && setItems(rows));

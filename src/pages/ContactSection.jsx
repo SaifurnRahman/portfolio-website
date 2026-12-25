@@ -23,15 +23,15 @@ const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action, c
     <div className="flex items-start gap-4">
       <span className="w-11 h-11 shrink-0 rounded-full bg-accent/10 text-accent flex items-center justify-center">{icon}</span>
       <div className="min-w-0 flex-1">
-        <p className="label !text-[0.6rem]">{title}</p>
-        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="block mt-1 text-fg font-semibold hover:text-accent truncate">{value}</a>
+        <p className="label">{title}</p>
+        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="block mt-1 py-2.5 sm:py-0 -my-1.5 sm:my-0 text-fg font-semibold hover:text-accent truncate">{value}</a>
         <p className="text-xs text-muted mt-1">{note}</p>
       </div>
     </div>
     <div className="mt-4 flex gap-2">
       <button
         onClick={onCopy}
-        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-line text-xs text-muted hover:text-fg hover:border-faint transition-colors"
+        className="inline-flex items-center gap-1.5 h-11 sm:h-8 px-4 sm:px-3 rounded-full border border-line text-xs text-muted hover:text-fg hover:border-faint transition-colors"
       >
         {copied ? <FaCheck size={10} className="text-emerald-500" /> : <FaCopy size={10} />}
         {copied ? 'Copied' : copyLabel}
@@ -159,7 +159,7 @@ const ContactSection = ({ index, heading = true }) => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-xs text-white font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 h-11 sm:h-8 px-4 sm:px-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-xs text-white font-semibold transition-colors"
                 >
                   Chat <HiArrowUpRight size={12} />
                 </a>
@@ -179,7 +179,7 @@ const ContactSection = ({ index, heading = true }) => {
                   href={instagram.dm}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-xs text-white font-semibold hover:brightness-110 transition"
+                  className="inline-flex items-center gap-1.5 h-11 sm:h-8 px-4 sm:px-3 rounded-full bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-xs text-white font-semibold hover:brightness-110 transition"
                 >
                   DM {instagram.keyword} <HiArrowUpRight size={12} />
                 </a>
@@ -187,11 +187,11 @@ const ContactSection = ({ index, heading = true }) => {
             />
             <div className="rounded-2xl border border-dashed border-line p-5 sm:p-6 flex items-center justify-between gap-4">
               <div>
-                <p className="label !text-[0.6rem]">Based in</p>
+                <p className="label">Based in</p>
                 <p className="mt-1 text-fg font-semibold">{studio.location}</p>
               </div>
               <div className="text-right">
-                <p className="label !text-[0.6rem]">Local time</p>
+                <p className="label">Local time</p>
                 <LocalTime timeZone={studio.timezone} className="mt-1 block font-mono text-sm text-accent" />
               </div>
             </div>
@@ -226,7 +226,7 @@ const ContactSection = ({ index, heading = true }) => {
                     type="button"
                     onClick={() => setProjectType(t)}
                     aria-pressed={projectType === t}
-                    className={`h-9 px-4 rounded-full text-sm border transition-colors ${
+                    className={`h-11 sm:h-9 px-4 rounded-full text-sm border transition-colors ${
                       projectType === t ? 'bg-accent border-accent text-white' : 'border-line text-muted hover:text-fg hover:border-faint'
                     }`}
                   >

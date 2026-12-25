@@ -56,7 +56,7 @@ const Lightbox = ({ items, index, onChange, onClose }) => {
           <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 text-white" onClick={(e) => e.stopPropagation()}>
             <div className="min-w-0">
               <p className="font-display text-2xl leading-tight truncate">{item.title}</p>
-              <p className="font-mono text-[11px] text-white/50">
+              <p className="font-mono text-[12px] text-white/50">
                 {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
                 {slides && ` · slide ${slide + 1} of ${slides.length}`}
               </p>
@@ -71,7 +71,7 @@ const Lightbox = ({ items, index, onChange, onClose }) => {
               <div className="max-w-6xl mx-auto lg:min-h-full grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-10 items-center" onClick={(e) => e.stopPropagation()}>
                 <img src={item.src} alt={item.alt || item.title} className="w-full rounded-xl" />
                 <div className="space-y-5 text-white">
-                  <p className="font-mono text-[11px] text-white/60">{item.details.category} · {item.details.clientType}</p>
+                  <p className="font-mono text-[12px] text-white/60">{item.details.category} · {item.details.clientType}</p>
                   {item.details.sections.map((s) => (
                     <div key={s.title} className="space-y-1">
                       <h3 className="font-display text-2xl leading-tight">{s.title}</h3>

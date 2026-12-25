@@ -81,7 +81,7 @@ const TeamSection = ({ index = '05', showPageLink = false }) => {
 
           <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center gap-5">
             <div>
-              <p className="label !text-[0.6rem]">Leads the studio</p>
+              <p className="label">Leads the studio</p>
               <h3 className="mt-2 font-display text-5xl sm:text-6xl leading-none text-fg">{founder.name}</h3>
               <p className="mt-3 text-sm text-accent font-semibold">{founder.role} · {founder.focus}</p>
             </div>
@@ -136,7 +136,7 @@ const TeamSection = ({ index = '05', showPageLink = false }) => {
               <div className="px-6 pb-7 pt-2 text-center space-y-3">
                 <div>
                   <h3 className="font-display text-3xl leading-tight text-fg">{member.role}</h3>
-                  <p className="label !text-[0.6rem] mt-1">{member.name || 'Team member'}</p>
+                  <p className="label mt-1">{member.name || 'Team member'}</p>
                 </div>
                 <p className="text-sm text-muted leading-relaxed">{member.description}</p>
                 <div className="flex flex-wrap justify-center gap-2 pt-1">

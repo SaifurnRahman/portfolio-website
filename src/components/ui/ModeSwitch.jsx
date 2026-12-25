@@ -54,7 +54,7 @@ const ModeSwitch = ({ size = 'auto', onNavigate, className = '' }) => {
               onClick={(e) => go(e, m)}
               aria-current={mode === m.key ? 'page' : undefined}
               aria-label={m.label}
-              className={`relative z-10 inline-flex items-center justify-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-full font-sans text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-full font-sans text-[12px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 on ? 'text-[#130F0B]' : 'text-muted hover:text-fg'
               }`}
             >

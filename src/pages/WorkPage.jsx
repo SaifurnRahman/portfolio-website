@@ -6,6 +6,7 @@ import { CaseCard } from '../components/Cases';
 import Lightbox from '../components/ui/Lightbox';
 import useSeo from '../lib/useSeo';
 import { workDetailItem } from '../lib/workDetail';
+import Projects from '../components/Projects';
 
 const { cases, studioPage, workPage: page } = data;
 const ease = [0.22, 1, 0.36, 1];
@@ -59,6 +60,7 @@ const WorkPage = () => {
   };
 
   return (
+    <>
     <section id="work-page" className="relative pt-16 sm:pt-28 pb-16 sm:pb-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="space-y-6">
@@ -95,7 +97,7 @@ const WorkPage = () => {
                 }`}
               >
                 {f.label}
-                <span className={`font-mono text-[11px] ${on ? 'text-white/80' : 'text-muted'}`}>{count}</span>
+                <span className={`font-mono text-[12px] ${on ? 'text-white/80' : 'text-muted'}`}>{count}</span>
               </button>
             );
           })}
@@ -114,6 +116,11 @@ const WorkPage = () => {
         <Lightbox items={gallery} index={open} onChange={setOpen} onClose={() => { setOpen(null); setActive(null); }} />
       )}
     </section>
+    {/* The archive (moved here from the homepage): websites, identities, social, motion, video. */}
+    <div className="border-t border-line">
+      <Projects />
+    </div>
+    </>
   );
 };
 

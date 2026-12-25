@@ -59,7 +59,7 @@ const Footer = () => {
               {navLinks.map((link, i) => (
                 <li key={link.name}>
                   <NavLink href={navHref(link, pathname)} className="group inline-flex items-baseline gap-2 text-muted hover:text-fg transition-colors">
-                    <span className="font-mono text-[10px] text-faint group-hover:text-accent">0{i + 1}</span>
+                    <span className="font-mono text-[12px] text-faint group-hover:text-accent">0{i + 1}</span>
                     {link.name}
                   </NavLink>
                 </li>

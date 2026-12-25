@@ -9,8 +9,15 @@ const slug = (project) => project.slug || project.title.toLowerCase().replace(/[
 const hasLink = (url) => url && url !== '#';
 
 // Websites: numbered list on the left, detail card on the right.
+// Waits for the real list (database or fallback) so it never shows one list
+// and then jumps to another.
 const WebProjects = () => {
-  const projectsData = useContent('projects');
+  const projectsData = useContent('projects', { wait: true });
+  if (!projectsData) return <div className="min-h-[28rem] rounded-[1.75rem] border border-line bg-card/40 animate-pulse" aria-busy="true" aria-label="Loading websites" />;
+  return <WebProjectsList projectsData={projectsData} />;
+};
+
+const WebProjectsList = ({ projectsData }) => {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const sectionRef = useRef(null);
@@ -78,7 +85,7 @@ const WebProjects = () => {
                   >
                     {p.title}
                   </span>
-                  <span className="hidden xl:block ml-auto label !text-[0.6rem] whitespace-nowrap">{p.category}</span>
+                  <span className="hidden xl:block ml-auto label whitespace-nowrap">{p.category}</span>
                 </button>
               </li>
             );
@@ -138,10 +145,10 @@ const WebProjects = () => {
 
                 <div className="pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
-                    <button onClick={prev} aria-label="Previous project" className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
+                    <button onClick={prev} aria-label="Previous project" className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
                       <HiArrowLeft />
                     </button>
-                    <button onClick={next} aria-label="Next project" className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
+                    <button onClick={next} aria-label="Next project" className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
                       <HiArrowRight />
                     </button>
                     <div className="hidden sm:flex items-center gap-1.5 ml-3">
@@ -162,7 +169,7 @@ const WebProjects = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-line text-sm text-fg hover:border-accent/60 transition-colors"
+                        className="inline-flex items-center gap-2 h-11 sm:h-10 px-4 rounded-full border border-line text-sm text-fg hover:border-accent/60 transition-colors"
                       >
                         <FaGithub /> Code
                       </a>
@@ -172,7 +179,7 @@ const WebProjects = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 h-10 px-5 rounded-full bg-fg text-bg text-sm font-semibold hover:bg-accent hover:text-white transition-colors"
+                        className="group inline-flex items-center gap-2 h-11 sm:h-10 px-5 rounded-full bg-fg text-bg text-sm font-semibold hover:bg-accent hover:text-white transition-colors"
                       >
                         Live site
                         <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -183,7 +190,7 @@ const WebProjects = () => {
               </div>
             </motion.article>
           </AnimatePresence>
-          <p className="mt-4 label !text-[0.6rem] text-center">
+          <p className="mt-4 label text-center">
           <span className="lg:hidden">Tap a project or swipe the card</span>
           <span className="hidden lg:inline">Click a project · use ← → · or swipe</span>
         </p>

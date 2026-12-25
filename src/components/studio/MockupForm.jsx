@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { takePrefill, onPrefill } from '../../lib/prefill';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import data from '../../data/portfolio.json';
 import { insertRow } from '../../lib/supabase';
@@ -27,6 +28,16 @@ const MockupForm = ({ needs, success }) => {
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [done, setDone] = useState(false);
+
+  // A package button on the page can hand over a line for the message.
+  useEffect(() => {
+    const apply = (p) => p && p.from === 'studio-package' && setV((s) => ({ ...s, message: p.message }));
+    apply(takePrefill());
+    return onPrefill((p) => {
+      takePrefill();
+      apply(p);
+    });
+  }, []);
   const set = (k) => (e) => {
     setV({ ...v, [k]: e.target.value });
     if (errors[k]) setErrors({ ...errors, [k]: undefined });
@@ -103,7 +114,7 @@ const MockupForm = ({ needs, success }) => {
                 aria-checked={on}
                 key={n}
                 onClick={() => { setV({ ...v, need: n }); setErrors({ ...errors, need: undefined }); }}
-                className={`h-10 px-4 rounded-full border text-sm font-semibold transition-colors ${on ? 'bg-accent border-accent text-white' : 'border-line text-fg hover:border-accent/60'}`}
+                className={`h-11 sm:h-10 px-4 rounded-full border text-sm font-semibold transition-colors ${on ? 'bg-accent border-accent text-white' : 'border-line text-fg hover:border-accent/60'}`}
               >
                 {n}
               </button>

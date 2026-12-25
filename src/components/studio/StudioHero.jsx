@@ -17,7 +17,7 @@ const StudioHero = ({ hero, callHref }) => (
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
-          className="font-sans text-[11px] font-bold uppercase tracking-[0.28em] text-accent"
+          className="font-sans text-[12px] font-bold uppercase tracking-[0.28em] text-accent"
         >
           {hero.label}
         </motion.p>
