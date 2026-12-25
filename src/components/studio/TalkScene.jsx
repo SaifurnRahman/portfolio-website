@@ -81,12 +81,15 @@ const TalkScene = ({ scene }) => {
   const sh = sw / SCREEN_AR;
   const sliceH = sh * 0.92;
   const sliceW = sliceH * PHONE_AR;
-  const pw = Math.min(W * (narrow ? 0.3 : 0.24), 260); // phone, final
+  const pw = Math.min(W * (narrow ? 0.31 : 0.22), 250); // phone, final
   const ph = pw / PHONE_AR;
-  const gap = narrow ? W * 0.025 : W * 0.05;
-  const stageH = Math.max(sh, ph + 70) + (narrow ? 20 : 40);
-  const screenY = -stageH / 2 + sh / 2 + 10;
-  const phonesY = stageH / 2 - ph / 2 - 52;
+  const gap = narrow ? W * 0.025 : W * 0.045;
+  const shrink = narrow ? 0.72 : 0.56; // final screen scale
+  const capRoom = narrow ? 78 : 84;
+  const stageH = Math.max(sh + 24, sh * shrink * 0.45 + ph + capRoom);
+  // Final spots: the talk shrinks to the top, the reels stand in front of its lower half.
+  const screenY = -stageH / 2 + (sh * shrink) / 2;
+  const phonesY = -stageH / 2 + sh * shrink * 0.45 + ph / 2;
 
   const out = seg(p, 0.0, 0.45); // slices lift out of the screen
   const turn = seg(p, 0.25, 0.8); // they turn and travel to their spot
@@ -113,8 +116,8 @@ const TalkScene = ({ scene }) => {
           style={{
             width: sw,
             height: sh,
-            transform: `translate(-50%,-50%) translateY(${mix(0, screenY, turn)}px) translateZ(${mix(0, -260, turn)}px) scale(${mix(1, narrow ? 0.9 : 0.86, turn)})`,
-            opacity: mix(1, 0.4, stand),
+            transform: `translate(-50%,-50%) translateY(${mix(0, screenY, turn)}px) translateZ(${mix(0, -120, turn)}px) scale(${mix(1, shrink, turn)})`,
+            opacity: mix(1, 0.55, stand),
           }}
         >
           <picture>
@@ -143,7 +146,7 @@ const TalkScene = ({ scene }) => {
         {phone.map((ph_, i) => {
           const w = mix(sliceW, pw, stand);
           const h = mix(sliceH, ph, stand);
-          const x = mix(sliceXs[i] * mix(1, narrow ? 0.9 : 0.86, 0), xs[i], turn);
+          const x = mix(sliceXs[i], xs[i], turn);
           const y = mix(0, phonesY, turn);
           const z = mix(0, 60, out) + Math.sin(Math.PI * turn) * 140 + (front === i ? 120 : 0);
           const spin = Math.sin(Math.PI * turn) * (i === 1 ? -30 : i === 0 ? -55 : 55);
@@ -206,7 +209,7 @@ const TalkScene = ({ scene }) => {
                 </picture>
               </span>
               <span
-                className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[140%] text-center text-xs sm:text-sm text-muted leading-snug pointer-events-none"
+                className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[125%] text-center text-[12px] sm:text-sm text-muted leading-snug pointer-events-none"
                 style={{ opacity: caption }}
               >
                 <span className="block font-mono text-[12px] text-accent">{ph_.tag}</span>
