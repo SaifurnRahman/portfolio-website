@@ -1196,6 +1196,24 @@
         "type": "image",
         "src": "/work/lowtide/product-hoodie.webp"
       },
+      "peek": [
+        {
+          "src": "/work/lowtide/product-hoodie.webp",
+          "label": "Hoodie"
+        },
+        {
+          "src": "/work/lowtide/product-hang-tag.webp",
+          "label": "Hang tag"
+        },
+        {
+          "src": "/work/lowtide/product-neck-label.webp",
+          "label": "Neck label"
+        },
+        {
+          "src": "/work/lowtide/store-desktop.webp",
+          "label": "Store"
+        }
+      ],
       "page": "/work/lowtide",
       "concept": true,
       "gallery": []

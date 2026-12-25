@@ -22,9 +22,59 @@ const CoverVideo = ({ src, poster }) => {
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="w-full h-full object-cover" />;
 };
 
+// Pictures a card flips through on hover (or swipe): the case's own `peek`
+// list, else the first slides of its first carousel. Video covers keep the video.
+const peekOf = (c) => {
+  if (c.peek) return c.peek;
+  if (c.cover.type === 'video') return [];
+  const car = c.gallery.find((g) => g.type === 'carousel');
+  if (!car) return [];
+  return car.slides.slice(0, 4).map((x) => ({ src: typeof x === 'string' ? x : x.src }));
+};
+
 const slideCount = (c) => c.gallery.reduce((n, g) => n + (g.type === 'carousel' ? g.slides.length : 1), 0);
 
 export const CaseCard = ({ item, index, onOpen }) => {
+  const peek = peekOf(item);
+  const [shown, setShown] = useState(0);
+  const swipe = useRef(null);
+  const swiped = useRef(false);
+  const flips = peek.length > 1;
+  // Mouse: the position across the card picks the picture. Touch: a sideways swipe.
+  const peekHandlers = flips
+    ? {
+        onPointerMove: (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = e.currentTarget.getBoundingClientRect();
+          setShown(Math.min(peek.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * peek.length))));
+        },
+        onPointerLeave: (e) => e.pointerType === 'mouse' && setShown(0),
+        onTouchStart: (e) => {
+          const t = e.touches[0];
+          swipe.current = { x: t.clientX, y: t.clientY };
+          swiped.current = false;
+        },
+        onTouchEnd: (e) => {
+          const s0 = swipe.current;
+          if (!s0) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - s0.x;
+          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(t.clientY - s0.y) * 1.3) {
+            swiped.current = true;
+            setShown((i) => (i + (dx < 0 ? 1 : -1) + peek.length) % peek.length);
+          }
+          swipe.current = null;
+        },
+        // A swipe flips the picture; it must not also open the case.
+        onClickCapture: (e) => {
+          if (swiped.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            swiped.current = false;
+          }
+        },
+      }
+    : {};
   const hasVideo = item.gallery.some((g) => g.type === 'video');
   // A case with its own page links there; the rest open the gallery.
   const hasGallery = item.gallery.length > 0;
@@ -52,9 +102,36 @@ export const CaseCard = ({ item, index, onOpen }) => {
     >
       <Cover
         {...coverProps}
-        className="relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card"
+        {...peekHandlers}
+        className={`relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card ${flips ? 'touch-pan-y' : ''}`}
       >
-        {item.cover.type === 'video' ? (
+        {flips ? (
+          <>
+            {peek.map((pic, i) => (
+              <img
+                key={pic.src}
+                src={pic.src}
+                alt={i === 0 ? item.cover.alt || `${item.brand}: ${item.what.join(', ')}` : ''}
+                aria-hidden={i === 0 ? undefined : 'true'}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${shown === i ? 'opacity-100' : 'opacity-0'}`}
+              />
+            ))}
+            {/* Which picture is showing */}
+            <span className="absolute bottom-3 left-4 right-4 flex gap-1.5 pointer-events-none" aria-hidden="true">
+              {peek.map((pic, i) => (
+                <span key={pic.src} className={`h-1 flex-1 rounded-full transition-colors ${shown === i ? 'bg-white' : 'bg-white/35'}`} />
+              ))}
+            </span>
+            {peek[shown].label && (
+              <span className="absolute bottom-6 left-4 px-2.5 py-1 rounded-full bg-black/60 text-white text-[12px] backdrop-blur pointer-events-none" aria-hidden="true">
+                {peek[shown].label}
+              </span>
+            )}
+          </>
+        ) : item.cover.type === 'video' ? (
           <CoverVideo src={item.cover.src} poster={item.cover.poster} />
         ) : (
           <img
