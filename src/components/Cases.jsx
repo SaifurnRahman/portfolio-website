@@ -6,6 +6,7 @@ import { HiArrowUpRight, HiArrowRight, HiPlay, HiSquare2Stack } from 'react-icon
 import data from '../data/portfolio.json';
 import SectionHeading from './ui/SectionHeading';
 import Lightbox from './ui/Lightbox';
+import FeaturedCase from './FeaturedCase';
 
 const { cases } = data;
 const pad = (n) => String(n).padStart(2, '0');
@@ -221,6 +222,7 @@ const Cases = () => {
           accent="work."
           intro="Identity, merch, stores and launch content for streetwear and lifestyle labels. Projects tagged Concept are self-initiated studio work. Tap any project to see the full set."
         />
+        <FeaturedCase className="pb-6 sm:pb-12" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
           {cases.map((c, i) => (
             <div key={c.slug} className={i % 2 ? 'md:mt-24' : ''}>

@@ -21,6 +21,10 @@
       "destination": "/work.html"
     },
     {
+      "source": "/work/dalia-renwick",
+      "destination": "/dalia-renwick.html"
+    },
+    {
       "source": "/work/lowtide",
       "destination": "/lowtide.html"
     },

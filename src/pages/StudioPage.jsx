@@ -7,6 +7,7 @@ import StudioHero from '../components/studio/StudioHero';
 import Terminal from '../components/studio/Terminal';
 import MockupForm from '../components/studio/MockupForm';
 import TalkScene from '../components/studio/TalkScene';
+import FeaturedCase from '../components/FeaturedCase';
 import { WordReveal, Kicker, Stagger, item } from '../components/studio/Reveal';
 import useSeo from '../lib/useSeo';
 import { setPrefill } from '../lib/prefill';
@@ -109,6 +110,11 @@ const StudioPage = () => {
   return (
     <div id="studio-page">
       <StudioHero hero={hero} callHref={callHref} />
+
+      {/* The best project, straight after the film */}
+      <Section id="studio-featured">
+        <FeaturedCase />
+      </Section>
 
       {/* Who we work with */}
       <Section id="studio-who">

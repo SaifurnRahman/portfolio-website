@@ -1,0 +1,165 @@
+{
+  "slug": "dalia-renwick",
+  "path": "/work/dalia-renwick",
+  "dir": "/work/dalia-renwick",
+  "live": "https://dalia-renwick.vercel.app",
+  "seo": {
+    "title": "Dalia Renwick | Speaker website, booking system and brand (Concept) · SaifurHub",
+    "description": "A 3D speaker website that shows open dates, gives the full price and takes the deposit. With a custom-lettered logo, a brand guideline and a logo film. Concept project by SaifurHub."
+  },
+  "featured": {
+    "label": "Featured project",
+    "brand": "Dalia Renwick",
+    "niche": "Speaker & creator",
+    "what": ["3D website", "Booking system", "Logo", "Brand guideline", "Logo film"],
+    "line": "A speaker site where an event planner sees the open dates, gets the full price and holds the day without sending an email. The logo, the brand and the film come from the same idea: a wrong turn that still arrives.",
+    "views": [
+      { "key": "website", "label": "Website", "video": "hero-loop.mp4", "poster": "hero-loop-poster", "alt": "Home page of the Dalia Renwick site. One side of her portrait turns into a map as the pointer moves." },
+      { "key": "booking", "label": "Booking", "video": "booking-flow.mp4", "poster": "booking-flow-poster", "alt": "An event planner books a date, from calendar to confirmation" },
+      { "key": "logo", "label": "Logo film", "video": "logo-film.mp4", "poster": "logo-film-poster", "alt": "The Dalia Renwick logo is written across a paper map" },
+      { "key": "brand", "label": "Brand", "image": "scene-posters", "alt": "Three talk posters for Dalia Renwick on a concrete wall" }
+    ]
+  },
+  "hero": {
+    "label": "Case study · Dalia Renwick",
+    "title": "A speaker website that takes the booking",
+    "accent": "by itself.",
+    "intro": "Of the 20 speaker sites we checked, 19 rely on an enquiry form. This one shows the open dates, gives the full price and takes the deposit.",
+    "video": "home-scroll.mp4",
+    "poster": "home-scroll-poster",
+    "videoLabel": "Scrolling through the Dalia Renwick home page",
+    "liveLabel": "Open the live site"
+  },
+  "snapshot": [
+    { "k": "Project", "v": "Dalia Renwick (Concept)" },
+    { "k": "Made for", "v": "Speakers, authors and creators" },
+    { "k": "Scope", "v": "Website, booking system, logo, brand guideline, logo film" },
+    { "k": "Built by", "v": "SaifurHub, end to end" }
+  ],
+  "problem": {
+    "label": "The problem",
+    "title": "We checked 20 speaker websites. Not one showed",
+    "accent": "an open date.",
+    "body": "An event planner has a date, a budget and a boss waiting for an answer. A form can’t give them one.",
+    "stats": [
+      { "n": "0", "of": "of 20", "t": "showed which dates were open" },
+      { "n": "1", "of": "of 20", "t": "gave any idea of the fee" },
+      { "n": "8", "of": "of 20", "t": "never asked for the event date" },
+      { "n": "5", "of": "of 5", "t": "“Check availability” buttons opened an ordinary form" }
+    ],
+    "note": "Personal speaker sites, checked by hand in December 2026."
+  },
+  "booking": {
+    "label": "The booking system",
+    "title": "From date to deposit,",
+    "accent": "in one sitting.",
+    "intro": "Every step answers the next question a planner has. They can stop at any point and come back.",
+    "video": "booking-flow.mp4",
+    "poster": "booking-flow-poster",
+    "videoLabel": "The full booking flow, from picking a date to the confirmation page",
+    "steps": [
+      { "t": "Check the date", "d": "If the day is taken, the closest open ones appear." },
+      { "t": "See the price", "d": "Talk, format, travel and room size add up on the page." },
+      { "t": "Hold it for seven days", "d": "Name and email. No payment, no call." },
+      { "t": "Send the proposal", "d": "It writes itself, and one link shares it with the team." },
+      { "t": "Sign the agreement", "d": "Plain words, signed on the same page." },
+      { "t": "Pay the deposit", "d": "Card or bank transfer. A declined card never loses the date." }
+    ],
+    "shots": [
+      { "name": "booking-price", "w": 1600, "h": 1000, "alt": "Calendar with open, held and booked days beside a card with the full price", "tag": "The price, before any email." },
+      { "name": "booking-proposal", "w": 1600, "h": 1000, "alt": "Proposal page with the talk, the price and what is included", "tag": "A proposal ready to forward." },
+      { "name": "booking-confirmed", "w": 1600, "h": 1000, "alt": "Confirmation page with prep call times and a receipt over a 3D map", "tag": "Confirmed, with the next step on the page." }
+    ],
+    "note": "This is a demo. Dates and prices are samples, and no real card is accepted."
+  },
+  "world": {
+    "label": "The website",
+    "title": "She used to draw maps.",
+    "accent": "So the site is one.",
+    "intro": "The page flies over a 3D landscape as you scroll. Move the pointer and one side of her portrait turns into terrain. Every talk is a place on the map.",
+    "shots": [
+      { "name": "site-talk", "w": 1600, "h": 1000, "alt": "A talk section over a 3D landscape with a magenta route" },
+      { "name": "site-talk-2", "w": 1600, "h": 1000, "alt": "The Redraw the map talk beside a 3D mountain with the route running over it" }
+    ],
+    "phones": [
+      { "name": "phone-home", "w": 780, "h": 1688, "alt": "Home page on a phone" },
+      { "name": "phone-booking", "w": 780, "h": 1688, "alt": "Booking calendar on a phone" },
+      { "name": "phone-confirmed", "w": 780, "h": 1688, "alt": "Confirmation page on a phone" }
+    ]
+  },
+  "logo": {
+    "label": "The logo",
+    "title": "A name that takes",
+    "accent": "a wrong turn.",
+    "intro": "“Dalia” is the road. Its last stroke leaves the word, loops once and lands as the dot on the i. “Renwick” is the land, with three height lines cut through it. It is custom lettering, so there is no font behind it.",
+    "main": { "name": "logo-magenta", "w": 1600, "h": 900, "alt": "The Dalia Renwick logo in white on magenta" },
+    "versions": [
+      { "name": "logo-on-light", "w": 1200, "h": 675, "alt": "Logo in magenta and ink on white" },
+      { "name": "logo-on-dark", "w": 1200, "h": 675, "alt": "Logo in pink and white on ink" },
+      { "name": "logo-icons", "w": 1200, "h": 675, "alt": "The D icon on magenta, ink and white" }
+    ]
+  },
+  "film": {
+    "label": "The logo film",
+    "title": "Fourteen seconds,",
+    "accent": "one route.",
+    "intro": "A ball writes the name across a paper map, misses its turn and lands on the i. Original music and sound. Cut for wide screens and for Reels.",
+    "wide": { "src": "logo-film.mp4", "poster": "logo-film-poster", "label": "Dalia Renwick logo film, wide" },
+    "tall": { "src": "logo-film-vertical.mp4", "poster": "logo-film-vertical-poster", "label": "Dalia Renwick logo film, vertical" }
+  },
+  "brand": {
+    "label": "The brand",
+    "title": "The same idea,",
+    "accent": "everywhere she goes.",
+    "scenes": [
+      { "name": "scene-stage", "w": 1536, "h": 1024, "alt": "The logo on a theatre screen above an empty stage" },
+      { "name": "scene-posters", "w": 1536, "h": 1024, "alt": "Three talk posters on a concrete wall" },
+      { "name": "scene-tote", "w": 1536, "h": 1024, "alt": "Canvas tote bag printed with the logo" },
+      { "name": "scene-notebook", "w": 1536, "h": 1024, "alt": "Dark blue notebook with the logo on the cover" }
+    ],
+    "posts": [
+      { "name": "social-1", "w": 1080, "h": 1350, "alt": "Post: Which wrong turn taught you the most?" },
+      { "name": "social-2", "w": 1080, "h": 1350, "alt": "Post: Mark what you know. Admit what you don’t." },
+      { "name": "social-3", "w": 1080, "h": 1350, "alt": "Post: The room, an hour before you arrive" }
+    ],
+    "guideTitle": "Inside the 20-page guideline",
+    "guide": [
+      { "name": "guide-01", "alt": "Guideline cover" },
+      { "name": "guide-02", "alt": "One name, two parts" },
+      { "name": "guide-03", "alt": "Logo versions" },
+      { "name": "guide-04", "alt": "The icon" },
+      { "name": "guide-05", "alt": "Colours from a pilot's chart" },
+      { "name": "guide-06", "alt": "Colour pairs that read" },
+      { "name": "guide-07", "alt": "Typefaces" },
+      { "name": "guide-08", "alt": "The height lines as a pattern" },
+      { "name": "guide-09", "alt": "What not to do with the logo" }
+    ],
+    "palette": [
+      { "name": "Route magenta", "hex": "#B31670" },
+      { "name": "Ink", "hex": "#14212B" },
+      { "name": "Chart white", "hex": "#F4F6F1" },
+      { "name": "Airspace blue", "hex": "#1F4E8C" },
+      { "name": "Low ground", "hex": "#A9C29A" },
+      { "name": "High ground", "hex": "#D9B26F" }
+    ]
+  },
+  "result": {
+    "label": "What this gives a speaker",
+    "title": "Fewer emails.",
+    "accent": "Faster answers.",
+    "items": [
+      "Planners see open dates and the full price before they write to anyone.",
+      "A seven-day hold takes a name and an email, so a good date isn’t lost to a slow reply.",
+      "Proposal, agreement and deposit sit on one path instead of a week of messages.",
+      "One brand runs from the browser tab to the stage screen."
+    ]
+  },
+  "cta": {
+    "title": "Want this for",
+    "accent": "your talks?",
+    "body": "Send your link. You get a free mockup of your own site first.",
+    "button": "Get a free mockup",
+    "href": "/studio#free-mockup"
+  },
+  "disclaimer": "Dalia Renwick is a fictional person, made up for this concept. Dates, fees and bookings on the site are sample data."
+}
