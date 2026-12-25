@@ -114,7 +114,7 @@ const MockupForm = ({ needs, success }) => {
                 aria-checked={on}
                 key={n}
                 onClick={() => { setV({ ...v, need: n }); setErrors({ ...errors, need: undefined }); }}
-                className={`h-10 px-4 rounded-full border text-sm font-semibold transition-colors ${on ? 'bg-accent border-accent text-white' : 'border-line text-fg hover:border-accent/60'}`}
+                className={`h-11 sm:h-10 px-4 rounded-full border text-sm font-semibold transition-colors ${on ? 'bg-accent border-accent text-white' : 'border-line text-fg hover:border-accent/60'}`}
               >
                 {n}
               </button>

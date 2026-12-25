@@ -40,7 +40,7 @@ const Chip = ({ active, onClick, children, role = 'checkbox' }) => (
     role={role}
     aria-checked={active}
     onClick={onClick}
-    className={`h-9 px-4 rounded-full text-sm border transition-colors ${
+    className={`h-11 sm:h-9 px-4 rounded-full text-sm border transition-colors ${
       active ? 'bg-accent border-accent text-white' : 'border-line text-muted hover:text-fg hover:border-faint'
     }`}
   >

@@ -164,7 +164,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
           </div>
           <p className="text-muted leading-relaxed max-w-lg">{item.line}</p>
           {item.page && (
-            <Link to={item.page} className="inline-flex items-center gap-1.5 text-sm text-fg hover:text-accent transition-colors">
+            <Link to={item.page} className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 text-sm text-fg hover:text-accent transition-colors">
               Read the case study <HiArrowRight size={14} />
             </Link>
           )}
@@ -173,7 +173,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
               href={item.link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-fg hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 text-sm text-fg hover:text-accent transition-colors"
             >
               {item.link.label} <HiArrowUpRight size={14} />
             </a>
