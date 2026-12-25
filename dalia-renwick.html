@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f97316" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dalia Renwick | Speaker website, booking system and brand (Concept) · SaifurHub</title>
+    <meta name="description" content="A 3D speaker website that shows open dates, gives the full price and takes the deposit. With a custom-lettered logo, a brand guideline and a logo film. Concept project by SaifurHub." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://saifurhub.com/work/dalia-renwick" />
+    <link rel="canonical" href="https://saifurhub.com/work/dalia-renwick" />
+    <meta property="og:site_name" content="SaifurHub" />
+    <meta property="og:title" content="Dalia Renwick | Speaker website, booking system and brand (Concept) · SaifurHub" />
+    <meta property="og:description" content="A 3D speaker website that shows open dates, gives the full price and takes the deposit. With a custom-lettered logo, a brand guideline and a logo film. Concept project by SaifurHub." />
+    <meta property="og:image" content="https://saifurhub.com/work/dalia-renwick/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://saifurhub.com/work/dalia-renwick/share.jpg" />
+    <meta name="twitter:title" content="Dalia Renwick | Speaker website, booking system and brand (Concept) · SaifurHub" />
+    <meta name="twitter:description" content="A 3D speaker website that shows open dates, gives the full price and takes the deposit. With a custom-lettered logo, a brand guideline and a logo film. Concept project by SaifurHub." />
+    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before the page paints, to avoid a flash.
+      // No saved choice: phones start light, larger screens follow the system.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var phone = window.matchMedia('(max-width: 767px)').matches;
+          var dark = saved ? saved === 'dark' : !phone && !window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <!-- Vercel Web Analytics -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

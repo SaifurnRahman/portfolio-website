@@ -10,6 +10,7 @@ import Root from "../Layout/Root";
 import StudioPage from "../pages/StudioPage";
 import AboutPage from "../pages/AboutPage";
 import CaseStudyPage from "../pages/CaseStudyPage";
+import DaliaCasePage from "../pages/DaliaCasePage";
 import WorkPage from "../pages/WorkPage";
 import PackagesPage from "../pages/PackagesPage";
 import ContactPage from "../pages/ContactPage";
@@ -40,6 +41,10 @@ export const router = createBrowserRouter([
     {
       path:'work',
       Component: WorkPage
+    },
+    {
+      path:'work/dalia-renwick',
+      Component: DaliaCasePage
     },
     {
       path:'work/:slug',
