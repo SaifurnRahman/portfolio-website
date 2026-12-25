@@ -189,3 +189,25 @@
 .talk-handle:focus-visible::-moz-range-thumb {
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--fg);
 }
+
+/* Mouse light for cards (desktop): a soft glow under the pointer. Set --mx/--my
+   with useSpotlight or useTilt. Hidden on touch screens and with reduced motion. */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
+}
+.spot-top::before { z-index: 2; mix-blend-mode: soft-light; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.35), transparent 60%); }
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot::before { display: none; }
+}

@@ -4,22 +4,27 @@ import { HiArrowUpRight, HiCheck } from 'react-icons/hi2';
 import { Link } from 'react-router';
 import data from '../data/portfolio.json';
 import SectionHeading from './ui/SectionHeading';
+import Focus from './ui/Focus';
+import { useSpotlight } from '../lib/motion';
 import { setPrefill } from '../lib/prefill';
 import { track } from '../lib/track';
 
 const { packages } = data;
 
 // The three fashion packages: starting prices only, every quote is custom and negotiable.
-export const PackageCards = ({ ctaHref = '#contact' }) => (
+export const PackageCards = ({ ctaHref = '#contact' }) => {
+  const spot = useSpotlight();
+  return (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
     {packages.items.map((p, i) => (
+      <Focus key={p.name} className="h-full">
       <motion.article
-        key={p.name}
+        {...spot}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: i * 0.1 }}
-        className={`relative rounded-[1.75rem] border p-7 sm:p-8 flex flex-col gap-6 ${
+        className={`spot h-full relative rounded-[1.75rem] border p-7 sm:p-8 flex flex-col gap-6 ${
           p.featured ? 'border-accent/60 bg-accent/[0.06]' : 'border-line bg-card/70'
         }`}
       >
@@ -61,9 +66,11 @@ export const PackageCards = ({ ctaHref = '#contact' }) => (
           <HiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>
       </motion.article>
+      </Focus>
     ))}
   </div>
-);
+  );
+};
 
 // Packages show starting prices only; every project gets a custom, negotiable quote.
 const PricingSection = ({ index = '05' }) => (

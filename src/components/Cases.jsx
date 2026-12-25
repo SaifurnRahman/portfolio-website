@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { useTilt, useTouch } from '../lib/motion';
 import { Link } from 'react-router';
 import { HiArrowUpRight, HiArrowRight, HiPlay, HiSquare2Stack } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
@@ -40,15 +41,32 @@ export const CaseCard = ({ item, index, onOpen }) => {
   const swipe = useRef(null);
   const swiped = useRef(false);
   const flips = peek.length > 1;
+  const cardRef = useRef(null);
+  const manual = useRef(false);
+  const touch = useTouch();
+  const reduce = useReducedMotion();
+  const tilt = useTilt(5);
+  // Phones: the pictures change by themselves as the card scrolls up the screen
+  // (until the visitor swipes, then the swipe is in charge).
+  const { scrollYProgress } = useScroll({ target: cardRef, offset: ['start end', 'end start'] });
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (!flips || !touch || reduce || manual.current) return;
+    const i = Math.min(peek.length - 1, Math.max(0, Math.floor(((p - 0.22) / 0.5) * peek.length)));
+    setShown((cur) => (cur === i ? cur : i));
+  });
   // Mouse: the position across the card picks the picture. Touch: a sideways swipe.
   const peekHandlers = flips
     ? {
         onPointerMove: (e) => {
+          tilt.handlers.onPointerMove?.(e);
           if (e.pointerType !== 'mouse') return;
           const r = e.currentTarget.getBoundingClientRect();
           setShown(Math.min(peek.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * peek.length))));
         },
-        onPointerLeave: (e) => e.pointerType === 'mouse' && setShown(0),
+        onPointerLeave: (e) => {
+          tilt.handlers.onPointerLeave?.(e);
+          if (e.pointerType === 'mouse') setShown(0);
+        },
         onTouchStart: (e) => {
           const t = e.touches[0];
           swipe.current = { x: t.clientX, y: t.clientY };
@@ -61,6 +79,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
           const dx = t.clientX - s0.x;
           if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(t.clientY - s0.y) * 1.3) {
             swiped.current = true;
+            manual.current = true;
             setShown((i) => (i + (dx < 0 ? 1 : -1) + peek.length) % peek.length);
           }
           swipe.current = null;
@@ -74,7 +93,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
           }
         },
       }
-    : {};
+    : tilt.handlers;
   const hasVideo = item.gallery.some((g) => g.type === 'video');
   // A case with its own page links there; the rest open the gallery.
   const hasGallery = item.gallery.length > 0;
@@ -94,6 +113,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
   }
   return (
     <motion.article
+      ref={cardRef}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -103,7 +123,8 @@ export const CaseCard = ({ item, index, onOpen }) => {
       <Cover
         {...coverProps}
         {...peekHandlers}
-        className={`relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card ${flips ? 'touch-pan-y' : ''}`}
+        style={tilt.style}
+        className={`spot spot-top relative block w-full aspect-[4/3] rounded-[1.75rem] overflow-hidden border border-line bg-card ${flips ? 'touch-pan-y' : ''}`}
       >
         {flips ? (
           <>
