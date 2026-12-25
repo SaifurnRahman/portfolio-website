@@ -1,0 +1,159 @@
+{
+  "slug": "fairish",
+  "path": "/work/fairish",
+  "dir": "/work/fairish",
+  "live": "https://fairish-dun.vercel.app",
+  "seo": {
+    "title": "Fairish | 3D online store, logo and brand (Concept) · SaifurHub",
+    "description": "A lifestyle store where you throw the blanket open, check a tee against your own and see the full price and arrival date before you add anything. Concept project by SaifurHub."
+  },
+  "featured": {
+    "label": "Featured project",
+    "brand": "Fairish",
+    "niche": "Clothing & lifestyle",
+    "what": ["3D online store", "Checkout", "Logo", "Brand look", "Product images"],
+    "line": "A store where you throw the blanket open, look inside the bag and lay your own tee next to theirs. The full price and the arrival date are on the product page, before you add anything.",
+    "views": [
+      { "key": "website", "label": "Website", "video": "hero-loop.mp4", "poster": "hero-loop-poster", "alt": "Home page of the Fairish store. A folded picnic blanket is thrown open on the grass and the products land on it." },
+      { "key": "bag", "label": "3D bag", "video": "bag-fits.mp4", "poster": "bag-fits-poster", "alt": "Plates, a flask, mugs and tees drop into the bag, seen through its side" },
+      { "key": "checkout", "label": "Checkout", "video": "buy-flow.mp4", "poster": "buy-flow-poster", "alt": "A shopper compares a tee, fills the bag and pays while the blanket folds up" },
+      { "key": "brand", "label": "Brand", "image": "scene-park", "alt": "Two friends drinking tea on the Fairish blanket in light rain" }
+    ]
+  },
+  "hero": {
+    "label": "Case study · Fairish",
+    "title": "An online store that answers",
+    "accent": "before you ask.",
+    "intro": "Will it fit? What will it cost at my door? When does it come? Fairish answers all three on the product page. And before any of that, you get to throw a blanket open.",
+    "video": "home-scroll.mp4",
+    "poster": "home-scroll-poster",
+    "videoLabel": "Scrolling through the Fairish home page",
+    "liveLabel": "Open the live store"
+  },
+  "snapshot": [
+    { "k": "Project", "v": "Fairish (Concept)" },
+    { "k": "Made for", "v": "Clothing, home and lifestyle brands" },
+    { "k": "Scope", "v": "Online store, 3D products, checkout, logo, brand look" },
+    { "k": "Built by", "v": "SaifurHub, end to end" }
+  ],
+  "problem": {
+    "label": "The problem",
+    "title": "We checked 20 online stores. One told us",
+    "accent": "the day it would arrive.",
+    "body": "Size, extra costs, the date, the way back. A shopper who has to guess any of these can simply close the tab. So here the answers sit next to the button.",
+    "stats": [
+      { "n": "1", "of": "of 20", "t": "showed a real delivery date" },
+      { "n": "15", "of": "of 20", "t": "didn’t mention import duties" },
+      { "n": "6", "of": "of 20", "t": "said nothing about returns" },
+      { "n": "10", "of": "of 14", "t": "clothing pages didn’t give the model’s height or size" }
+    ],
+    "note": "Clothing, home and lifestyle stores, one product page each, checked in December 2026."
+  },
+  "world": {
+    "label": "The website",
+    "title": "The first thing you can do is",
+    "accent": "throw the blanket.",
+    "intro": "The cloth moves live, so it never lands the same way twice. Drag the parcel to throw it, or lift a corner once it is down. Every square of the check is 5 cm, so the blanket doubles as a ruler.",
+    "shots": [
+      { "name": "site-open", "w": 1600, "h": 1000, "alt": "The blanket open on the grass with a bag, a tee, a flask, a mug and plates, each with a price label" },
+      { "name": "site-scale", "w": 1600, "h": 1000, "alt": "The blanket from above, with the size of each product written on its label" }
+    ],
+    "phones": [
+      { "name": "phone-home", "w": 780, "h": 1688, "alt": "Home page on a phone" },
+      { "name": "phone-tee", "w": 780, "h": 1688, "alt": "Comparing a tee with your own on a phone" },
+      { "name": "phone-bag", "w": 780, "h": 1688, "alt": "Looking into the bag on a phone" }
+    ]
+  },
+  "product": {
+    "label": "Product pages",
+    "title": "See what fits",
+    "accent": "before you pay for it.",
+    "intro": "Press a product and it drops into the bag. The side turns see-through, so you can count what is in there. Then turn the bag around.",
+    "video": "bag-fits.mp4",
+    "poster": "bag-fits-poster",
+    "videoLabel": "Plates, a flask, two mugs and two tees drop into the bag one by one",
+    "shots": [
+      { "name": "tee-fit", "w": 1600, "h": 1000, "alt": "The green tee at true size with a dashed line showing the shopper’s own tee", "tag": "Two measurements from a tee you own. The dashed line is yours." },
+      { "name": "price-door", "w": 1600, "h": 1000, "alt": "The blanket with its price, delivery, duty and arrival dates for Germany", "tag": "Price, delivery, duty and dates, for ten countries." }
+    ]
+  },
+  "buying": {
+    "label": "Buying",
+    "title": "Four steps,",
+    "accent": "four folds.",
+    "intro": "Every step you finish folds the blanket once, so you can see how close you are.",
+    "video": "buy-flow.mp4",
+    "poster": "buy-flow-poster",
+    "videoLabel": "The full purchase, from choosing a size to the thank-you page",
+    "steps": [
+      { "t": "Find the size", "d": "Lay your own tee next to it, on the screen." },
+      { "t": "See the whole price", "d": "Delivery and duty are already in it." },
+      { "t": "Get a real date", "d": "A day in the calendar, with holidays left out." },
+      { "t": "Look into the bag", "d": "What is in it, how full it is and what it weighs." },
+      { "t": "Pay without an account", "d": "If the bank says no, everything you typed stays." },
+      { "t": "Change your mind", "d": "Cancel from the order page in two presses." }
+    ],
+    "shots": [
+      { "name": "checkout-fold", "w": 1600, "h": 1000, "alt": "Checkout with the blanket folded twice", "tag": "Halfway there, and it shows." },
+      { "name": "checkout-declined", "w": 1600, "h": 1000, "alt": "Checkout after a declined card, with the address still filled in", "tag": "A declined card, without starting over." },
+      { "name": "order-thanks", "w": 1600, "h": 1000, "alt": "Thank-you page with the order dates beside the strapped blanket and the bag", "tag": "After paying: the dates, and the way back." }
+    ],
+    "note": "This is a demo. Prices, duties and dates are samples, and no real card is accepted."
+  },
+  "logo": {
+    "label": "The logo",
+    "title": "The blanket starts in",
+    "accent": "the first letter.",
+    "intro": "The bar of the F is the checked cloth, caught by the wind. The last stroke ends as its corner. It is custom lettering, so there is no font behind it. Where space is tight, the F stands alone.",
+    "main": { "name": "logo-green", "w": 1600, "h": 900, "alt": "The Fairish logo in white on green" },
+    "versions": [
+      { "name": "logo-on-light", "w": 1200, "h": 675, "alt": "Logo in green on off-white" },
+      { "name": "logo-on-red", "w": 1200, "h": 675, "alt": "Logo in off-white on beetroot red" },
+      { "name": "logo-icons", "w": 1200, "h": 675, "alt": "The F icon on green, off-white and beetroot" }
+    ]
+  },
+  "brand": {
+    "label": "The brand",
+    "title": "“Fairish” means fairly good,",
+    "accent": "like most days out.",
+    "intro": "Nothing here waits for a perfect day. That one idea picks the colours, the pictures and the words.",
+    "wide": [
+      { "name": "scene-park", "w": 1536, "h": 1024, "alt": "Two friends drinking tea on the checked blanket in light rain" },
+      { "name": "scene-fold", "w": 1536, "h": 1024, "alt": "Two friends laughing as the wind catches the blanket they are folding" },
+      { "name": "scene-label", "w": 1536, "h": 1024, "alt": "Raindrops on waxed canvas around the woven Fairish label" },
+      { "name": "scene-flask", "w": 1536, "h": 1024, "alt": "Green flask and yellow enamel mugs on the blanket" }
+    ],
+    "tall": [
+      { "name": "scene-bag", "w": 1024, "h": 1536, "alt": "A woman carrying the beetroot canvas bag in the park" },
+      { "name": "scene-tee", "w": 1024, "h": 1536, "alt": "A bearded man wearing the green Fairish tee" },
+      { "name": "scene-carry", "w": 1024, "h": 1536, "alt": "A man carrying the strapped blanket down a wet path" }
+    ],
+    "words": { "title": "How it talks", "lines": ["Go outside anyway.", "Enamel, so it survives being sat on.", "Your bank said no.", "It’ll probably be fine."] },
+    "palette": [
+      { "name": "Pickle", "hex": "#2E5A3C" },
+      { "name": "Butter", "hex": "#F4DD7A" },
+      { "name": "Beetroot", "hex": "#7B1E45" },
+      { "name": "Rain", "hex": "#A9C3D3" },
+      { "name": "Milk", "hex": "#F6F4E9" }
+    ]
+  },
+  "result": {
+    "label": "What this gives a brand",
+    "title": "Fewer questions.",
+    "accent": "Less guessing.",
+    "items": [
+      "Shoppers see the full price and a date before they add anything.",
+      "They compare the size with a tee they already own, not with a chart.",
+      "They can send their bag to someone with one link, without an account.",
+      "The same cloth, colours and words run from the woven label to the order page."
+    ]
+  },
+  "cta": {
+    "title": "Want this for",
+    "accent": "your store?",
+    "body": "Send your store link and tell us what shoppers keep asking you.",
+    "button": "Start a project",
+    "href": "/contact"
+  },
+  "disclaimer": "Fairish is a fictional brand, made up for this concept. Products, prices, duties and delivery dates are sample data."
+}

@@ -11,6 +11,7 @@ import StudioPage from "../pages/StudioPage";
 import AboutPage from "../pages/AboutPage";
 import CaseStudyPage from "../pages/CaseStudyPage";
 import DaliaCasePage from "../pages/DaliaCasePage";
+import FairishCasePage from "../pages/FairishCasePage";
 import WorkPage from "../pages/WorkPage";
 import PackagesPage from "../pages/PackagesPage";
 import ContactPage from "../pages/ContactPage";
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
     {
       path:'work/dalia-renwick',
       Component: DaliaCasePage
+    },
+    {
+      path:'work/fairish',
+      Component: FairishCasePage
     },
     {
       path:'work/:slug',
