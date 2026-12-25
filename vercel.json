@@ -25,6 +25,10 @@
       "destination": "/dalia-renwick.html"
     },
     {
+      "source": "/work/fairish",
+      "destination": "/fairish.html"
+    },
+    {
       "source": "/work/lowtide",
       "destination": "/lowtide.html"
     },

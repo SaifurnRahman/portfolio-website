@@ -4,6 +4,8 @@ import { useSearchParams } from 'react-router';
 import data from '../data/portfolio.json';
 import { CaseCard } from '../components/Cases';
 import FeaturedCase from '../components/FeaturedCase';
+import FeaturedPair from '../components/FeaturedPair';
+import fairish from '../data/fairishCase.json';
 import Lightbox from '../components/ui/Lightbox';
 import useSeo from '../lib/useSeo';
 import { workDetailItem } from '../lib/workDetail';
@@ -85,8 +87,8 @@ const WorkPage = () => {
         {/* Filter */}
         <div role="tablist" aria-label="Filter work" className="flex flex-wrap gap-2">
           {page.filters.map((f) => {
-            // +1: the featured project sits above the grid (not in the fashion view).
-            const count = (f.key === 'all' ? items.length : items.filter((it) => it.groups.includes(f.key)).length) + (f.key === 'fashion' ? 0 : 1);
+            // The top projects sit above the grid: both of them, or only Fairish in the fashion view.
+            const count = (f.key === 'all' ? items.length : items.filter((it) => it.groups.includes(f.key)).length) + (f.key === 'fashion' ? 1 : 2);
             const on = f.key === type;
             return (
               <button
@@ -105,8 +107,8 @@ const WorkPage = () => {
           })}
         </div>
 
-        {/* The best project stays on top, except in the fashion-only view. */}
-        {type !== 'fashion' && <FeaturedCase className="pb-6 sm:pb-12" />}
+        {/* The two best projects stay on top. Dalia is a speaker site, so the fashion view shows Fairish alone. */}
+        {type === 'fashion' ? <FeaturedCase key="fashion" project={fairish} className="pb-6 sm:pb-12" /> : <FeaturedPair className="pb-6 sm:pb-12" />}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
           {shown.map((c, i) => (

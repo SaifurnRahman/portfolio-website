@@ -16,6 +16,7 @@ export default defineConfig({
         about: resolve(__dirname, 'about.html'),
         lowtide: resolve(__dirname, 'lowtide.html'),
         dalia: resolve(__dirname, 'dalia-renwick.html'),
+        fairish: resolve(__dirname, 'fairish.html'),
         work: resolve(__dirname, 'work.html'),
         packages: resolve(__dirname, 'packages.html'),
         contact: resolve(__dirname, 'contact.html'),
