@@ -59,15 +59,18 @@
 }
 
 @layer base {
-  /* Headings: width 86, weight 680, tight tracking. The highlighted word is
-     orange, not italic (Bricolage has no italic). */
+  /* Headings: width 86, weight 680, tight tracking. Bricolage has no italic,
+     so the highlighted orange word gets a slant drawn by the browser. */
   .font-display {
     font-weight: 680;
     font-stretch: 86%;
     letter-spacing: -0.03em;
   }
-  .font-display em {
-    font-style: normal;
+  .font-display em,
+  .font-display .slant {
+    font-style: oblique 10deg;
+    font-synthesis-style: auto;
+    padding-right: 0.04em;
   }
 
   html {
