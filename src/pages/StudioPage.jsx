@@ -6,6 +6,7 @@ import data from '../data/portfolio.json';
 import StudioHero from '../components/studio/StudioHero';
 import Terminal from '../components/studio/Terminal';
 import MockupForm from '../components/studio/MockupForm';
+import TalkScene from '../components/studio/TalkScene';
 import { WordReveal, Kicker, Stagger, item } from '../components/studio/Reveal';
 import useSeo from '../lib/useSeo';
 
@@ -149,7 +150,14 @@ const StudioPage = () => {
       {/* Services */}
       <Section id="studio-services" className="border-t border-line">
         <div className="space-y-20 sm:space-y-28">
-          <Kicker>{offer.label}</Kicker>
+          <div className="space-y-10 sm:space-y-14">
+            <Kicker>{offer.label}</Kicker>
+            <div className="max-w-3xl space-y-5">
+              <H2 title={offer.scene.title} accent={offer.scene.accent} />
+              <p className="text-muted text-lg leading-relaxed max-w-xl">{offer.scene.sub}</p>
+            </div>
+            <TalkScene scene={offer.scene} />
+          </div>
           {offer.items.map((s, i) => (
             <div key={s.n} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <motion.div
