@@ -63,9 +63,9 @@ The website of SaifurHub, Saifur Rahman's ("Saif") brand studio, led by Saif wit
 - Colors: accent orange `#F97316`, background near-black `#130F0B` (depth `#1B120A`), headings cream `#F0EAE4`, body warm grey `#A39A92`, lines `#2B231E`.
 - Default theme: phones (<768px) start in light, larger screens follow the system setting; a saved toggle choice always wins (inline script in `index.html`).
 - Theme tokens live in `src/index.css` (`--color-accent`, `--color-fg`…). Use the tokens and Tailwind classes (`text-accent`, `bg-card`, `border-line`), not hard-coded hex values.
-- Fonts: Bricolage Grotesque for all headings (`font-display`: variable, width 86, weight 680, letter-spacing -0.03em, self-hosted `public/fonts/bricolage.woff2`; one highlighted word in orange with a browser-drawn slant (`em` or `.slant`; the browser slants it), since Bricolage has no italic), Manrope for body and UI, JetBrains Mono for small labels and numbers. Instrument Serif was retired in Dec 2026.
+- Fonts: Instrument Serif for display headlines (italic + orange to highlight one word), Manrope for body and UI, JetBrains Mono for small labels and numbers. Bricolage Grotesque was tried for headings on 25 Dec 2026 and reverted the same day at Saif's request.
 - Homepage hero: "your brand on a hoodie" (`Hero.jsx` + `hero/hoodieEngine.js`, plain WebGL, image `public/hero/hoodie.webp`, print fonts in `public/fonts/`). "Start with this look" fills the contact form via `lib/prefill.js`. Analytics events go through `lib/track.js` (Vercel Web Analytics script in every HTML entry).
-- Style: dark, premium, editorial. Big bold headlines, one orange accent, pill buttons, thin lines, plenty of space. Light and dark themes both exist (`ThemeToggle`), so check both.
+- Style: dark, premium, editorial. Big serif headlines, one orange accent, pill buttons, thin lines, plenty of space. Light and dark themes both exist (`ThemeToggle`), so check both.
 
 ## Logo (final, Nov 2026)
 - Symbol: an orange "S" made of one thick ribbon whose top end becomes an up-right arrow ("we launch brands").

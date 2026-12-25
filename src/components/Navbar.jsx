@@ -125,7 +125,7 @@ const Navbar = () => {
                     className="group flex items-baseline gap-4 py-2 border-b border-line"
                   >
                     <span className="font-mono text-xs text-faint group-hover:text-accent">0{index + 1}</span>
-                    <span className={`font-display text-5xl sm:text-6xl group-hover:text-accent transition-all ${isActive(link.href) ? 'text-accent' : 'text-fg'}`}>
+                    <span className={`font-display text-5xl sm:text-6xl group-hover:italic group-hover:text-accent transition-all ${isActive(link.href) ? 'italic text-accent' : 'text-fg'}`}>
                       {link.name}
                     </span>
                   </NavLink>

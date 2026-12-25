@@ -146,7 +146,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.08, ease }}
-            className="mt-6 sm:mt-8 font-display text-[clamp(3rem,14vw,4.6rem)] lg:text-[clamp(4rem,6.4vw,6.4rem)] leading-[0.97] text-fg"
+            className="mt-6 sm:mt-8 font-display text-[clamp(3rem,14vw,4.6rem)] lg:text-[clamp(4rem,6.4vw,6.4rem)] leading-[0.98] tracking-tight text-fg"
           >
             <span className="block whitespace-nowrap">{hero.lines[0]}</span>
             <span className="block whitespace-nowrap">

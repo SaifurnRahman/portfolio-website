@@ -37,7 +37,7 @@ const WhatIDo = () => {
                 {String(index + 1).padStart(2, '0')}
               </span>
               <div className="relative space-y-3">
-                <h3 className="font-display text-3xl sm:text-4xl text-fg group-hover:text-accent transition-all">
+                <h3 className="font-display text-3xl sm:text-4xl text-fg group-hover:italic transition-all">
                   {service.title}
                 </h3>
                 <p className="text-muted text-sm sm:text-base leading-relaxed max-w-xl">{service.description}</p>
