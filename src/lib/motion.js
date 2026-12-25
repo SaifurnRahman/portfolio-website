@@ -85,7 +85,7 @@ export function useCountUp(value) {
     if (!m || reduce || !inView) return undefined;
     const target = parseFloat(m[2].replace(/,/g, ''));
     const decimals = (m[2].split('.')[1] || '').length;
-    const fmt = (n) => `${m[1]}${n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${m[3]}`;
+    const fmt = (n) => `${m[1]}${n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: m[2].includes(',') })}${m[3]}`;
     const ctl = animate(0, target, { duration: 1.6, ease: [0.22, 1, 0.36, 1], onUpdate: (n) => setText(fmt(n)) });
     return () => ctl.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
