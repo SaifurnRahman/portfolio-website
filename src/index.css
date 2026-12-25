@@ -68,7 +68,7 @@
   }
   .font-display em,
   .font-display .slant {
-    font-style: oblique 10deg;
+    font-style: italic; /* synthesized slant */
     font-synthesis-style: auto;
     padding-right: 0.04em;
   }
