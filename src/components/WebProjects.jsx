@@ -9,8 +9,15 @@ const slug = (project) => project.slug || project.title.toLowerCase().replace(/[
 const hasLink = (url) => url && url !== '#';
 
 // Websites: numbered list on the left, detail card on the right.
+// Waits for the real list (database or fallback) so it never shows one list
+// and then jumps to another.
 const WebProjects = () => {
-  const projectsData = useContent('projects');
+  const projectsData = useContent('projects', { wait: true });
+  if (!projectsData) return <div className="min-h-[28rem] rounded-[1.75rem] border border-line bg-card/40 animate-pulse" aria-busy="true" aria-label="Loading websites" />;
+  return <WebProjectsList projectsData={projectsData} />;
+};
+
+const WebProjectsList = ({ projectsData }) => {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const sectionRef = useRef(null);
@@ -78,7 +85,7 @@ const WebProjects = () => {
                   >
                     {p.title}
                   </span>
-                  <span className="hidden xl:block ml-auto label !text-[0.6rem] whitespace-nowrap">{p.category}</span>
+                  <span className="hidden xl:block ml-auto label whitespace-nowrap">{p.category}</span>
                 </button>
               </li>
             );
@@ -183,7 +190,7 @@ const WebProjects = () => {
               </div>
             </motion.article>
           </AnimatePresence>
-          <p className="mt-4 label !text-[0.6rem] text-center">
+          <p className="mt-4 label text-center">
           <span className="lg:hidden">Tap a project or swipe the card</span>
           <span className="hidden lg:inline">Click a project · use ← → · or swipe</span>
         </p>

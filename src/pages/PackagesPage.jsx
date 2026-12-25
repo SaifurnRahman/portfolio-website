@@ -23,14 +23,14 @@ const StudioPackages = () => (
         className={`relative rounded-[1.75rem] border p-7 sm:p-8 flex flex-col gap-6 ${p.featured ? 'border-accent bg-accent/[0.05]' : 'border-line bg-card/70'}`}
       >
         {p.featured && (
-          <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-accent text-white text-[11px] font-bold uppercase tracking-[0.12em]">Most popular</span>
+          <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-accent text-white text-[12px] font-bold uppercase tracking-[0.12em]">Most popular</span>
         )}
         <div className="space-y-2">
           <h3 className="font-display text-4xl text-fg leading-none">{p.name}</h3>
           <p className="text-sm text-muted">{p.text}</p>
         </div>
         <div className="pb-6 border-b border-line">
-          <p className="label !text-[0.6rem]">Starting from</p>
+          <p className="label">Starting from</p>
           <p className="mt-1 font-display text-5xl text-fg leading-none">
             {p.price}
             {p.unit && <span className="font-sans text-base text-muted ml-1">{p.unit}</span>}

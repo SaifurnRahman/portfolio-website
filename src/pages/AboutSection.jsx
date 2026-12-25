@@ -53,20 +53,20 @@ const AboutSection = () => {
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <p className="label !text-[0.55rem]">Founded by</p>
+                <p className="label">Founded by</p>
                 <p className="mt-1 font-display text-3xl text-fg leading-none">{founder.name}</p>
               </div>
               <div className="grid grid-cols-2 gap-3 py-4 border-y border-line">
                 <div>
-                  <p className="label !text-[0.55rem]">Role</p>
+                  <p className="label">Role</p>
                   <p className="text-sm font-semibold text-fg mt-1">{founder.role}</p>
                 </div>
                 <div>
-                  <p className="label !text-[0.55rem]">Focus</p>
+                  <p className="label">Focus</p>
                   <p className="text-sm font-semibold text-fg mt-1">{founder.focus}</p>
                 </div>
               </div>
-              <p className="font-mono text-[11px] text-faint">
+              <p className="font-mono text-[12px] text-faint">
                 {studio.location} · <LocalTime timeZone={studio.timezone} />
               </p>
               <a href={`mailto:${contact.email}`} className="block text-sm text-fg hover:text-accent break-all">
@@ -103,7 +103,7 @@ const AboutSection = () => {
             {stats.map((stat) => (
               <div key={stat.label} className="py-6 px-3 sm:px-6 text-center sm:text-left">
                 <p className="font-display text-5xl sm:text-6xl text-fg leading-none">{String(stat.value).padStart(2, '0')}</p>
-                <p className="mt-2 label !text-[0.6rem]">{stat.label}</p>
+                <p className="mt-2 label">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -124,7 +124,7 @@ const AboutSection = () => {
                   <span className="absolute -left-10 top-1 w-6 h-6 rounded-full bg-bg border border-accent/60 flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:scale-150 transition-transform" />
                   </span>
-                  <p className="label !text-[0.6rem]">Step {String(index + 1).padStart(2, '0')}</p>
+                  <p className="label">Step {String(index + 1).padStart(2, '0')}</p>
                   <h3 className="mt-2 flex items-center gap-3 font-display text-3xl sm:text-4xl text-fg">
                     {item.title}
                     <Icon name={item.icon} className={`${item.color} opacity-80`} size={20} />

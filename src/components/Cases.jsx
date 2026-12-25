@@ -72,7 +72,7 @@ export const CaseCard = ({ item, index, onOpen }) => {
           )}
         </span>
         {(item.page || hasGallery) && (
-          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
+          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[12px] backdrop-blur">
             {item.page ? 'Case study' : <>{hasVideo ? <HiPlay size={12} /> : <HiSquare2Stack size={12} />} {slideCount(item)}</>}
           </span>
         )}

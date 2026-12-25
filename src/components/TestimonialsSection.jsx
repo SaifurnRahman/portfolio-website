@@ -78,15 +78,18 @@ const TestimonialsSection = ({ index = '04' }) => {
                     key={t.id}
                     onClick={() => setCurrentIndex(idx)}
                     aria-label={`Show review ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${currentIndex === idx ? 'w-6 bg-accent' : 'w-1.5 bg-line hover:bg-faint'}`}
-                  />
+                    aria-current={currentIndex === idx ? 'true' : undefined}
+                    className="group h-11 px-1.5 grid place-items-center"
+                  >
+                    <span className={`block h-1.5 rounded-full transition-all ${currentIndex === idx ? 'w-6 bg-accent' : 'w-1.5 bg-line group-hover:bg-faint'}`} />
+                  </button>
                 ))}
               </div>
               <div className="flex gap-2">
-                <button onClick={handlePrev} aria-label="Previous review" className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
+                <button onClick={handlePrev} aria-label="Previous review" className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
                   <HiArrowLeft />
                 </button>
-                <button onClick={handleNext} aria-label="Next review" className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
+                <button onClick={handleNext} aria-label="Next review" className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-muted hover:text-accent hover:border-accent/60 transition-colors">
                   <HiArrowRight />
                 </button>
               </div>

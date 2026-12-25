@@ -70,12 +70,12 @@ const WorkCard = ({ item, index, onOpen }) => {
           </span>
         )}
         {item.type === 'carousel' && (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] backdrop-blur">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-white text-[12px] backdrop-blur">
             <HiSquare2Stack size={12} /> {item.slides.length}
           </span>
         )}
         {item.duration && (
-          <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/60 text-white text-[11px] font-mono">{item.duration}</span>
+          <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/60 text-white text-[12px] font-mono">{item.duration}</span>
         )}
       </button>
 
@@ -85,7 +85,7 @@ const WorkCard = ({ item, index, onOpen }) => {
         {item.tags && (
           <div className="flex flex-wrap gap-1.5 pt-1">
             {item.tags.map((tag) => (
-              <span key={tag} className="px-2.5 py-0.5 rounded-full border border-line text-[11px] text-muted">{tag}</span>
+              <span key={tag} className="px-2.5 py-0.5 rounded-full border border-line text-[12px] text-muted">{tag}</span>
             ))}
           </div>
         )}
@@ -95,8 +95,8 @@ const WorkCard = ({ item, index, onOpen }) => {
 };
 
 const Projects = () => {
-  const projects = useContent('projects');
-  const countOf = (category) => (category.layout === 'web' ? projects.length : category.items.length);
+  const projects = useContent('projects', { wait: true });
+  const countOf = (category) => (category.layout === 'web' ? (projects ? projects.length : '') : category.items.length);
   const [activeId, setActiveId] = useState(categories[0].id);
   const [open, setOpen] = useState(null); // index of the item shown in the lightbox
   const category = categories.find((c) => c.id === activeId);
@@ -134,7 +134,7 @@ const Projects = () => {
                   )}
                   <Icon name={c.icon} size={14} className="relative" />
                   <span className="relative">{c.title}</span>
-                  <span className={`relative font-mono text-[10px] ${isActive ? 'text-white/80' : 'text-faint'}`}>{countOf(c)}</span>
+                  <span className={`relative font-mono text-[12px] ${isActive ? 'text-white/80' : 'text-faint'}`}>{countOf(c)}</span>
                 </button>
               );
             })}

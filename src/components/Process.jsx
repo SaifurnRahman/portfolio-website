@@ -50,8 +50,8 @@ const Process = ({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-line">
-              <th className="p-4 sm:p-6 text-left label !text-[0.6rem] font-normal w-[34%]"><span className="sr-only">Compare</span></th>
-              <th className="p-4 sm:p-6 text-left label !text-[0.6rem] font-normal">{compare.columns[0]}</th>
+              <th className="p-4 sm:p-6 text-left label font-normal w-[34%]"><span className="sr-only">Compare</span></th>
+              <th className="p-4 sm:p-6 text-left label font-normal">{compare.columns[0]}</th>
               <th className="p-4 sm:p-6 text-left font-display text-xl sm:text-2xl text-accent font-normal">{compare.columns[1]}</th>
             </tr>
           </thead>

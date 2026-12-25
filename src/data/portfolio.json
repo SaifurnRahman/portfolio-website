@@ -109,7 +109,7 @@
       "handle": "@saifurhub",
       "url": "https://www.instagram.com/saifurhub/",
       "dm": "https://ig.me/m/saifurhub",
-      "keyword": "BRAND"
+      "keyword": "AUDIT"
     }
   },
   "socials": [
@@ -357,7 +357,7 @@
     {
       "id": 1,
       "title": "kobul-counter",
-      "category": "Marrage tracking",
+      "category": "Marriage tracking",
       "description": "কবুল বলার পর থেকে প্রতিটা সেকেন্ডের হিসাব",
       "image": "/work/web/kobul-counter.webp",
       "tech": [

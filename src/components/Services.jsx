@@ -43,7 +43,7 @@ const Services = () => (
               ))}
             </ul>
             <p className="mt-auto pt-5 border-t border-line text-sm text-muted">
-              <span className="label !text-[0.6rem] block mb-1">Best for</span>
+              <span className="label block mb-1">Best for</span>
               {s.bestFor}
             </p>
           </motion.article>

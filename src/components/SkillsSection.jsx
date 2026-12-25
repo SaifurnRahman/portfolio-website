@@ -45,7 +45,7 @@ const SkillsSection = () => {
                   <motion.span layoutId="skill-filter" className="absolute inset-0 rounded-full bg-accent" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                 )}
                 <span className="relative">{category}</span>
-                <span className={`relative font-mono text-[10px] ${isActive ? 'text-white/80' : 'text-faint'}`}>{count(category)}</span>
+                <span className={`relative font-mono text-[12px] ${isActive ? 'text-white/80' : 'text-faint'}`}>{count(category)}</span>
               </button>
             );
           })}
@@ -70,7 +70,7 @@ const SkillsSection = () => {
                     <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-bg-soft border border-line flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Icon name={skill.icon} className={skill.color} size={22} />
                     </span>
-                    <span className="hidden sm:block label !text-[0.55rem] text-right">{skill.category}</span>
+                    <span className="hidden sm:block label text-right">{skill.category}</span>
                   </div>
                   <h4 className="mt-3 sm:mt-4 text-sm sm:text-base font-semibold text-fg">{skill.name}</h4>
                   <div className="mt-3 flex items-center justify-between gap-2">

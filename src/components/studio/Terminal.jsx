@@ -31,7 +31,7 @@ const Terminal = ({ command, steps }) => {
         <span className="w-3 h-3 rounded-full bg-[#3a2f27]" />
         <span className="w-3 h-3 rounded-full bg-[#3a2f27]" />
         <span className="w-3 h-3 rounded-full bg-[#3a2f27]" />
-        <span className="ml-3 font-mono text-[11px] text-[#7d736b]">studio — zsh</span>
+        <span className="ml-3 font-mono text-[12px] text-[#7d736b]">studio — zsh</span>
       </div>
       <div className="p-6 sm:p-9 font-mono text-sm sm:text-base">
         <p aria-label={command}>

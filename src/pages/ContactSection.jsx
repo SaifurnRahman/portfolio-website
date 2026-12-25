@@ -23,7 +23,7 @@ const ContactCard = ({ icon, title, note, value, href, onCopy, copied, action, c
     <div className="flex items-start gap-4">
       <span className="w-11 h-11 shrink-0 rounded-full bg-accent/10 text-accent flex items-center justify-center">{icon}</span>
       <div className="min-w-0 flex-1">
-        <p className="label !text-[0.6rem]">{title}</p>
+        <p className="label">{title}</p>
         <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="block mt-1 text-fg font-semibold hover:text-accent truncate">{value}</a>
         <p className="text-xs text-muted mt-1">{note}</p>
       </div>
@@ -187,11 +187,11 @@ const ContactSection = ({ index, heading = true }) => {
             />
             <div className="rounded-2xl border border-dashed border-line p-5 sm:p-6 flex items-center justify-between gap-4">
               <div>
-                <p className="label !text-[0.6rem]">Based in</p>
+                <p className="label">Based in</p>
                 <p className="mt-1 text-fg font-semibold">{studio.location}</p>
               </div>
               <div className="text-right">
-                <p className="label !text-[0.6rem]">Local time</p>
+                <p className="label">Local time</p>
                 <LocalTime timeZone={studio.timezone} className="mt-1 block font-mono text-sm text-accent" />
               </div>
             </div>

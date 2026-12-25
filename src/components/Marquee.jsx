@@ -94,9 +94,9 @@ const Marquee = () => {
                 <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs">
                   <div>
                     <h4 className="text-white font-bold">{item.name}</h4>
-                    <p className="text-[11px] text-neutral-400">{item.role}</p>
+                    <p className="text-[12px] text-neutral-400">{item.role}</p>
                   </div>
-                  <span className="px-2.5 py-1 bg-neutral-900 border border-neutral-800 text-orange-400 rounded-md text-[10px]">
+                  <span className="px-2.5 py-1 bg-neutral-900 border border-neutral-800 text-orange-400 rounded-md text-[12px]">
                     // {item.project}
                   </span>
                 </div>

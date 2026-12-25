@@ -93,7 +93,7 @@
 
 @utility label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem; /* 12px minimum */
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--faint);
