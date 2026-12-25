@@ -24,21 +24,6 @@ const COLOURS = [
 ];
 const PLACEHOLDER = 'Your brand';
 
-// Preview only: ?font=bricolage shows the headline in Bricolage Grotesque.
-const useBricolage = () => {
-  const [on] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('font') === 'bricolage');
-  useEffect(() => {
-    if (!on) return;
-    const face = new FontFace('Bricolage Grotesque', 'url(/fonts/bricolage.woff2) format("woff2")', {
-      weight: '200 800',
-      stretch: '75% 100%',
-    });
-    document.fonts.add(face);
-    face.load().catch(() => {});
-  }, [on]);
-  return on;
-};
-
 const Hero = () => {
   const [name, setName] = useState('');
   const [style, setStyle] = useState(0);
@@ -49,7 +34,6 @@ const Hero = () => {
   const rigRef = useRef(null);
   const stageRef = useRef(null);
   const typedOnce = useRef(false);
-  const bricolage = useBricolage();
   const latest = useRef({ name, style, colour });
   latest.current = { name, style, colour };
 
@@ -135,10 +119,6 @@ const Hero = () => {
     } else window.location.href = '/contact';
   };
 
-  const h1Style = bricolage
-    ? { fontFamily: '"Bricolage Grotesque", sans-serif', fontWeight: 680, fontStretch: '86%', letterSpacing: '-0.03em', lineHeight: 0.97 }
-    : undefined;
-
   return (
     <section className="relative pt-10 sm:pt-20 lg:pt-16 pb-12 sm:pb-16 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] gap-x-10 [grid-template-areas:'copy'_'stage'_'make'] lg:[grid-template-areas:'copy_stage'_'make_stage']">
@@ -166,13 +146,12 @@ const Hero = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.08, ease }}
-            style={h1Style}
-            className="mt-6 sm:mt-8 font-display text-[clamp(3rem,14vw,4.6rem)] lg:text-[clamp(4rem,6.4vw,6.4rem)] leading-[0.98] tracking-tight text-fg"
+            className="mt-6 sm:mt-8 font-display text-[clamp(3rem,14vw,4.6rem)] lg:text-[clamp(4rem,6.4vw,6.4rem)] leading-[0.97] text-fg"
           >
             <span className="block whitespace-nowrap">{hero.lines[0]}</span>
             <span className="block whitespace-nowrap">
               {hero.lines[1]}{' '}
-              <em className="text-accent" style={bricolage ? { fontStyle: 'normal' } : undefined}>
+              <em className="text-accent">
                 {hero.accent}
               </em>
             </span>
