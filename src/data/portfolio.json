@@ -1139,6 +1139,10 @@
     ],
     "accent": "online.",
     "sub": "We design your logo and brand identity, build your Shopify store, and make the launch ads and social content that get people buying. Everything a new or growing clothing brand needs to go live, ready in 14 days.",
+    "short": "Identity, Shopify store and launch ads for clothing brands. Ready in 14 days.",
+    "prompt": "Type your brand name. See it on a hoodie.",
+    "lookCta": "Start with this look",
+    "lookNote": "This is a quick preview. Your real logo gets drawn by hand.",
     "primary": {
       "label": "Start a project",
       "href": "#contact"

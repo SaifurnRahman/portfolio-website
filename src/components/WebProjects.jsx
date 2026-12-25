@@ -73,7 +73,7 @@ const WebProjects = () => {
                   <span className={`font-mono text-xs ${isActive ? 'text-accent' : 'text-faint'}`}>{pad(i + 1)}</span>
                   <span
                     className={`font-display text-xl lg:text-3xl whitespace-nowrap transition-all ${
-                      isActive ? 'text-fg italic lg:translate-x-1' : 'text-muted group-hover:text-fg'
+                      isActive ? 'text-fg lg:translate-x-1' : 'text-muted group-hover:text-fg'
                     }`}
                   >
                     {p.title}
@@ -120,7 +120,7 @@ const WebProjects = () => {
 
               <div className="relative p-6 sm:p-10 space-y-5">
                 {/* Large faded number */}
-                <span className="absolute right-6 sm:right-10 top-2 font-display italic text-[7rem] sm:text-[9rem] leading-none text-fg/[0.05] select-none pointer-events-none">
+                <span className="absolute right-6 sm:right-10 top-2 font-display text-[7rem] sm:text-[9rem] leading-none text-fg/[0.05] select-none pointer-events-none">
                   {pad(active + 1)}
                 </span>
 
