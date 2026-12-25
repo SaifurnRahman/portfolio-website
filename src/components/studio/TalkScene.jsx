@@ -180,7 +180,7 @@ const TalkScene = ({ scene }) => {
                 style={{
                   borderRadius: mix(8, Math.min(28, pw * 0.13), stand),
                   border: `${mix(0, Math.max(3, pw * 0.028), stand)}px solid #17120e`,
-                  boxShadow: `0 ${mix(4, 30, stand)}px ${mix(10, 60, stand)}px rgba(0,0,0,${mix(0.2, 0.45, stand)})`,
+                  boxShadow: `0 0 0 ${2 * out * (1 - stand)}px var(--accent), 0 ${mix(4, 30, stand)}px ${mix(10, 60, stand)}px rgba(0,0,0,${mix(0.2, 0.45, stand)})`,
                 }}
               >
                 {/* the slice of the talk */}
