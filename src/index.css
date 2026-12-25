@@ -139,3 +139,53 @@
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }
+
+/* /studio talk scene: progress bar of the "playing" talk, and the drag handle. */
+@keyframes talkbar {
+  from { width: 8%; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[talkbar_24s_linear_infinite\] { animation: none; width: 38%; }
+}
+.talk-handle {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.talk-handle::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line);
+}
+.talk-handle::-moz-range-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line);
+}
+.talk-handle::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--glow), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.talk-handle::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--glow), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.talk-handle:focus-visible {
+  outline: none;
+}
+.talk-handle:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--fg);
+}
+.talk-handle:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--fg);
+}

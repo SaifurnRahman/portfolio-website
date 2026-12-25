@@ -1850,6 +1850,34 @@
     },
     "offer": {
       "label": "Services",
+      "scene": {
+        "title": "One talk becomes",
+        "accent": "a month of content.",
+        "sub": "Send us one talk, keynote or podcast. We cut it into vertical reels with captions, ready to post every week.",
+        "ariaLabel": "A talk on a wide screen that turns into three vertical reels",
+        "duration": "42:18",
+        "handle": "Drag to turn the talk into reels",
+        "from": "1 talk",
+        "to": "3 reels",
+        "cta": "Get a free mockup",
+        "phones": [
+          {
+            "src": "3d-phone-speaker",
+            "tag": "Reel 01",
+            "caption": "The hook from the stage"
+          },
+          {
+            "src": "3d-phone-podcast",
+            "tag": "Reel 02",
+            "caption": "The story, cut for podcasts"
+          },
+          {
+            "src": "3d-phone-gym",
+            "tag": "Reel 03",
+            "caption": "The lesson, as a short"
+          }
+        ]
+      },
       "items": [
         {
           "n": "01",
