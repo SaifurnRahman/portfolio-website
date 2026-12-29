@@ -19,14 +19,14 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 // Where a card sits on the curved row, from its distance `d` to the front.
-const place = (d, w, phone) => {
+const place = (d, n, w, phone) => {
   const a = Math.abs(d);
   const near = Math.min(a, 1);
   const s = phone ? 1 - near * 0.14 : 1 - Math.min(a, 3) * 0.05;
   const step = phone ? 1.02 : 1.2;
   return {
     t: `translate3d(${d * w * step}px,${Math.min(a, 3) ** 2 * w * (phone ? 0.07 : 0.055)}px,${phone ? 0 : Math.min(a, 2) * w * 0.1}px) rotateZ(${clamp(d * 3, -9, 9)}deg) rotateY(${clamp(-d * 19, -36, 36)}deg) scale(${s})`,
-    o: clamp(2.75 - a, 0, 1),
+    o: clamp((Math.min(2.75, n / 2) - a) * 2, 0, 1), // gone before it wraps round to the other side
     dim: clamp(a * 0.16, 0, 0.4),
     z: 50 - Math.round(a * 10),
   };
@@ -80,7 +80,7 @@ const ReelCarousel = ({ items }) => {
         const el = cards.current[i];
         if (!el) continue;
         const d = mod(i - pos + n / 2, n) - n / 2;
-        const p = place(d, w, phone);
+        const p = place(d, n, w, phone);
         el.style.transform = p.t;
         el.style.opacity = p.o;
         el.style.visibility = p.o < 0.02 ? 'hidden' : 'visible';
