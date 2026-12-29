@@ -12,6 +12,8 @@ import { track } from '../../lib/track';
 const VOLUME = 0.8;
 const HOLD = 3200; // ms each reel stays in front (arc, stage)
 const RING_SPEED = 0.2; // reels per second (ring)
+// The outer reels fade out instead of being cut off.
+const EDGE = 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)';
 const mod = (a, n) => ((a % n) + n) % n;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -240,7 +242,7 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
       <div
         ref={stageRef}
         className="relative -mx-4 sm:mx-0 overflow-x-clip select-none touch-pan-y cursor-grab active:cursor-grabbing"
-        style={{ height: stageH, perspective: ring ? 1500 : 1300, perspectiveOrigin: ring ? '50% 10%' : '50% 50%' }}
+        style={{ height: stageH, maskImage: variant === 'arc' ? EDGE : undefined, WebkitMaskImage: variant === 'arc' ? EDGE : undefined, perspective: ring ? 1500 : 1300, perspectiveOrigin: ring ? '50% 10%' : '50% 50%' }}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -280,8 +282,8 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
                   className="absolute pointer-events-none"
                   style={
                     ring
-                      ? { left: '-15%', width: '130%', height: w * 0.7, top: h - w * 0.35 + 8, transform: 'rotateX(90deg)', background: 'radial-gradient(closest-side, rgba(0,0,0,.6), transparent)' }
-                      : { left: '-8%', width: '116%', height: w * 0.2, bottom: -w * 0.13, background: 'radial-gradient(closest-side, rgba(0,0,0,.6), transparent)' }
+                      ? { left: '-15%', width: '130%', height: w * 0.7, top: h - w * 0.35 + 8, transform: 'rotateX(90deg)', background: 'radial-gradient(closest-side, var(--reel-shadow), transparent)' }
+                      : { left: '-8%', width: '116%', height: w * 0.2, bottom: -w * 0.13, background: 'radial-gradient(closest-side, var(--reel-shadow), transparent)' }
                   }
                 />
                 <button

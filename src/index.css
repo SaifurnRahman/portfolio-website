@@ -16,6 +16,7 @@
   --accent: #ea580c;
   --accent-2: #d97706;
   --glow: rgba(234, 88, 12, 0.12);
+  --reel-shadow: rgba(0, 0, 0, 0.6);
   color-scheme: light;
 }
 
@@ -30,6 +31,7 @@
   --accent: #f97316;
   --accent-2: #f59e0b;
   --glow: rgba(249, 115, 22, 0.10);
+  --reel-shadow: rgba(249, 115, 22, 0.42); /* black is invisible on dark, so a warm glow */
   color-scheme: dark;
 }
 
