@@ -1854,6 +1854,40 @@
         }
       ]
     },
+    "reels": {
+      "label": "Reels",
+      "title": "Raw footage in.",
+      "accent": "Finished reel out.",
+      "sub": "Each one shows the original clip next to our edit. Tap a reel to hear it.",
+      "note": "Demo edits by SaifurHub. The original footage belongs to its creators.",
+      "items": [
+        {
+          "src": "switch-off",
+          "title": "Switch Off",
+          "type": "Podcast clip"
+        },
+        {
+          "src": "ai-money",
+          "title": "AI Money",
+          "type": "Podcast to vertical reel"
+        },
+        {
+          "src": "focus-mode",
+          "title": "Focus Mode",
+          "type": "Interview clip"
+        },
+        {
+          "src": "creator-story",
+          "title": "Creator Story",
+          "type": "Talking-head reel"
+        },
+        {
+          "src": "golden-dawn",
+          "title": "Golden Dawn",
+          "type": "Podcast clip"
+        }
+      ]
+    },
     "problems": {
       "label": "The problem",
       "title": "Sound familiar?",
@@ -2113,7 +2147,8 @@
       {
         "key": "web",
         "label": "Websites & apps"
-      }
+      },
+      { "key": "reels", "label": "Reels & video edits" }
     ]
   },
   "packagesPage": {

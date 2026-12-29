@@ -16,6 +16,7 @@
   --accent: #ea580c;
   --accent-2: #d97706;
   --glow: rgba(234, 88, 12, 0.12);
+  --reel-shadow: rgba(0, 0, 0, 0.6);
   color-scheme: light;
 }
 
@@ -30,6 +31,7 @@
   --accent: #f97316;
   --accent-2: #f59e0b;
   --glow: rgba(249, 115, 22, 0.10);
+  --reel-shadow: rgba(249, 115, 22, 0.42); /* black is invisible on dark, so a warm glow */
   color-scheme: dark;
 }
 
@@ -187,4 +189,41 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .spot::before { display: none; }
+}
+
+/* /studio reels: timeline shown while a reel plays with sound. */
+.reel-time {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.reel-time::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--line) var(--p, 0%));
+}
+.reel-time::-moz-range-track {
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--line) var(--p, 0%));
+}
+.reel-time::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.reel-time::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.reel-time:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -8px;
+  border-radius: 99px;
 }
