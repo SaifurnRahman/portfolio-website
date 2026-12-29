@@ -2152,7 +2152,8 @@
       {
         "key": "web",
         "label": "Websites & apps"
-      }
+      },
+      { "key": "reels", "label": "Reels & video edits" }
     ]
   },
   "packagesPage": {

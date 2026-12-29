@@ -6,50 +6,33 @@ import { track } from '../../lib/track';
 // sound button) to hear it, and the circle waits until the sound is off again.
 // Add a reel: put <name>.mp4/.webp/.jpg in public/studio/reels and one line in
 // portfolio.json -> studioPage.reels.items.
-//
-// variant: "arc" (curved wall), "ring" (full 3D ring), "stage" (turntable).
+// Phones load the lighter <name>-m.mp4.
 
+const isPhone = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
 const VOLUME = 0.8;
-const HOLD = 3200; // ms each reel stays in front (arc, stage)
-const RING_SPEED = 0.2; // reels per second (ring)
+const HOLD = 2100; // ms each reel stays in front
 // The outer reels fade out instead of being cut off.
-const EDGE = 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)';
+const edge = (p) => `linear-gradient(90deg, transparent, #000 ${p}%, #000 ${100 - p}%, transparent)`;
 const mod = (a, n) => ((a % n) + n) % n;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
-// Where a card sits, from its distance `d` to the front (-n/2 .. n/2).
-const place = {
-  arc: (d, n, w, W) => {
-    const a = Math.abs(d);
-    const step = W < 640 ? 1.1 : 1.2;
-    const s = 1 - Math.min(a, 3) * 0.05;
-    return {
-      t: `translate3d(${d * w * step}px,0,${Math.min(a, 2) * w * 0.1}px) rotateY(${clamp(-d * 17, -34, 34)}deg) scale(${s})`,
-      o: clamp(2.75 - a, 0, 1),
-      dim: clamp(a * 0.16, 0, 0.4),
-      z: 50 - Math.round(a * 10),
-    };
-  },
-  ring: (d, n, w) => {
-    const th = (d / n) * 360;
-    const r = Math.max(1.45, n * 0.235) * w;
-    return { t: `rotateY(${th}deg) translateZ(${r}px)`, o: 1, dim: (1 - Math.cos((th * Math.PI) / 180)) * 0.25, z: 0 };
-  },
-  stage: (d, n, w, W) => {
-    const th = (d / n) * Math.PI * 2;
-    const depth = (1 + Math.cos(th)) / 2; // 1 front, 0 back
-    const rx = Math.min(W * 0.4, w * 1.75);
-    const s = 0.5 + 0.5 * depth;
-    return {
-      t: `translate3d(${Math.sin(th) * rx}px,${(depth - 1) * w * 0.34}px,0) scale(${s})`,
-      o: 1,
-      dim: (1 - depth) * 0.6,
-      z: Math.round(depth * 100),
-    };
-  },
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+// Where a card sits on the curved row, from its distance `d` to the front.
+const place = (d, w, phone) => {
+  const a = Math.abs(d);
+  const near = Math.min(a, 1);
+  const s = phone ? 1 - near * 0.14 : 1 - Math.min(a, 3) * 0.05;
+  const step = phone ? 1.02 : 1.2;
+  return {
+    t: `translate3d(${d * w * step}px,${Math.min(a, 3) ** 2 * w * (phone ? 0.07 : 0.055)}px,${phone ? 0 : Math.min(a, 2) * w * 0.1}px) rotateZ(${clamp(d * 3, -9, 9)}deg) rotateY(${clamp(-d * 19, -36, 36)}deg) scale(${s})`,
+    o: clamp(2.75 - a, 0, 1),
+    dim: clamp(a * 0.16, 0, 0.4),
+    z: 50 - Math.round(a * 10),
+  };
 };
 
-const ReelCarousel = ({ items, variant = 'arc' }) => {
+const ReelCarousel = ({ items }) => {
   const n = items.length;
   const stageRef = useRef(null);
   const cards = useRef([]);
@@ -64,11 +47,12 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(!reduce);
   const [sound, setSound] = useState(false);
+  const [time, setTime] = useState({ t: 0, d: 0 });
   const flags = useRef({});
   flags.current = { auto, sound };
 
   const phone = W < 640;
-  const w = phone ? Math.min(W * (variant === 'ring' ? 0.46 : 0.56), 220) : 236;
+  const w = phone ? Math.min(W * 0.33, 200) : 236; // phones: three reels side by side
   const h = (w * 16) / 9;
 
   useEffect(() => {
@@ -96,7 +80,7 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
         const el = cards.current[i];
         if (!el) continue;
         const d = mod(i - pos + n / 2, n) - n / 2;
-        const p = place[variant](d, n, w, W);
+        const p = place(d, w, phone);
         el.style.transform = p.t;
         el.style.opacity = p.o;
         el.style.visibility = p.o < 0.02 ? 'hidden' : 'visible';
@@ -106,22 +90,20 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
       setActive(mod(Math.round(pos), n));
     };
     const tick = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.min(0.2, (now - last) / 1000);
       last = now;
       const s = S.current;
       const f = flags.current;
       if (!s.drag) {
         if (s.target !== null) {
-          s.pos += (s.target - s.pos) * (1 - Math.exp(-dt * 5));
+          s.pos += (s.target - s.pos) * (1 - Math.exp(-dt * 6));
           if (Math.abs(s.target - s.pos) < 0.002) {
             s.pos = s.target;
             s.target = null;
             s.hold = now + HOLD;
           }
         } else if (f.auto && !f.sound && !s.hover) {
-          if (variant === 'ring') {
-            if (now > s.hold) s.pos += RING_SPEED * dt;
-          } else if (now > s.hold) s.target = Math.round(s.pos) + 1;
+          if (now > s.hold) s.target = Math.round(s.pos) + 1;
         }
       }
       draw();
@@ -129,27 +111,28 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
     };
     draw();
     if (view) {
-      S.current.hold = Math.max(S.current.hold, performance.now() + (variant === 'ring' ? 0 : HOLD));
+      S.current.hold = Math.max(S.current.hold, performance.now() + HOLD);
       raf = requestAnimationFrame(tick);
     }
     return () => cancelAnimationFrame(raf);
-  }, [view, n, w, W, variant]);
+  }, [view, n, w, phone]);
 
-  // Only the reels at the front play; the rest wait on a frozen frame.
-  const reach = phone ? 0 : 1;
+  // Every reel on screen keeps playing, also while one of them has its sound on.
+  // Phones show three at a time, so the hidden ones rest.
+  const reach = phone ? 1 : n;
   const dist = (i) => Math.abs(mod(i - active + n / 2, n) - n / 2);
   useEffect(() => {
     videos.current.forEach((v, i) => {
       if (!v) return;
       const front = i === active;
       if (!front || !sound) v.muted = true;
-      const play = view && (sound ? front : !reduce && auto && dist(i) <= reach);
+      const play = view && ((sound && front) || (!reduce && dist(i) <= reach));
       if (play) {
         if (v.paused) v.play().catch(() => {});
       } else if (!v.paused) v.pause();
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, view, near, sound, auto, reach, reduce]);
+  }, [active, view, near, sound, reach, reduce]);
 
   // Scrolled away: the sound goes off and the circle carries on.
   useEffect(() => {
@@ -192,8 +175,15 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
     v.volume = VOLUME;
     v.muted = false;
     v.play().catch(() => {});
+    setTime({ t: 0, d: v.duration || 0 });
     setSound(true);
     track('Studio reel sound on', { reel: items[active].title });
+  };
+
+  const seek = (t) => {
+    const v = videos.current[active];
+    if (v) v.currentTime = t;
+    setTime((x) => ({ ...x, t }));
   };
 
   const onCard = (i) => {
@@ -232,9 +222,9 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
   };
 
   const cur = items[active];
-  const ring = variant === 'ring';
-  const ringR = Math.max(1.45, n * 0.235) * w;
-  const stageH = h + (variant === 'stage' ? w * 0.5 : ring ? w * 0.42 : w * 0.3);
+  const stageH = h + w * 0.42;
+  const mask = edge(phone ? 2 : 12);
+  const radius = w * 0.17;
   const btn = 'w-11 h-11 shrink-0 rounded-full border border-line text-fg flex items-center justify-center hover:border-accent hover:text-accent transition-colors';
 
   return (
@@ -242,7 +232,7 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
       <div
         ref={stageRef}
         className="relative -mx-4 sm:mx-0 overflow-x-clip select-none touch-pan-y cursor-grab active:cursor-grabbing"
-        style={{ height: stageH, maskImage: variant === 'arc' ? EDGE : undefined, WebkitMaskImage: variant === 'arc' ? EDGE : undefined, perspective: ring ? 1500 : 1300, perspectiveOrigin: ring ? '50% 10%' : '50% 50%' }}
+        style={{ height: stageH, maskImage: mask, WebkitMaskImage: mask }}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -250,41 +240,25 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
         onPointerEnter={(e) => e.pointerType === 'mouse' && (S.current.hover = true)}
         onPointerLeave={() => (S.current.hover = false)}
       >
-        {variant === 'stage' && (
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 -translate-x-1/2 rounded-[50%] border border-accent/40"
-            style={{
-              width: Math.min(W * 0.98, w * 4.5),
-              height: w * 0.62,
-              bottom: 0,
-              background: 'radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent)',
-            }}
-          />
-        )}
         <div
           className="absolute left-1/2 top-0"
-          style={{ transformStyle: ring ? 'preserve-3d' : 'flat', transform: ring ? `translateY(${w * 0.13}px) translateZ(${-ringR}px)` : `translateY(${variant === 'stage' ? w * 0.2 : w * 0.05}px)`, perspective: ring ? undefined : 1300 }}
+          style={{ transform: `translateY(${w * 0.05}px)`, perspective: 1300 }}
         >
           {items.map((it, i) => {
             const on = i === active;
-            const load = near && dist(i) <= 1;
+            const load = near && dist(i) <= reach;
             return (
               <div
                 key={it.src}
                 ref={(el) => (cards.current[i] = el)}
                 className="absolute top-0"
-                style={{ width: w, height: h, left: -w / 2, transformStyle: ring ? 'preserve-3d' : 'flat', willChange: 'transform' }}
+                style={{ width: w, height: h, left: -w / 2, willChange: 'transform' }}
               >
                 {/* Shadow on the floor */}
                 <span
                   aria-hidden="true"
                   className="absolute pointer-events-none"
-                  style={
-                    ring
-                      ? { left: '-15%', width: '130%', height: w * 0.7, top: h - w * 0.35 + 8, transform: 'rotateX(90deg)', background: 'radial-gradient(closest-side, var(--reel-shadow), transparent)' }
-                      : { left: '-8%', width: '116%', height: w * 0.2, bottom: -w * 0.13, background: 'radial-gradient(closest-side, var(--reel-shadow), transparent)' }
-                  }
+                  style={{ left: '-8%', width: '116%', height: w * 0.2, bottom: -w * 0.13, background: 'radial-gradient(closest-side, var(--reel-shadow), transparent)' }}
                 />
                 <button
                   type="button"
@@ -293,38 +267,30 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
                   aria-label={on ? `${it.title}. ${sound ? 'Turn sound off' : 'Play with sound'}` : `Show ${it.title}`}
                   className="absolute inset-0 p-0 overflow-hidden bg-black cursor-pointer focus-visible:outline-none focus-visible:ring-4 ring-accent"
                   style={{
-                    borderRadius: w * 0.11,
+                    borderRadius: radius,
                     border: `${Math.max(3, w * 0.02)}px solid #17120e`,
                     boxShadow: `0 ${w * 0.09}px ${w * 0.2}px -${w * 0.04}px rgba(0,0,0,.45)${on && sound ? ', 0 0 0 3px var(--accent)' : ''}`,
-                    backfaceVisibility: 'hidden',
                   }}
                 >
                   <video
                     ref={(el) => (videos.current[i] = el)}
-                    src={load || videos.current[i]?.src ? `/studio/reels/${it.src}.mp4` : undefined}
+                    src={load || videos.current[i]?.src ? `/studio/reels/${it.src}${isPhone ? '-m' : ''}.mp4` : undefined}
                     poster={near ? `/studio/reels/${it.src}.webp` : undefined}
                     muted
                     loop
                     playsInline
                     preload="none"
+                    onTimeUpdate={(e) => flags.current.sound && i === active && setTime({ t: e.currentTarget.currentTime, d: e.currentTarget.duration || 0 })}
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   />
                   <span ref={(el) => (dims.current[i] = el)} className="absolute inset-0 bg-black pointer-events-none" style={{ opacity: 0 }} />
                   <span
-                    className={`absolute right-2.5 bottom-2.5 w-10 h-10 rounded-full text-white flex items-center justify-center transition-opacity duration-300 ${sound ? 'bg-accent' : 'bg-black/65'} ${on ? 'opacity-100' : 'opacity-0'}`}
+                    className={`absolute right-2.5 bottom-2.5 rounded-full text-white flex items-center justify-center transition-opacity duration-300 ${sound ? 'bg-accent' : 'bg-black/65'} ${on ? 'opacity-100' : 'opacity-0'}`}
+                    style={{ width: phone ? 30 : 40, height: phone ? 30 : 40 }}
                   >
-                    {on && sound ? <HiSpeakerWave size={18} /> : <HiSpeakerXMark size={18} />}
+                    {on && sound ? <HiSpeakerWave size={phone ? 14 : 18} /> : <HiSpeakerXMark size={phone ? 14 : 18} />}
                   </span>
                 </button>
-                {ring && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 flex items-center justify-center bg-[#17120e] pointer-events-none"
-                    style={{ borderRadius: w * 0.11, transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}
-                  >
-                    <img src="/brand/saifurhub-symbol-orange.svg" alt="" className="w-1/3 opacity-80" />
-                  </span>
-                )}
               </div>
             );
           })}
@@ -332,10 +298,32 @@ const ReelCarousel = ({ items, variant = 'arc' }) => {
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-4 text-center">
-        <p className="min-h-[3rem]">
-          <span className="block font-display text-2xl sm:text-3xl text-fg leading-tight">{cur.title}</span>
-          <span className="block text-sm text-muted">{cur.type}</span>
-        </p>
+        <div className="w-full max-w-xs">
+          <p className="font-display text-2xl sm:text-3xl text-fg leading-tight">{cur.title}</p>
+          {/* Same height either way, so nothing jumps when the sound comes on */}
+          <div className="h-11 flex items-center justify-center gap-3">
+            {sound ? (
+              <>
+                <span className="font-mono text-xs text-muted w-9 text-right">{clock(time.t)}</span>
+                <input
+                  type="range"
+                  min="0"
+                  max={time.d || 1}
+                  step="0.1"
+                  value={Math.min(time.t, time.d || 1)}
+                  onChange={(e) => seek(Number(e.target.value))}
+                  aria-label={`Timeline, ${cur.title}`}
+                  aria-valuetext={`${clock(time.t)} of ${clock(time.d)}`}
+                  className="reel-time flex-1 min-w-0 h-11 cursor-pointer"
+                  style={{ '--p': `${time.d ? (time.t / time.d) * 100 : 0}%` }}
+                />
+                <span className="font-mono text-xs text-muted w-9 text-left">{clock(time.d)}</span>
+              </>
+            ) : (
+              <span className="text-sm text-muted">{cur.type}</span>
+            )}
+          </div>
+        </div>
         <div className="flex items-center gap-2.5">
           <button type="button" onClick={() => step(-1)} aria-label="Previous reel" className={btn}><HiChevronLeft size={18} /></button>
           <button type="button" onClick={() => { if (sound) mute(); setAuto(!auto); }} aria-label={auto ? 'Stop turning' : 'Start turning'} className={btn}>

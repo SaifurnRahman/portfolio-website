@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router';
-import { HiArrowUpRight, HiArrowRight, HiCheck, HiPlus } from 'react-icons/hi2';
+import { HiArrowUpRight, HiArrowRight, HiCheck, HiPlus, HiArrowsPointingOut } from 'react-icons/hi2';
 import data from '../data/portfolio.json';
 import StudioHero from '../components/studio/StudioHero';
 import Terminal from '../components/studio/Terminal';
 import MockupForm from '../components/studio/MockupForm';
 import TalkScene from '../components/studio/TalkScene';
-import ReelDemo from '../components/studio/ReelDemo';
+import ReelCarousel from '../components/studio/ReelCarousel';
 import FeaturedCase from '../components/FeaturedCase';
 import { WordReveal, Kicker, Stagger, item } from '../components/studio/Reveal';
 import useSeo from '../lib/useSeo';
@@ -125,8 +125,15 @@ const StudioPage = () => {
             <H2 title={reels.title} accent={reels.accent} />
             <p className="text-muted text-lg leading-relaxed max-w-xl">{reels.sub}</p>
           </div>
-          <ReelDemo items={reels.items} />
-          <p className="text-center text-xs text-muted">{reels.note}</p>
+          <ReelCarousel items={reels.items} />
+          <div className="flex flex-col items-center gap-6">
+            <Link to="/work?type=reels" className="group inline-flex items-center gap-2 px-6 py-4 rounded-full border border-line text-fg font-bold hover:border-accent/60 transition-colors">
+              <HiArrowsPointingOut className="text-accent" size={18} />
+              Watch all reels full screen
+              <HiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+            <p className="text-center text-xs text-muted">{reels.note}</p>
+          </div>
         </div>
       </Section>
 

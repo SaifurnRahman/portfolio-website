@@ -9,8 +9,10 @@ import fairish from '../data/fairishCase.json';
 import Lightbox from '../components/ui/Lightbox';
 import useSeo from '../lib/useSeo';
 import { workDetailItem } from '../lib/workDetail';
+import ReelGrid from '../components/ReelGrid';
 import Projects from '../components/Projects';
 
+const reelCount = data.studioPage.reels.items.length;
 const { cases, studioPage, workPage: page } = data;
 const ease = [0.22, 1, 0.36, 1];
 
@@ -88,7 +90,7 @@ const WorkPage = () => {
         <div role="tablist" aria-label="Filter work" className="flex flex-wrap gap-2">
           {page.filters.map((f) => {
             // The top projects sit above the grid: both of them, or only Fairish in the fashion view.
-            const count = (f.key === 'all' ? items.length : items.filter((it) => it.groups.includes(f.key)).length) + (f.key === 'fashion' ? 1 : 2);
+            const count = f.key === 'reels' ? reelCount : (f.key === 'all' ? reelCount : 0) + (f.key === 'all' ? items.length : items.filter((it) => it.groups.includes(f.key)).length) + (f.key === 'fashion' ? 1 : 2);
             const on = f.key === type;
             return (
               <button
@@ -108,15 +110,17 @@ const WorkPage = () => {
         </div>
 
         {/* The two best projects stay on top. Dalia is a speaker site, so the fashion view shows Fairish alone. */}
-        {type === 'fashion' ? <FeaturedCase key="fashion" project={fairish} className="pb-6 sm:pb-12" /> : <FeaturedPair className="pb-6 sm:pb-12" />}
+        {type === 'reels' ? <ReelGrid /> : type === 'fashion' ? <FeaturedCase key="fashion" project={fairish} className="pb-6 sm:pb-12" /> : <FeaturedPair className="pb-6 sm:pb-12" />}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
+        {shown.length > 0 && <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
           {shown.map((c, i) => (
             <div key={`${type}-${c.slug}`} className={i % 2 ? 'md:mt-24' : ''}>
               <CaseCard item={c} index={i} onOpen={() => { setActive(i); setOpen(0); }} />
             </div>
           ))}
-        </div>
+        </div>}
+
+        {type === 'all' && <div className="pt-10 sm:pt-16"><ReelGrid heading /></div>}
       </div>
 
       {active !== null && gallery.length > 0 && (
