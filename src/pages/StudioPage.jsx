@@ -7,6 +7,7 @@ import StudioHero from '../components/studio/StudioHero';
 import Terminal from '../components/studio/Terminal';
 import MockupForm from '../components/studio/MockupForm';
 import TalkScene from '../components/studio/TalkScene';
+import ReelDemo from '../components/studio/ReelDemo';
 import FeaturedCase from '../components/FeaturedCase';
 import { WordReveal, Kicker, Stagger, item } from '../components/studio/Reveal';
 import useSeo from '../lib/useSeo';
@@ -104,7 +105,7 @@ const Faq = ({ items }) => {
 
 const StudioPage = () => {
   useSeo(page.seo);
-  const { hero, who, problems, offer, packages, howItWorks, mockup, faq, contactStrip } = page;
+  const { hero, reels, who, problems, offer, packages, howItWorks, mockup, faq, contactStrip } = page;
   const spot = useSpotlight();
 
   return (
@@ -114,6 +115,19 @@ const StudioPage = () => {
       {/* The best project, straight after the film */}
       <Section id="studio-featured">
         <FeaturedCase />
+      </Section>
+
+      {/* Reels turning in a circle */}
+      <Section id="studio-reels" className="border-t border-line">
+        <div className="space-y-10 sm:space-y-12">
+          <div className="max-w-3xl space-y-5">
+            <Kicker>{reels.label}</Kicker>
+            <H2 title={reels.title} accent={reels.accent} />
+            <p className="text-muted text-lg leading-relaxed max-w-xl">{reels.sub}</p>
+          </div>
+          <ReelDemo items={reels.items} />
+          <p className="text-center text-xs text-muted">{reels.note}</p>
+        </div>
       </Section>
 
       {/* Who we work with */}
