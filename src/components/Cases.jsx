@@ -8,7 +8,9 @@ import SectionHeading from './ui/SectionHeading';
 import Lightbox from './ui/Lightbox';
 import FeaturedPair from './FeaturedPair';
 
-const { cases } = data;
+// Lowtide is shown in the top projects, so its older brand card is left out of the grid
+// (the brand page /work/lowtide is still there, linked from /work/lowtide-store).
+const cases = data.cases.filter((c) => c.slug !== 'lowtide');
 const pad = (n) => String(n).padStart(2, '0');
 
 // Cover video plays muted only while the card is on screen.
@@ -222,7 +224,7 @@ const Cases = () => {
           accent="work."
           intro="Identity, merch, stores and launch content for streetwear and lifestyle labels. Projects tagged Concept are self-initiated studio work. Tap any project to see the full set."
         />
-        <FeaturedPair first="fairish" className="pb-6 sm:pb-12" />
+        <FeaturedPair view="home" className="pb-6 sm:pb-12" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
           {cases.map((c, i) => (
             <div key={c.slug} className={i % 2 ? 'md:mt-24' : ''}>

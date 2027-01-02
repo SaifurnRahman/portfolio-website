@@ -3,9 +3,7 @@ import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router';
 import data from '../data/portfolio.json';
 import { CaseCard } from '../components/Cases';
-import FeaturedCase from '../components/FeaturedCase';
 import FeaturedPair from '../components/FeaturedPair';
-import fairish from '../data/fairishCase.json';
 import Lightbox from '../components/ui/Lightbox';
 import useSeo from '../lib/useSeo';
 import { workDetailItem } from '../lib/workDetail';
@@ -13,7 +11,10 @@ import ReelGrid from '../components/ReelGrid';
 import Projects from '../components/Projects';
 
 const reelCount = data.studioPage.reels.items.length;
-const { cases, studioPage, workPage: page } = data;
+const { studioPage, workPage: page } = data;
+// Lowtide is shown in the top projects, so its older brand card is left out of the grid
+// (the brand page /work/lowtide is still there, linked from /work/lowtide-store).
+const cases = data.cases.filter((c) => c.slug !== 'lowtide');
 const ease = [0.22, 1, 0.36, 1];
 
 // Words in a case's "what" list that make it web work as well as fashion work.
@@ -89,8 +90,8 @@ const WorkPage = () => {
         {/* Filter */}
         <div role="tablist" aria-label="Filter work" className="flex flex-wrap gap-2">
           {page.filters.map((f) => {
-            // The top projects sit above the grid: both of them, or only Fairish in the fashion view.
-            const count = f.key === 'reels' ? reelCount : (f.key === 'all' ? reelCount : 0) + (f.key === 'all' ? items.length : items.filter((it) => it.groups.includes(f.key)).length) + (f.key === 'fashion' ? 1 : 2);
+            // The top projects sit above the grid: all three, or Lowtide and Fairish in the fashion view.
+            const count = f.key === 'reels' ? reelCount : (f.key === 'all' ? reelCount : 0) + (f.key === 'all' ? items.length : items.filter((it) => it.groups.includes(f.key)).length) + (f.key === 'fashion' ? 2 : 3);
             const on = f.key === type;
             return (
               <button
@@ -109,8 +110,8 @@ const WorkPage = () => {
           })}
         </div>
 
-        {/* The two best projects stay on top. Dalia is a speaker site, so the fashion view shows Fairish alone. */}
-        {type === 'reels' ? <ReelGrid /> : type === 'fashion' ? <FeaturedCase key="fashion" project={fairish} className="pb-6 sm:pb-12" /> : <FeaturedPair className="pb-6 sm:pb-12" />}
+        {/* The three best projects stay on top. Dalia is a speaker site, so the fashion view leaves it out. */}
+        {type === 'reels' ? <ReelGrid /> : <FeaturedPair key={type} view={type === 'fashion' ? 'fashion' : 'work'} className="pb-6 sm:pb-12" />}
 
         {shown.length > 0 && <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
           {shown.map((c, i) => (

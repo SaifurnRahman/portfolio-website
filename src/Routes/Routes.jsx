@@ -12,6 +12,7 @@ import AboutPage from "../pages/AboutPage";
 import CaseStudyPage from "../pages/CaseStudyPage";
 import DaliaCasePage from "../pages/DaliaCasePage";
 import FairishCasePage from "../pages/FairishCasePage";
+import LowtideStorePage from "../pages/LowtideStorePage";
 import WorkPage from "../pages/WorkPage";
 import PackagesPage from "../pages/PackagesPage";
 import ContactPage from "../pages/ContactPage";
@@ -50,6 +51,10 @@ export const router = createBrowserRouter([
     {
       path:'work/fairish',
       Component: FairishCasePage
+    },
+    {
+      path:'work/lowtide-store',
+      Component: LowtideStorePage
     },
     {
       path:'work/:slug',
