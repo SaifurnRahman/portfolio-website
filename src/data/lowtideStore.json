@@ -1,0 +1,135 @@
+{
+  "slug": "lowtide-store",
+  "path": "/work/lowtide-store",
+  "dir": "/work/lowtide-store",
+  "live": "https://lowtide-supply.vercel.app",
+  "seo": {
+    "title": "Lowtide Supply | 3D streetwear store (Concept) · SaifurHub",
+    "description": "A clothing store where the jacket fades in the sun, one click changes the outfit and a washing line plays through a year of weather. Concept project by SaifurHub."
+  },
+  "featured": {
+    "label": "Featured project",
+    "brand": "Lowtide Supply",
+    "niche": "Surf & streetwear",
+    "what": ["3D online store", "Shop the look", "Logo", "Brand look", "Product images"],
+    "line": "A clothing store that shows what a year outside does to the clothes. Move the sun over the jacket, click to change the whole outfit, or pick someone off the wall and take their full look.",
+    "views": [
+      { "key": "website", "label": "Website", "video": "hero-loop.mp4", "poster": "hero-loop-poster", "alt": "Home page of the Lowtide store. The jacket fades where the sun passes, then one click changes the outfit and the page." },
+      { "key": "looks", "label": "The looks", "video": "wall.mp4", "poster": "wall-poster", "alt": "Five people sit on a wall. One is picked and the full outfit goes into the bag." },
+      { "key": "line", "label": "3D line", "video": "line.mp4", "poster": "line-poster", "alt": "Five pieces on a washing line fade from day 1 to day 365 while the shadows move" },
+      { "key": "brand", "label": "Brand", "image": "scene-beach", "alt": "Two surfers in Lowtide clothes carrying boards along the beach at sunset" }
+    ]
+  },
+  "hero": {
+    "label": "Case study · Lowtide Supply store",
+    "title": "A clothing store that",
+    "accent": "fades in the sun.",
+    "intro": "Lowtide makes clothes that are meant to be left outside. So the store doesn’t only tell you that. It lets you do it to the jacket yourself.",
+    "video": "tour.mp4",
+    "poster": "tour-poster",
+    "videoLabel": "A tour of the Lowtide store, from the home page to the product grid",
+    "liveLabel": "Open the live store"
+  },
+  "snapshot": [
+    { "k": "Project", "v": "Lowtide Supply (Concept)" },
+    { "k": "Made for", "v": "Streetwear, surf and clothing brands" },
+    { "k": "Scope", "v": "Online store, 3D scene, product images, logo, brand look" },
+    { "k": "Built by", "v": "SaifurHub, end to end" }
+  ],
+  "sun": {
+    "label": "The home page",
+    "title": "Your cursor is",
+    "accent": "the sun.",
+    "intro": "Wherever it passes, the jacket bleaches, then slowly gets its colour back. Click the man and a wave changes his outfit, the page and the lettering together. Four colourways, one photo.",
+    "shots": [
+      { "name": "site-blue", "w": 1600, "h": 1000, "alt": "Home page in azulejo blue, with the jacket half faded" },
+      { "name": "site-red", "w": 1600, "h": 1000, "alt": "Home page in roof-tile red" },
+      { "name": "site-green", "w": 1600, "h": 1000, "alt": "Home page in pine green" },
+      { "name": "site-night", "w": 1600, "h": 1000, "alt": "Home page in night" }
+    ]
+  },
+  "wall": {
+    "label": "Shop the look",
+    "title": "Pick a person,",
+    "accent": "not a category.",
+    "intro": "Point at someone and the light finds them. Drag the slider to your own height and it moves to whoever is closest. One button puts everything they wear in the bag.",
+    "video": "wall.mp4",
+    "poster": "wall-poster",
+    "videoLabel": "Choosing Luana from the wall and adding her full look to the bag",
+    "shots": [
+      { "name": "site-wall", "w": 1600, "h": 1000, "alt": "Five people on a wall at dusk with only Inês in the light", "tag": "The closest match to your height, with their size." },
+      { "name": "site-look", "w": 1600, "h": 1000, "alt": "Luana with her three pieces, prices and sizes", "tag": "Every piece, every price, one button." }
+    ]
+  },
+  "line": {
+    "label": "The 3D washing line",
+    "title": "Scroll, and a year",
+    "accent": "goes by.",
+    "intro": "Five pieces hang in the wind while the sun goes round and the shadows follow. By day 365 you know how each one will age. Click a piece and it comes off the line, into the bag.",
+    "video": "line.mp4",
+    "poster": "line-poster",
+    "videoLabel": "The washing line from day 1 to day 365",
+    "shots": [
+      { "name": "site-day-1", "w": 1600, "h": 1000, "alt": "The washing line on day 1, with strong colours", "tag": "Day 1. New, and a little too blue." },
+      { "name": "site-day-365", "w": 1600, "h": 1000, "alt": "The washing line on day 365, with faded colours", "tag": "Day 365. Now it looks like yours." }
+    ]
+  },
+  "drop": {
+    "label": "The products",
+    "title": "Flat, or",
+    "accent": "on someone.",
+    "intro": "One switch changes all six products from the piece alone to the piece on a body. The same store works by thumb on a phone.",
+    "shots": [
+      { "name": "site-pieces", "w": 1600, "h": 1000, "alt": "Product grid showing each piece alone on a coloured background" },
+      { "name": "site-on-body", "w": 1600, "h": 1000, "alt": "Product grid showing the same pieces worn by people" }
+    ],
+    "phones": [
+      { "name": "phone-home", "w": 780, "h": 1688, "alt": "Home page on a phone" },
+      { "name": "phone-look", "w": 780, "h": 1688, "alt": "A full look with sizes on a phone" },
+      { "name": "phone-line", "w": 780, "h": 1688, "alt": "The washing line on a phone" }
+    ]
+  },
+  "brand": {
+    "label": "The brand",
+    "title": "Faded by the sun.",
+    "accent": "Made in Lisbon.",
+    "intro": "The colours come from the city: tiles, roofs, sand. Every picture has the same evening light and the same six pieces, so it all belongs to one shop.",
+    "wide": [
+      { "name": "scene-beach", "w": 1536, "h": 1024, "alt": "Two surfers carrying boards along the beach at sunset" },
+      { "name": "scene-wall", "w": 1536, "h": 1024, "alt": "Five people in Lowtide clothes on a whitewashed wall" }
+    ],
+    "tall": [
+      { "name": "scene-ines", "w": 1024, "h": 1536, "alt": "Inês in the terracotta tee and white trousers" },
+      { "name": "scene-duarte", "w": 1024, "h": 1536, "alt": "Duarte in the blue jacket" },
+      { "name": "scene-luana", "w": 1024, "h": 1536, "alt": "Luana in the washed overshirt" }
+    ],
+    "palette": [
+      { "name": "Terracotta", "hex": "#C4673F" },
+      { "name": "Sand", "hex": "#E3CFA8" },
+      { "name": "Azulejo blue", "hex": "#2F5D8A" },
+      { "name": "Off-white", "hex": "#F3EDE2" },
+      { "name": "Charcoal", "hex": "#23292B" }
+    ],
+    "words": { "title": "How it talks", "lines": ["New, and a little too blue.", "Leave it out in the sun. That is the point.", "One year. Now it looks like yours."] },
+    "more": { "label": "See the logo, labels and launch film", "href": "/work/lowtide" }
+  },
+  "result": {
+    "label": "What this gives a brand",
+    "title": "People play with the clothes",
+    "accent": "before they buy them.",
+    "items": [
+      "Shoppers see how a piece ages, which a product photo can’t show.",
+      "They buy the outfit, because the outfit is one button.",
+      "One photo covers four colourways, so a new colour doesn’t need a new shoot.",
+      "The 3D lowers its own detail on slower devices, and there is a simpler version for browsers without it."
+    ]
+  },
+  "cta": {
+    "title": "Want this for",
+    "accent": "your brand?",
+    "body": "Send your store link and tell us what makes your clothes different.",
+    "button": "Start a project",
+    "href": "/contact"
+  },
+  "disclaimer": "Lowtide Supply is a fictional brand, made up for this concept. People, products and prices are sample data. The store has no checkout, so nothing can be bought."
+}

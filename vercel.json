@@ -29,6 +29,10 @@
       "destination": "/fairish.html"
     },
     {
+      "source": "/work/lowtide-store",
+      "destination": "/lowtide-store.html"
+    },
+    {
       "source": "/work/lowtide",
       "destination": "/lowtide.html"
     },
